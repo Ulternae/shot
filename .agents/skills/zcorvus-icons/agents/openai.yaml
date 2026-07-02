@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZCorvus Icons"
+  short_description: "Use ZCorvus icons in apps"
+  default_prompt: "Use $zcorvus-icons to choose the right ZCorvus icon API for my app."

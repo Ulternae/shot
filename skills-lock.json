@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "zcorvus-icons": {
+      "source": "Ulternae/zcorvus-icons-skill",
+      "sourceType": "github",
+      "skillPath": "zcorvus-icons/SKILL.md",
+      "computedHash": "a166b44d689ae7a665b3c9063a5b4a1d89f9ca34acd2a25d96cfe99f40256e22"
+    }
+  }
+}
