@@ -1,0 +1,32 @@
+import { create } from "zustand";
+import { immer } from "zustand/middleware/immer";
+import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
+
+import type { MapSlice } from "./map/map.types";
+import { createMapSlice } from "./map/map.slice";
+
+export type AppStoreState = MapSlice;
+
+export const appStore = (initialState: Partial<AppStoreState> = {}) => {
+  return create<AppStoreState>()(
+    subscribeWithSelector(
+      persist(
+        devtools(
+          immer((set, get, store) => ({
+            ...createMapSlice(set, get, store),
+            ...initialState,
+          })),
+        ),
+        {
+          name: "shot",
+          partialize: (state) => ({
+            mapViewportByProject: state.mapViewportByProject,
+            incidentLocationDraftByProject: state.incidentLocationDraftByProject,
+          }),
+        },
+      ),
+    ),
+  );
+};
+
+export type AppStore = ReturnType<typeof appStore>;
