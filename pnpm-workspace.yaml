@@ -1,7 +1,7 @@
 allowBuilds:
-  '@parcel/watcher': true
-  '@prisma/engines': set this to true or false
-  '@swc/core': true
+  "@parcel/watcher": true
+  "@prisma/engines": set this to true or false
+  "@swc/core": true
   esbuild: true
   prisma: set this to true or false
   sharp: true
@@ -9,3 +9,5 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+minimumReleaseAgeExclude:
+  - "@zcorvus/*"
