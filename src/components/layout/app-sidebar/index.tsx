@@ -29,6 +29,8 @@ import { Logo } from "@/components/common/logo";
 const AppSidebar = () => {
   const pathname = usePathname();
 
+  const tCommon = useTranslations("common");
+  const tSidebar = useTranslations("layout.sidebar");
   const tRoutes = useTranslations("common.routes");
 
   const { setOpenMobile } = useSidebar();
@@ -92,15 +94,15 @@ const AppSidebar = () => {
       <SidebarHeader>
         <Link
           href="/"
-          className="flex h-11 min-w-0 items-center gap-3 overflow-hidden rounded-md outline-none transition-[gap] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [[data-state=collapsed]_&]:gap-0"
+          className="flex h-8 min-w-0 items-center gap-2 overflow-hidden rounded-md px-1 outline-none transition-[gap] focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2 [[data-state=collapsed]_&]:justify-center [[data-state=collapsed]_&]:gap-0 [[data-state=collapsed]_&]:px-0"
           onClick={closeMobileSidebar}
         >
-          <span className="inline-flex h-10 w-[42px] flex-none items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--sidebar-primary)_40%,transparent)] bg-sidebar-primary">
-            <Logo className="fill-sidebar-primary-foreground" />
+          <span className="inline-flex size-7 flex-none items-center justify-center rounded-md border border-[color-mix(in_srgb,var(--sidebar-primary)_35%,transparent)] bg-sidebar-primary">
+            <Logo className="size-5 fill-sidebar-primary-foreground" />
           </span>
-          <div className="w-full overflow-hidden text-ellipsis whitespace-nowrap opacity-100 transition-[width,opacity] duration-300 [[data-state=collapsed]_&]:w-0 [[data-state=collapsed]_&]:opacity-0">
-            <span className="text-lg font-bold">Brand</span>
-            <p className="text-sm text-muted-foreground">Active Organization</p>
+          <div className="w-full min-w-0 overflow-hidden whitespace-nowrap opacity-100 transition-[width,opacity] duration-300 [[data-state=collapsed]_&]:w-0 [[data-state=collapsed]_&]:opacity-0">
+            <span className="block truncate text-xs/none font-semibold uppercase tracking-wide">{tCommon("brand")}</span>
+            <p className="mt-1 truncate text-[0.625rem]/none text-muted-foreground">{tSidebar("active_workspace")}</p>
           </div>
         </Link>
       </SidebarHeader>

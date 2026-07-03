@@ -125,7 +125,7 @@ function SidebarProvider({
       <div
         data-slot="sidebar-provider"
         className={cn(
-          "relative flex w-full min-h-screen [min-height:100dvh] bg-[var(--background)] [--sidebar-width:17rem] [--sidebar-width-icon:4.5rem]",
+          "relative flex min-h-screen w-full [min-height:100dvh] bg-[var(--background)] [--sidebar-width:15rem] [--sidebar-width-icon:3.5rem]",
           className,
         )}
         {...props}
@@ -166,7 +166,7 @@ function Sidebar({
         <SheetContent
           side="left"
           showCloseButton={false}
-          className="w-[min(24rem,90vw)] max-w-none gap-0 overflow-hidden p-0"
+          className="w-[min(20rem,90vw)] max-w-none gap-0 overflow-hidden p-0"
         >
           <SheetTitle className="sr-only">{mobileTitle}</SheetTitle>
           <SheetDescription className="sr-only">
@@ -191,7 +191,7 @@ function Sidebar({
       data-slot="sidebar"
       data-state={state}
       className={cn(
-        "group/sidebar sticky top-0 z-40 hidden h-screen [height:100dvh] w-[var(--sidebar-width)] shrink-0 grow-0 basis-[var(--sidebar-width)] py-3 pl-3 transition-[width,flex-basis] duration-300 ease-in-out md:block data-[state=collapsed]:w-[var(--sidebar-width-icon)] data-[state=collapsed]:basis-[var(--sidebar-width-icon)] motion-reduce:duration-[1ms]",
+        "group/sidebar sticky top-0 z-40 hidden h-screen [height:100dvh] w-[var(--sidebar-width)] shrink-0 grow-0 basis-[var(--sidebar-width)] py-2 pl-2 transition-[width,flex-basis] duration-300 ease-in-out md:block data-[state=collapsed]:w-[var(--sidebar-width-icon)] data-[state=collapsed]:basis-[var(--sidebar-width-icon)] motion-reduce:duration-[1ms]",
         className,
       )}
       {...props}
@@ -199,7 +199,7 @@ function Sidebar({
       <div
         className={cn(
           sidebarPanelClassName,
-          "relative rounded-[var(--radius-xl)] border border-[var(--sidebar-border)] shadow-[var(--shadow-xs)]",
+          "relative rounded-lg border border-[var(--sidebar-border)] shadow-[var(--shadow-xs)]",
         )}
       >
         {children}
@@ -213,7 +213,7 @@ function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       className={cn(
-        "flex-none border-b border-transparent px-3 py-4 group-data-[state=collapsed]/sidebar:px-2",
+        "flex-none border-b border-[var(--sidebar-border)] px-2 pt-5 pb-2.5 group-data-[state=collapsed]/sidebar:px-1.5",
         className,
       )}
       {...props}
@@ -226,7 +226,7 @@ function SidebarContent({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-1 overflow-x-hidden overflow-y-auto",
+        "flex min-h-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto px-0 py-4",
         className,
       )}
       {...props}
@@ -239,7 +239,7 @@ function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-footer"
       className={cn(
-        "mt-auto flex-none border-t border-[var(--sidebar-border)] px-3 py-4 group-data-[state=collapsed]/sidebar:px-2",
+        "mt-auto flex-none border-t border-[var(--sidebar-border)] px-2 py-2.5 group-data-[state=collapsed]/sidebar:px-1.5",
         className,
       )}
       {...props}
@@ -252,7 +252,7 @@ function SidebarGroup({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-group"
       className={cn(
-        "flex flex-col gap-1 px-3 py-2 group-data-[state=collapsed]/sidebar:px-2",
+        "flex flex-col gap-1 px-2 py-1.5 group-data-[state=collapsed]/sidebar:px-1.5",
         className,
       )}
       {...props}
@@ -265,7 +265,7 @@ function SidebarGroupLabel({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="sidebar-group-label"
       className={cn(
-        "h-7 overflow-hidden whitespace-nowrap px-2 py-2 text-xs leading-none text-[var(--muted-foreground)] transition-[height,padding,opacity] duration-300 ease-in-out group-data-[state=collapsed]/sidebar:h-0 group-data-[state=collapsed]/sidebar:p-0 group-data-[state=collapsed]/sidebar:opacity-0 motion-reduce:duration-[1ms]",
+        "h-6 overflow-hidden whitespace-nowrap px-2 py-1.5 text-[0.625rem] leading-none font-medium tracking-wide text-[var(--muted-foreground)] uppercase transition-[height,padding,opacity] duration-300 ease-in-out group-data-[state=collapsed]/sidebar:h-0 group-data-[state=collapsed]/sidebar:p-0 group-data-[state=collapsed]/sidebar:opacity-0 motion-reduce:duration-[1ms]",
         className,
       )}
       {...props}
@@ -287,7 +287,7 @@ function SidebarMenu({ className, ...props }: ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu"
-      className={cn("flex min-w-0 flex-col gap-1", className)}
+      className={cn("flex min-w-0 flex-col gap-0.5", className)}
       {...props}
     />
   );
@@ -324,7 +324,7 @@ function SidebarMenuButton({
       data-slot="sidebar-menu-button"
       data-active={isActive}
       className={cn(
-        "flex h-10 w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden whitespace-nowrap rounded-[var(--radius-md)] bg-transparent px-3 text-left text-sm text-[var(--sidebar-foreground)] transition-colors duration-150 ease-in-out hover:bg-[var(--sidebar-accent)] hover:text-[var(--sidebar-accent-foreground)] data-[active=true]:bg-[var(--sidebar-accent)] data-[active=true]:font-semibold data-[active=true]:text-[var(--sidebar-accent-foreground)] aria-disabled:cursor-not-allowed aria-disabled:text-[color-mix(in_srgb,var(--sidebar-foreground)_45%,transparent)] aria-disabled:hover:bg-transparent aria-disabled:hover:text-[color-mix(in_srgb,var(--sidebar-foreground)_45%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 [&>span:not([data-slot=sidebar-menu-badge])]:truncate [&>svg]:pointer-events-none [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem] [&>svg]:shrink-0 group-data-[state=collapsed]/sidebar:gap-0 group-data-[state=collapsed]/sidebar:px-3 group-data-[state=collapsed]/sidebar:[&>span]:w-0 group-data-[state=collapsed]/sidebar:[&>span]:opacity-0",
+        "flex h-7 w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden whitespace-nowrap rounded-md bg-transparent px-2 text-left text-xs/relaxed font-medium text-[var(--sidebar-foreground)] transition-colors duration-150 ease-in-out hover:bg-[var(--sidebar-accent)] hover:text-[var(--sidebar-accent-foreground)] data-[active=true]:bg-[var(--sidebar-accent)] data-[active=true]:text-[var(--sidebar-accent-foreground)] aria-disabled:cursor-not-allowed aria-disabled:text-[color-mix(in_srgb,var(--sidebar-foreground)_45%,transparent)] aria-disabled:hover:bg-transparent aria-disabled:hover:text-[color-mix(in_srgb,var(--sidebar-foreground)_45%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 [&>span:not([data-slot=sidebar-menu-badge])]:truncate [&>svg]:pointer-events-none [&>svg]:size-3.5 [&>svg]:shrink-0 group-data-[state=collapsed]/sidebar:gap-0 group-data-[state=collapsed]/sidebar:[&>span]:w-0 group-data-[state=collapsed]/sidebar:[&>span]:opacity-0",
         className,
       )}
       {...props}
@@ -348,7 +348,7 @@ function SidebarMenuBadge({ className, ...props }: ComponentProps<"span">) {
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        "ml-auto inline-flex h-[1.375rem] min-w-[1.375rem] items-center justify-center rounded-full bg-[var(--secondary)] px-1.5 text-[0.6875rem] font-semibold text-[var(--sidebar-foreground)] group-data-[state=collapsed]/sidebar:hidden",
+        "ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--secondary)] px-1.5 text-[0.625rem] font-semibold text-[var(--sidebar-foreground)] group-data-[state=collapsed]/sidebar:hidden",
         className,
       )}
       {...props}
@@ -416,7 +416,7 @@ function SidebarRail({
     <button
       data-slot="sidebar-rail"
       className={cn(
-        "absolute inset-y-0 -right-2 z-[1] hidden w-4 cursor-ew-resize bg-transparent md:block after:absolute after:top-[20%] after:bottom-[20%] after:left-1/2 after:w-0.5 after:rounded-full after:bg-transparent after:content-[''] after:transition-colors after:duration-150 hover:after:bg-[var(--sidebar-border)] motion-reduce:after:duration-[1ms]",
+        "absolute inset-y-0 -right-1.5 z-[1] hidden w-3 cursor-ew-resize bg-transparent md:block after:absolute after:top-[20%] after:bottom-[20%] after:left-1/2 after:w-px after:rounded-full after:bg-transparent after:content-[''] after:transition-colors after:duration-150 hover:after:bg-[var(--sidebar-border)] motion-reduce:after:duration-[1ms]",
         className,
       )}
       aria-label={label}

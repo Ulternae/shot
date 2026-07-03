@@ -1,4 +1,7 @@
 {
+  "sidebar": {
+    "active_workspace": "Workspace activo"
+  },
   "user_menu": {
     "loading": "Cargando usuario",
     "open_menu": "Abrir menú de usuario",
