@@ -11,25 +11,13 @@ interface SettingsStatusCardProps {
   tone?: "default" | "success" | "warning";
 }
 
-const SettingsStatusCard = ({
-  icon,
-  title,
-  description,
-  status,
-  action,
-  tone = "default",
-}: SettingsStatusCardProps) => {
+const SettingsStatusCard = ({ icon, title, description, status, action, tone = "default" }: SettingsStatusCardProps) => {
+
   return (
-    <Card className="min-h-40 w-full sm:max-w-[22rem]" size="sm">
+    <Card className="relative min-h-32 w-full gap-0 sm:max-w-[22rem]" size="sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-1.5">
-          <span
-            className={cn(
-              "text-muted-foreground [&_svg]:size-3.5",
-              tone === "success" && "text-green-500",
-              tone === "warning" && "text-yellow-500",
-            )}
-          >
+          <span className={cn("absolute top-4 right-4 text-muted-foreground [&_svg]:size-3", tone === "success" && "text-success", tone === "warning" && "text-warning")}>
             {icon}
           </span>
           {title}

@@ -51,3 +51,5 @@ const auth = betterAuth({
 });
 
 export { auth };
+
+export type ListSessions = Awaited<ReturnType<typeof auth.api.listSessions>>;
