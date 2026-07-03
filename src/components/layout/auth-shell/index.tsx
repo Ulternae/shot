@@ -20,8 +20,8 @@ const AuthShell = async ({ children }: AuthShellProps) => {
   return (
     <main className="flex min-h-dvh flex-col overflow-hidden px-4 py-10 sm:px-8 sm:py-14 md:px-16 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] xl:grid-rows-[1fr] xl:gap-4">
       <section className="flex min-h-[calc(100dvh-5rem)] min-w-0 flex-col sm:min-h-[calc(100dvh-7rem)] xl:h-full xl:min-h-0">
-        <Link href="/" className="inline-flex items-center gap-2 self-start text-base font-semibold text-foreground uppercase tracking-wide transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={brand}>
-          <Logo className="size-7" />
+        <Link href="/" className="inline-flex items-center gap-1 self-start text-base font-semibold text-foreground uppercase tracking-wide transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={brand}>
+          <Logo className="size-6" />
           <span>{brand}</span>
         </Link>
 
