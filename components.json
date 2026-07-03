@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "radix-lyra",
+  "style": "radix-mira",
   "rsc": true,
   "tsx": true,
   "tailwind": {
@@ -11,15 +11,15 @@
     "prefix": ""
   },
   "iconLibrary": "phosphor",
-  "rtl": false,
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/components/ui",
     "lib": "@/lib",
-    "hooks": "@/hooks"
+    "hooks": "@/hooks",
+    "features": "@/features",
+    "config": "@/config",
+    "i18n": "@/i18n"
   },
-  "menuColor": "default",
-  "menuAccent": "subtle",
   "registries": {}
 }
