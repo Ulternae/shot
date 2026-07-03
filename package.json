@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:generate": "prisma generate --config prisma.config.ts",
+    "db:validate": "prisma validate --config prisma.config.ts",
+    "db:migrate:create": "prisma migrate dev --config prisma.config.ts --create-only"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1078.0",
