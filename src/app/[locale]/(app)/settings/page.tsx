@@ -1,4 +1,4 @@
-import { SettingsPanel } from "@/features/settings/components/settings-panel";
+import { SettingsPanel } from "@/features/settings/settings/components/settings-panel";
 
 const SettingsPage = async () => {
   return <SettingsPanel />;

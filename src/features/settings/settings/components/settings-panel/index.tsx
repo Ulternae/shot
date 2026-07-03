@@ -1,10 +1,8 @@
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-} from "@/components/ui/card";
-import { Link } from "@/i18n/navigation";
 import { CoreAngleRight, CoreLock, CoreWater } from "@zcorvus/core-react";
 import { getTranslations } from "next-intl/server";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Link } from "@/i18n/navigation";
 
 type SettingArea = {
   key: "general" | "security";
@@ -35,16 +33,14 @@ const SettingsPanel = async () => {
     <main className="flex w-full flex-col gap-8 lg:gap-10">
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-
           <h3 className="text-sm text-muted-foreground">
             {t("eyebrow")}
           </h3>
           <h1 className="border-l-2 border-input pl-2 text-sm font-medium leading-tight">
             {t("title")}
           </h1>
-
         </div>
-        <p className="max-w-2xl text-sm text-muted-foreground leading-tight">
+        <p className="max-w-2xl text-sm leading-tight text-muted-foreground">
           {t("description")}
         </p>
       </section>
@@ -53,20 +49,19 @@ const SettingsPanel = async () => {
         {settingAreas.map((area) => (
           <Card
             key={area.key}
-            className="px-4 py-6 w-full lg:max-w-[450px] relative"
+            className="relative w-full px-4 py-6 lg:max-w-[450px]"
           >
-            <div className="flex items-center gap-1 justify-end absolute top-0 right-0 border-b border-l rounded-bl-lg px-3 py-2">
+            <div className="absolute right-0 top-0 flex items-center justify-end gap-1 rounded-bl-lg border-b border-l px-3 py-2">
               {area.icon}
               <span className="text-xs text-muted-foreground">
                 {t(`cards.${area.key}.badge`)}
               </span>
             </div>
 
-
             <h1 className="text-base">
               {t(`cards.${area.key}.title`)}
             </h1>
-            <p className="text-sm text-muted-foreground leading-tight">
+            <p className="text-sm leading-tight text-muted-foreground">
               {t(`cards.${area.key}.description`)}
             </p>
 
@@ -74,10 +69,10 @@ const SettingsPanel = async () => {
               {area.highlights.map((highlight) => (
                 <div
                   key={highlight}
-                  className="flex items-center gap-2 border-b first:border-t border-x first:rounded-t-md last:rounded-b-md border-border/70 bg-background px-4 py-2"
+                  className="flex items-center gap-2 border-x border-b border-border/70 bg-background px-4 py-2 first:rounded-t-md first:border-t last:rounded-b-md"
                 >
                   <span className="size-2 rounded-full bg-primary/70" />
-                  <p className="text-sm text-foreground/90 leading-tight">
+                  <p className="text-sm leading-tight text-foreground/90">
                     {t(`cards.${area.key}.highlights.${highlight}`)}
                   </p>
                 </div>
@@ -86,7 +81,7 @@ const SettingsPanel = async () => {
 
             <Button
               asChild
-              className="w-full sm:w-fit self-end"
+              className="w-full self-end sm:w-fit"
             >
               <Link href={area.href}>
                 {t(`cards.${area.key}.cta`)}
@@ -95,7 +90,6 @@ const SettingsPanel = async () => {
             </Button>
           </Card>
         ))}
-
       </section>
     </main>
   );
