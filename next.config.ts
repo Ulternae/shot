@@ -1,8 +1,12 @@
+import path from "node:path";
+import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  sassOptions: {
+    loadPaths: [path.join(process.cwd(), "src")],
+  },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin();
+export default withNextIntl(nextConfig);

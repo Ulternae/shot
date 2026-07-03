@@ -1,3 +1,5 @@
+@reference "../../globals.css";
+
 .root {
   @apply flex w-full flex-col gap-10 sm:w-80;
 }

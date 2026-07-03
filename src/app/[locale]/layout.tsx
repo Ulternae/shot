@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Kameron } from "next/font/google";
 import "mapbox-gl/dist/mapbox-gl.css";
-import "../globals.scss";
+import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { LOCALES } from "@/i18n/routing";

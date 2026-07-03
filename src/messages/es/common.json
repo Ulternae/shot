@@ -1,0 +1,36 @@
+{
+  "brand": "Shot",
+  "accessibility": {
+    "toggle_theme": "Cambiar tema",
+    "change_language": "Cambiar idioma"
+  },
+  "routes": {
+    "dashboard": "Dashboard",
+    "general": "General",
+    "projects": "Proyectos",
+    "incidents": "Incidencias",
+    "map": "Mapa",
+    "organizations": "Organizaciones",
+    "settings": "Configuración"
+  },
+  "fields": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "totpCode": "Código 2FA",
+    "backupCode": "Código de respaldo",
+    "error": "Error"
+  },
+  "actions": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "loading": "Cargando...",
+    "redirecting": "Redirigiendo"
+  },
+  "input_icon": {
+    "search_placeholder": "Buscar icono...",
+    "not_found": "No se encontraron iconos para \"{name}\"."
+  }
+}
