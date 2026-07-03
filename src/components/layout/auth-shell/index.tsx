@@ -35,8 +35,8 @@ const AuthShell = async ({ children }: AuthShellProps) => {
           <img src="/auth/background-light.png" alt="" className="h-full w-auto object-cover opacity-60 transition-opacity motion-reduce:transition-none dark:opacity-0" />
           <img src="/auth/background-dark.png" alt="" className="absolute inset-0 h-full w-auto object-cover opacity-0 transition-opacity motion-reduce:transition-none dark:opacity-60" />
         </div>
-        <section className="z-1 flex flex-col gap-2 w-full max-w-[560px] self-start rounded-xl border border-border/80 bg-background/45 p-6 shadow-[0_18px_60px_rgb(0_0_0/0.18)] backdrop-blur-md dark:bg-background/30">
-          <h1 className="max-w-[12ch] text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] font-bold tracking-normal text-foreground uppercase">{tAuth("title")}</h1>
+        <section className="z-1 flex flex-col gap-1 w-full max-w-[560px] self-start rounded-xl border border-border/80 bg-background/45 p-6 shadow-[0_18px_60px_rgb(0_0_0/0.18)] backdrop-blur-md dark:bg-background/30">
+          <h1 className="font-bold tracking-normal text-foreground uppercase">{tAuth("title")}</h1>
           <p className="text-xs max-w-[36rem] leading-tight text-muted-foreground">{tAuth("description")}</p>
         </section>
         <AppPreferences className="z-1 self-end" />
