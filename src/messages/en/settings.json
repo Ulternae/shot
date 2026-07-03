@@ -118,5 +118,34 @@
       "copy_secret": "Copy secret",
       "finish": "Finish"
     }
+  },
+  "panel": {
+     "eyebrow": "Settings",
+    "title": "Choose what you want to manage",
+    "description": "Start in the area that fits your next task. General settings cover profile, preferences and notifications, while Security focuses on protection and account access.",
+    "cards": {
+      "general": {
+        "badge": "Profile & preferences",
+        "title": "General",
+        "description": "Update your personal information, interface preferences and notification defaults from one place.",
+        "cta": "Open general settings",
+        "highlights": {
+          "profile": "Personal information",
+          "preferences": "Language and theme",
+          "notifications": "Notification preferences"
+        }
+      },
+      "security": {
+        "badge": "Protection & access",
+        "title": "Security",
+        "description": "Review your account security, manage sign-in methods and keep control of your active sessions.",
+        "cta": "Open security settings",
+        "highlights": {
+          "password": "Password and sign-in",
+          "verification": "Email verification and 2FA",
+          "sessions": "Active session management"
+        }
+      }
+    }
   }
 }

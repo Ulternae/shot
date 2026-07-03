@@ -16,7 +16,7 @@ function AppShell({ children }: AppShellProps) {
       <AppSidebar />
       <SidebarInset className="relative">
         <AppHeader />
-        <div className="px-3 pb-3 md:pl-4">{children}</div>
+        <div className="px-3 pb-3 md:pl-4 h-[calc(100dvh-88px)]">{children}</div>
         <AppPreferences className="absolute right-3 bottom-3 z-50 rounded-tl-lg rounded-br-lg bg-[color-mix(in_srgb,var(--background)_80%,transparent)] p-2 backdrop-blur-2xl" />
       </SidebarInset>
     </SidebarProvider>

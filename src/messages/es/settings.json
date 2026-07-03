@@ -118,5 +118,35 @@
       "copy_secret": "Copiar secreto",
       "finish": "Finalizar"
     }
+  },
+  "panel": {
+    "eyebrow": "Ajustes",
+    "title": "Elige lo que quieres gestionar",
+    "description": "Empieza en el area que mejor encaje con tu siguiente tarea. General agrupa perfil, preferencias y notificaciones, mientras que Seguridad se centra en la proteccion y el acceso a la cuenta.",
+    "cards": {
+      "general": {
+        "badge": "Perfil y preferencias",
+        "title": "General",
+        "description": "Actualiza tu informacion personal, las preferencias de la interfaz y las notificaciones predeterminadas desde un solo lugar.",
+        "cta": "Abrir ajustes generales",
+        "highlights": {
+          "profile": "Informacion personal",
+          "preferences": "Idioma y tema",
+          "notifications": "Preferencias de notificaciones"
+        }
+      },
+      "security": {
+        "badge": "Proteccion y acceso",
+        "title": "Seguridad",
+        "description": "Revisa la seguridad de tu cuenta, gestiona los metodos de acceso y mantén el control de tus sesiones activas.",
+        "cta": "Abrir ajustes de seguridad",
+        "highlights": {
+          "password": "Contrasena y acceso",
+          "verification": "Verificacion de correo y 2FA",
+          "sessions": "Gestion de sesiones activas"
+        }
+      }
+    }
+  
   }
 }
