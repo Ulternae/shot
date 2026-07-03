@@ -1,0 +1,27 @@
+.root {
+  @apply flex w-full flex-col gap-10 sm:w-80;
+}
+
+.header {
+  @apply flex flex-col gap-2;
+}
+
+.title {
+  @apply text-lg font-semibold uppercase;
+}
+
+.subtitle {
+  @apply text-sm leading-tight text-muted-foreground;
+}
+
+.social {
+  @apply flex flex-col gap-10;
+}
+
+.separator {
+  @apply relative flex items-center justify-center before:absolute before:left-0 before:right-0 before:h-px before:bg-border before:content-[''];
+}
+
+.separator span {
+  @apply relative z-[1] bg-background px-2 text-[13px] text-muted-foreground transition-colors;
+}

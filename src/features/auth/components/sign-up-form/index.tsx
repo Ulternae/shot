@@ -1,96 +1,110 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
+import { CoreArrowRightToBracket } from "@zcorvus/core-react";
+import { useTranslations } from "next-intl";
+import { FormErrors } from "@/components/common/form-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Link, useRouter } from "@/i18n/navigation";
-import { ZIcon } from "@zcorvus/z-icons/react";
-import { useTranslations } from "next-intl";
-import { signUpAction } from "../../actions/sign-up/sign-up.action";
-import { SignUpState } from "../../types/sign-up.types";
-import { FormErrors } from "@/components/common/FormErrors";
 import { InputPassword } from "@/components/ui/input-password";
+import { Link, useRouter } from "@/i18n/navigation";
+import { FORM_STATUS } from "@/lib/forms/form-status";
+import { signUpAction } from "../../actions/sign-up/sign-up.action";
+import { AuthPendingState } from "../auth-pending-state";
+import type { SignUpState } from "../../types/form.types";
+
+const INITIAL_STATE: SignUpState = {
+  status: FORM_STATUS.IDLE,
+  values: {
+    email: "",
+    name: "",
+    password: "",
+  },
+};
 
 const SignUpForm = () => {
-  const [state, action, isPending] = useActionState<SignUpState, FormData>(signUpAction, {
-    success: false,
-    error: null,
-    values: {
-      name: "",
-      email: "",
-      password: "",
-    },
-  });
 
-  const auth = useTranslations("auth");
-  const common = useTranslations("common");
-
-  const showError = Object.keys(state.fieldErrors || {}).length > 1
+  const [state, action, isPending] = useActionState<SignUpState, FormData>(signUpAction, INITIAL_STATE);
+  const tAuth = useTranslations("auth");
+  const tCommon = useTranslations("common");
   const router = useRouter();
 
-  useEffect(() => {
-    if (state.success) {
-      router.push("/");
-    }
-  }, [state.success, router]);
+  const isCompleted = state.status === FORM_STATUS.SUCCESS;
+  const fieldErrorCount = Object.keys(state.fieldErrors ?? {}).length;
+  const showErrorLabel = fieldErrorCount > 1;
 
-  const isCompleted = state.success
+  useEffect(() => {
+    if (state.status !== FORM_STATUS.SUCCESS) {
+      return;
+    }
+
+    router.replace("/");
+  }, [router, state.status]);
+
   return (
     <form action={action} className="flex flex-col gap-2">
-      {isCompleted && (
-        <div className="h-[132px] grid place-content-center">
-          <ZIcon type="mina" name="spinner" className="size-8 animate-spin duration-700" />
-        </div>
-      )}
-      {!isCompleted && (
+      {isCompleted ? (
+        <AuthPendingState
+          className="h-[132px]"
+          label={tCommon("actions.redirecting")}
+        />
+      ) : (
         <>
           <Input
             type="text"
-            name={"name"}
-            placeholder={common("fields.name")}
-            required
+            name="name"
+            autoComplete="name"
+            placeholder={tCommon("fields.name")}
             defaultValue={state.values.name}
-            isInvalid={!!state.fieldErrors?.name}
-            showErrorLabel={showError}
+            isInvalid={Boolean(state.fieldErrors?.name)}
+            showErrorLabel={showErrorLabel}
+            required
           />
           <Input
             type="email"
-            name={"email"}
-            placeholder={common("fields.email")}
+            name="email"
+            autoComplete="email"
+            placeholder={tCommon("fields.email")}
             defaultValue={state.values.email}
-            isInvalid={!!state.fieldErrors?.email}
-            showErrorLabel={showError}
+            isInvalid={Boolean(state.fieldErrors?.email)}
+            showErrorLabel={showErrorLabel}
             required
           />
           <InputPassword
-            name={"password"}
-            placeholder={common("fields.password")}
+            name="password"
+            autoComplete="new-password"
+            placeholder={tCommon("fields.password")}
             defaultValue={state.values.password}
-            isInvalid={!!state.fieldErrors?.password}
-            showErrorLabel={showError}
+            isInvalid={Boolean(state.fieldErrors?.password)}
+            showErrorLabel={showErrorLabel}
             required
           />
 
-          {!state.success && (
-            <FormErrors
-              fieldErrors={state.fieldErrors}
-            />
-          )}
-
+          <FormErrors
+            fieldErrors={state.fieldErrors}
+            formError={state.formError}
+          />
         </>
       )}
-      <div className="flex gap-2 justify-end mt-2">
-        <Link href="/auth/login">
-          <Button type="button" variant="outline" size="icon">
-            <ZIcon type="mina" name="login" />
-          </Button>
-        </Link>
-        <Button className="w-fit" disabled={isPending}>
-          <p>{isPending ? auth("actions.loading") : auth("actions.signUp")}</p>
+
+      <div className="mt-2 flex justify-end gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          asChild
+          aria-label={tAuth("actions.sign_in")}
+        >
+          <Link href="/login">
+            <CoreArrowRightToBracket aria-hidden="true" />
+          </Link>
+        </Button>
+        <Button type="submit" disabled={isPending || isCompleted}>
+          {isPending ? tCommon("actions.loading") : tAuth("actions.sign_up")}
         </Button>
       </div>
     </form>
   );
-}
 
-export { SignUpForm }
+};
+
+export { SignUpForm };

@@ -1,98 +1,112 @@
-"use client"
+"use client";
 
-import { useActionState, useEffect } from "react"
-import { ResetPasswordState } from "../../types/reset-password.types"
-import { resetPasswordAction } from "../../actions/reset-password/reset-password.action"
-import { useTranslations } from "next-intl"
-import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
-import { ZIcon } from "@zcorvus/z-icons/react"
-import { Link } from "@/i18n/navigation"
-import { FormErrors } from "@/components/common/FormErrors"
-import { redirect } from "@/i18n/navigation";
-import { InputPassword } from "@/components/ui/input-password"
+import { useActionState, useEffect, useRef } from "react";
+import { CoreArrowRightToBracket } from "@zcorvus/core-react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { FormErrors } from "@/components/common/form-errors";
+import { Button } from "@/components/ui/button";
+import { InputPassword } from "@/components/ui/input-password";
+import { Link, useRouter } from "@/i18n/navigation";
+import { FORM_STATUS } from "@/lib/forms/form-status";
+import { resetPasswordAction } from "../../actions/reset-password/reset-password.action";
+import { AuthPendingState } from "../auth-pending-state";
+import type { ResetPasswordState } from "../../types/form.types";
 
 interface ResetPasswordFormProps {
-  token: string
-  locale: string
+  token: string;
 }
 
-const ResetPasswordForm = ({ token, locale }: ResetPasswordFormProps) => {
-  const [state, action, isPending] = useActionState<ResetPasswordState, FormData>(
-    resetPasswordAction.bind(null, token),
-    {
-      success: false,
-      error: null,
-      values: {
-        newPassword: "",
-        confirmPassword: "",
-      }
-    }
-  )
+const INITIAL_STATE: ResetPasswordState = {
+  status: FORM_STATUS.IDLE,
+  values: {
+    confirmPassword: "",
+    newPassword: "",
+  },
+};
 
-  const auth = useTranslations("auth")
-  const common = useTranslations("common")
+const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
+
+  const [state, action, isPending] = useActionState<ResetPasswordState, FormData>(resetPasswordAction.bind(null, token), INITIAL_STATE);
+  const tAuth = useTranslations("auth");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+  const hasShownSuccessToast = useRef(false);
+
+  const isCompleted = state.status === FORM_STATUS.SUCCESS;
+  const fieldErrorCount = Object.keys(state.fieldErrors ?? {}).length;
+  const showErrorLabel = fieldErrorCount > 1;
 
   useEffect(() => {
-    if (state.success) {
-      toast.success(auth("screens.resetPassword.message"))
-      const timer = setTimeout(() => {
-        redirect({ href: "/auth/login", locale: locale })
-      }, 2000)
-
-      return () => clearTimeout(timer)
+    if (!isCompleted) {
+      return;
     }
-  }, [auth, state.success, locale])
 
-  const isCompleted = state.success
+    if (!hasShownSuccessToast.current) {
+      hasShownSuccessToast.current = true;
+      toast.success(tAuth("screens.reset_password.message"));
+    }
+
+    const timer = window.setTimeout(() => {
+      router.replace("/login");
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [isCompleted, router, tAuth]);
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      {isCompleted && (
-        <div className="h-[80px] grid place-content-center">
-          <ZIcon type="mina" name="spinner" className="size-8 animate-spin duration-700" />
-        </div>
-      )}
-      {!isCompleted && (
+      {isCompleted ? (
+        <AuthPendingState
+          className="h-20"
+          label={tCommon("actions.redirecting")}
+        />
+      ) : (
         <>
           <InputPassword
-            name={"newPassword"}
-            placeholder={common("fields.newPassword")}
+            name="newPassword"
+            autoComplete="new-password"
+            placeholder={tCommon("fields.newPassword")}
             defaultValue={state.values.newPassword}
-            isInvalid={!!state.fieldErrors?.newPassword}
+            isInvalid={Boolean(state.fieldErrors?.newPassword)}
+            showErrorLabel={showErrorLabel}
             required
-            disabled={state.success}
           />
-
           <InputPassword
-            name={"confirmPassword"}
-            placeholder={common("fields.confirmPassword")}
+            name="confirmPassword"
+            autoComplete="new-password"
+            placeholder={tCommon("fields.confirmPassword")}
             defaultValue={state.values.confirmPassword}
-            isInvalid={!!state.fieldErrors?.confirmPassword}
+            isInvalid={Boolean(state.fieldErrors?.confirmPassword)}
+            showErrorLabel={showErrorLabel}
             required
-            disabled={state.success}
           />
 
-          {!state.success && (
-            <FormErrors
-              fieldErrors={state.fieldErrors}
-            />
-          )}
+          <FormErrors
+            fieldErrors={state.fieldErrors}
+            formError={state.formError}
+          />
         </>
       )}
 
-      <div className="flex gap-2 justify-end mt-2">
-        <Link href="/auth/login">
-          <Button type="button" variant="outline" size="icon">
-            <ZIcon type="mina" name="login" />
-          </Button>
-        </Link>
-        <Button className="w-fit" disabled={isPending || state.success}>
-          <p>{isPending ? auth("actions.loading") : common("actions.confirm")}</p>
+      <div className="mt-2 flex justify-end gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          asChild
+          aria-label={tAuth("actions.sign_in")}
+        >
+          <Link href="/login">
+            <CoreArrowRightToBracket aria-hidden="true" />
+          </Link>
+        </Button>
+        <Button type="submit" disabled={isPending || isCompleted}>
+          {isPending ? tCommon("actions.loading") : tCommon("actions.confirm")}
         </Button>
       </div>
     </form>
-  )
-}
+  );
 
-export { ResetPasswordForm }
+};
+
+export { ResetPasswordForm };

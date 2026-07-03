@@ -1,82 +1,116 @@
-"use client"
+"use client";
 
-import { InputOTPMethod, METHOD_AUTH, MethodAuth } from "@/components/ui/input-otp-method"
-import { useActionState, useEffect, useRef, useState } from "react"
-import { VerifyTwoFactorState } from "../../types/verify-two-factor.types"
-import { useRouter } from "@/i18n/navigation"
-import { useTranslations } from "next-intl"
-import { cn } from "@/lib/utils/cn"
-import { REGEXP_ONLY_DIGITS } from "input-otp"
-import { Button } from "@/components/ui/button"
-import { FormErrors } from "@/components/common/FormErrors"
-import { verifyTwoFactorAction } from "../../actions/verify-two-factor/verify-two-factor.action"
+import { useActionState, useEffect, useRef, useState } from "react";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import {
+  InputOTPMethod,
+  METHOD_AUTH,
+  type MethodAuth,
+} from "@/components/ui/input-otp-method";
+import { FormErrors } from "@/components/common/form-errors";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "@/i18n/navigation";
+import { FORM_STATUS } from "@/lib/forms/form-status";
+import { cn } from "@/lib/utils/cn";
+import { useTranslations } from "next-intl";
+import { verifyTwoFactorAction } from "../../actions/verify-two-factor/verify-two-factor.action";
+import { AuthPendingState } from "../auth-pending-state";
+import type { TwoFactorState } from "../../types/form.types";
+
+const INITIAL_STATE: TwoFactorState = {
+  status: FORM_STATUS.IDLE,
+  values: {
+    backupCode: "",
+    totpCode: "",
+  },
+};
 
 const TwoFactorForm = () => {
 
-  const [method, setMethod] = useState<MethodAuth>(METHOD_AUTH.TOTP)
-  const [codeTOTP, setCodeTOTP] = useState("")
-  const [codeBackup, setCodeBackup] = useState("")
+  const [method, setMethod] = useState<MethodAuth>(METHOD_AUTH.TOTP);
+  const [totpCode, setTotpCode] = useState("");
+  const [backupCode, setBackupCode] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const router = useRouter();
+  const tAuth = useTranslations("auth");
+  const tCommon = useTranslations("common");
 
-  const router = useRouter()
-  const formRef = useRef<HTMLFormElement>(null)
-  const t = useTranslations("common")
+  const [state, action, isPending] = useActionState<TwoFactorState, FormData>(
+    verifyTwoFactorAction,
+    INITIAL_STATE,
+  );
 
-  const [state, action, isPending] = useActionState<VerifyTwoFactorState, FormData>(verifyTwoFactorAction.bind(null, method), {
-    values: { totpCode: "", backupCode: "" },
-    fieldErrors: undefined,
-    error: null,
-    success: false
-  })
+  const isCompleted = state.status === FORM_STATUS.SUCCESS;
+  const isBackupMethod = method === METHOD_AUTH.BACKUP;
 
   useEffect(() => {
-    if (state.success) {
-      router.push("/")
+    if (state.status !== FORM_STATUS.SUCCESS) {
+      return;
     }
-  }, [state.success, router])
+
+    router.replace("/");
+  }, [router, state.status]);
 
   const handleToggleMethod = () => {
-    setMethod(method === METHOD_AUTH.TOTP ? METHOD_AUTH.BACKUP : METHOD_AUTH.TOTP)
-    setCodeTOTP("")
-    setCodeBackup("")
-  }
+    setMethod((current) =>
+      current === METHOD_AUTH.TOTP ? METHOD_AUTH.BACKUP : METHOD_AUTH.TOTP,
+    );
+    setTotpCode("");
+    setBackupCode("");
+  };
 
   const handleCodeChange = (code: string) => {
-    if (method === METHOD_AUTH.TOTP) {
-      setCodeTOTP(code)
-    } else {
-      setCodeBackup(code)
+    if (isBackupMethod) {
+      setBackupCode(code);
+      return;
     }
-  }
+
+    setTotpCode(code);
+  };
 
   return (
-    <form ref={formRef} action={action} className='flex flex-col gap-8'>
-      <InputOTPMethod
-        value={method === METHOD_AUTH.TOTP ? codeTOTP : codeBackup}
-        showSeparator={false}
-        method={method}
-        pattern={method === METHOD_AUTH.TOTP ? REGEXP_ONLY_DIGITS : undefined}
-        onChange={handleCodeChange}
-        inputSlotClassName={cn("sm:w-10 text-lg font-medium", method === METHOD_AUTH.BACKUP && "w-8")}
-        disabled={state.success || isPending}
-        onComplete={() => formRef.current?.requestSubmit()}
-      />
+    <form ref={formRef} action={action} className="flex flex-col gap-8">
+      {isCompleted ? (
+        <AuthPendingState
+          className="h-20"
+          label={tCommon("actions.redirecting")}
+        />
+      ) : (
+        <>
+          <InputOTPMethod
+            value={isBackupMethod ? backupCode : totpCode}
+            method={method}
+            showSeparator={false}
+            pattern={isBackupMethod ? undefined : REGEXP_ONLY_DIGITS}
+            onChange={handleCodeChange}
+            onComplete={() => formRef.current?.requestSubmit()}
+            inputSlotClassName={cn(isBackupMethod && "w-[clamp(1.75rem,7vw,2rem)]")}
+            disabled={isPending}
+          />
 
-      <Button
-        variant="link"
-        onClick={handleToggleMethod}
-        type="button"
-        className="text-muted-foreground hover:text-foreground w-fit self-end px-0"
-      >
-        {method === METHOD_AUTH.TOTP ? t("two_fa_methods.backup") : t("two_fa_methods.totp")}
-      </Button>
+          <Button
+            variant="link"
+            type="button"
+            className="self-end text-xs text-muted-foreground hover:text-foreground"
+            onClick={handleToggleMethod}
+          >
+            {isBackupMethod
+              ? tAuth("actions.use_totp_code")
+              : tAuth("actions.use_backup_code")}
+          </Button>
 
-      <FormErrors fieldErrors={state.fieldErrors} />
+          <FormErrors
+            fieldErrors={state.fieldErrors}
+            formError={state.formError}
+          />
+        </>
+      )}
 
-      <input type="hidden" name="totpCode" value={codeTOTP} />
-      <input type="hidden" name="backupCode" value={codeBackup} />
+      <input type="hidden" name="totpCode" value={totpCode} />
+      <input type="hidden" name="backupCode" value={backupCode} />
     </form>
-  )
+  );
 
-}
+};
 
-export { TwoFactorForm }
+export { TwoFactorForm };
