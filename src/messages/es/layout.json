@@ -1,6 +1,7 @@
 {
   "sidebar": {
-    "active_workspace": "Workspace activo"
+    "active_workspace": "Workspace activo",
+    "content": "Contenido"
   },
   "user_menu": {
     "loading": "Cargando usuario",

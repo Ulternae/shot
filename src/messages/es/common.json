@@ -7,12 +7,11 @@
   "routes": {
     "dashboard": "Dashboard",
     "general": "General",
-    "projects": "Proyectos",
-    "incidents": "Incidencias",
     "map": "Mapa",
     "organizations": "Organizaciones",
     "settings": "Configuración",
     "security": "Seguridad",
+    "capture": "Tomar foto",
     "password": "Contraseña",
     "2fa": "2FA",
     "recovery-codes": "Códigos de recuperación",

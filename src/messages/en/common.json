@@ -7,12 +7,11 @@
   "routes": {
     "dashboard": "Dashboard",
     "general": "General",
-    "projects": "Projects",
-    "incidents": "Incidents",
     "map": "Map",
     "organizations": "Organizations",
     "settings": "Settings",
     "security": "Security",
+    "capture": "Take photo",
     "password": "Password",
     "2fa": "2FA",
     "recovery-codes": "Recovery codes",

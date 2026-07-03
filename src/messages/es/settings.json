@@ -1,0 +1,122 @@
+{
+  "title": "Configuración",
+  "description": "Administra tu cuenta, seguridad y preferencias.",
+  "navigation": {
+    "general": "General",
+    "security": "Seguridad"
+  },
+  "common": {
+    "configured": "Configurado",
+    "required": "Requerido",
+    "verified": "Verificado",
+    "pending": "Pendiente",
+    "enabled": "Activo",
+    "disabled": "Inactivo",
+    "unknown": "Sin fecha"
+  },
+  "general": {
+    "profile": {
+      "title": "Perfil",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "email_verified": "Verificado",
+      "email_unverified": "Pendiente",
+      "member_since": "Miembro desde {date}"
+    },
+    "preferences": {
+      "title": "Preferencias",
+      "language": "Idioma",
+      "language_description": "Cambia el idioma de la interfaz cuando lo necesites.",
+      "theme": "Tema",
+      "theme_description": "Ajusta la apariencia de Shot para trabajar con comodidad."
+    },
+    "security": {
+      "title": "Seguridad",
+      "email": "Verificación de correo",
+      "email_ok": "Tu correo está verificado.",
+      "email_pending": "Tu correo todavía necesita verificación.",
+      "password": "Contraseña",
+      "password_ok": "Última actualización: {date}.",
+      "password_missing": "Agrega una contraseña local para proteger acciones sensibles.",
+      "two_factor": "Autenticación en dos pasos",
+      "two_factor_ok": "2FA está activo en tu cuenta.",
+      "two_factor_missing": "Activa 2FA para proteger el acceso a Shot."
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "security_alerts": "Alertas de seguridad",
+      "security_alerts_description": "Recibe avisos cuando cambie tu contraseña o configuración 2FA.",
+      "enabled": "Activadas"
+    }
+  },
+  "security": {
+    "overview": {
+      "password": {
+        "title": "Contraseña",
+        "enabled": "Tu cuenta tiene una contraseña local configurada.",
+        "missing": "Agrega una contraseña antes de activar flujos sensibles.",
+        "create": "Crear",
+        "update": "Actualizar"
+      },
+      "email": {
+        "title": "Correo",
+        "verified": "Tu correo está verificado.",
+        "unverified": "Verifica tu correo para desbloquear acciones sensibles."
+      },
+      "two_factor": {
+        "title": "2FA",
+        "enabled": "Tu cuenta requiere un código adicional al iniciar sesión.",
+        "disabled": "Activa 2FA para sumar una capa de protección.",
+        "enable": "Activar",
+        "manage": "Gestionar"
+      }
+    },
+    "sessions": {
+      "title": "Sesiones",
+      "current": "Sesión actual",
+      "device": "Dispositivo",
+      "unknown_device": "Dispositivo desconocido",
+      "last_seen": "Última actividad: {date}",
+      "no_activity": "Sin actividad reciente",
+      "active": "Activa",
+      "revoke": "Revocar"
+    },
+    "password": {
+      "title": "Contraseña",
+      "set_title": "Establece una contraseña",
+      "update_title": "Actualiza tu contraseña",
+      "description": "Usa una contraseña fuerte para proteger acciones sensibles.",
+      "current_password": "Contraseña actual",
+      "new_password": "Nueva contraseña",
+      "confirm_password": "Confirmar contraseña",
+      "revoke_other_sessions": "Cerrar otras sesiones activas",
+      "requirements": "Requisitos",
+      "min_length": "Al menos 8 caracteres",
+      "must_match": "La confirmación debe coincidir",
+      "must_be_different": "Debe ser diferente a la contraseña actual",
+      "success": "Contraseña actualizada."
+    },
+    "two_factor": {
+      "title": "Autenticación en dos pasos",
+      "required_title": "Antes de activar 2FA",
+      "required_description": "Necesitas correo verificado y una contraseña local.",
+      "download_app": "Instala una app de autenticación",
+      "download_app_description": "Usa una app compatible con códigos temporales.",
+      "confirm_password": "Confirma tu contraseña",
+      "confirm_password_description": "Reautentica tu sesión antes de modificar la seguridad.",
+      "scan_qr": "Escanea el código QR",
+      "scan_qr_description": "Vincula Shot con tu app de autenticación.",
+      "verify_code": "Verifica el código",
+      "verify_code_description": "Ingresa el código temporal para confirmar la configuración.",
+      "save_codes": "Guarda tus códigos",
+      "save_codes_description": "Conserva tus códigos de respaldo en un lugar seguro.",
+      "active_title": "2FA está activo",
+      "active_description": "Tu cuenta ya requiere un código adicional.",
+      "recovery_codes": "Códigos de respaldo",
+      "refresh_codes": "Regenerar códigos",
+      "disable": "Desactivar 2FA",
+      "copy_secret": "Copiar secreto",
+      "finish": "Finalizar"
+    }
+  }
+}

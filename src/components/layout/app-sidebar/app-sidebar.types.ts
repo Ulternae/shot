@@ -1,6 +1,7 @@
 import type { CoreHouseProps } from "@zcorvus/core-react";
+import type { ComponentType } from "react";
 
-type NavigationIcon = React.ComponentType<CoreHouseProps>;
+type NavigationIcon = ComponentType<CoreHouseProps>;
 
 interface NavigationItem {
   label: string;
@@ -8,6 +9,7 @@ interface NavigationItem {
   icon: NavigationIcon;
   badge?: string;
   requiresAuth?: boolean;
+  children?: NavigationItem[];
 }
 
 interface NavigationGroup {

@@ -2,11 +2,12 @@
 
 import {
   CoreBuilding,
-  CoreClipboard,
-  CoreFolder,
+  CoreCamera,
   CoreGear,
   CoreHouse,
   CoreMap,
+  CoreShieldCheck,
+  CoreSignalFair,
 } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -52,20 +53,8 @@ const AppSidebar = () => {
       ],
     },
     {
-      label: tRoutes("general"),
+      label: tSidebar("content"),
       items: [
-        {
-          label: tRoutes("projects"),
-          href: "/projects",
-          icon: CoreFolder,
-          requiresAuth: true
-        },
-        {
-          label: tRoutes("incidents"),
-          href: "/incidents",
-          icon: CoreClipboard,
-          requiresAuth: true
-        },
         {
           label: tRoutes("map"),
           href: "/map",
@@ -78,14 +67,34 @@ const AppSidebar = () => {
           icon: CoreBuilding,
           requiresAuth: true,
         },
+        {
+          label: tRoutes("settings"),
+          href: "/settings",
+          icon: CoreGear,
+          requiresAuth: true,
+          children: [
+            {
+              label: tRoutes("general"),
+              href: "/settings/general",
+              icon: CoreSignalFair,
+              requiresAuth: true,
+            },
+            {
+              label: tRoutes("security"),
+              href: "/settings/security",
+              icon: CoreShieldCheck,
+              requiresAuth: true,
+            },
+          ],
+        },
       ],
     },
   ];
 
   const footerItem: NavigationItem = {
-    label: tRoutes("settings"),
-    href: "/settings",
-    icon: CoreGear,
+    label: tRoutes("capture"),
+    href: "/capture",
+    icon: CoreCamera,
     requiresAuth: true,
   };
 
