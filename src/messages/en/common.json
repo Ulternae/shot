@@ -11,7 +11,12 @@
     "incidents": "Incidents",
     "map": "Map",
     "organizations": "Organizations",
-    "settings": "Settings"
+    "settings": "Settings",
+    "security": "Security",
+    "password": "Password",
+    "2fa": "2FA",
+    "recovery-codes": "Recovery codes",
+    "refresh-codes": "Refresh codes"
   },
   "fields": {
     "email": "Email",

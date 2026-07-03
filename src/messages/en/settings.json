@@ -1,0 +1,122 @@
+{
+  "title": "Settings",
+  "description": "Manage your account, security, and preferences.",
+  "navigation": {
+    "general": "General",
+    "security": "Security"
+  },
+  "common": {
+    "configured": "Configured",
+    "required": "Required",
+    "verified": "Verified",
+    "pending": "Pending",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "unknown": "No date"
+  },
+  "general": {
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "email_verified": "Verified",
+      "email_unverified": "Pending",
+      "member_since": "Member since {date}"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "language": "Language",
+      "language_description": "Change the interface language whenever you need.",
+      "theme": "Theme",
+      "theme_description": "Adjust Shot's appearance for comfortable work."
+    },
+    "security": {
+      "title": "Security",
+      "email": "Email verification",
+      "email_ok": "Your email is verified.",
+      "email_pending": "Your email still needs verification.",
+      "password": "Password",
+      "password_ok": "Last update: {date}.",
+      "password_missing": "Add a local password to protect sensitive actions.",
+      "two_factor": "Two-factor authentication",
+      "two_factor_ok": "2FA is active on your account.",
+      "two_factor_missing": "Enable 2FA to protect access to Shot."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "security_alerts": "Security alerts",
+      "security_alerts_description": "Receive alerts when your password or 2FA settings change.",
+      "enabled": "Enabled"
+    }
+  },
+  "security": {
+    "overview": {
+      "password": {
+        "title": "Password",
+        "enabled": "Your account has a local password configured.",
+        "missing": "Add a password before enabling sensitive flows.",
+        "create": "Create",
+        "update": "Update"
+      },
+      "email": {
+        "title": "Email",
+        "verified": "Your email is verified.",
+        "unverified": "Verify your email to unlock sensitive actions."
+      },
+      "two_factor": {
+        "title": "2FA",
+        "enabled": "Your account requires an additional code when signing in.",
+        "disabled": "Enable 2FA to add another layer of protection.",
+        "enable": "Enable",
+        "manage": "Manage"
+      }
+    },
+    "sessions": {
+      "title": "Sessions",
+      "current": "Current session",
+      "device": "Device",
+      "unknown_device": "Unknown device",
+      "last_seen": "Last activity: {date}",
+      "no_activity": "No recent activity",
+      "active": "Active",
+      "revoke": "Revoke"
+    },
+    "password": {
+      "title": "Password",
+      "set_title": "Set a password",
+      "update_title": "Update your password",
+      "description": "Use a strong password to protect sensitive actions.",
+      "current_password": "Current password",
+      "new_password": "New password",
+      "confirm_password": "Confirm password",
+      "revoke_other_sessions": "Sign out other active sessions",
+      "requirements": "Requirements",
+      "min_length": "At least 8 characters",
+      "must_match": "Confirmation must match",
+      "must_be_different": "Must be different from current password",
+      "success": "Password updated."
+    },
+    "two_factor": {
+      "title": "Two-factor authentication",
+      "required_title": "Before enabling 2FA",
+      "required_description": "You need a verified email and a local password.",
+      "download_app": "Install an authentication app",
+      "download_app_description": "Use an app compatible with temporary codes.",
+      "confirm_password": "Confirm your password",
+      "confirm_password_description": "Re-authenticate your session before changing security.",
+      "scan_qr": "Scan the QR code",
+      "scan_qr_description": "Link Shot with your authentication app.",
+      "verify_code": "Verify the code",
+      "verify_code_description": "Enter the temporary code to confirm setup.",
+      "save_codes": "Save your codes",
+      "save_codes_description": "Keep your recovery codes somewhere safe.",
+      "active_title": "2FA is active",
+      "active_description": "Your account already requires an additional code.",
+      "recovery_codes": "Recovery codes",
+      "refresh_codes": "Refresh codes",
+      "disable": "Disable 2FA",
+      "copy_secret": "Copy secret",
+      "finish": "Finish"
+    }
+  }
+}

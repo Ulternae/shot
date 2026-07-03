@@ -11,7 +11,12 @@
     "incidents": "Incidencias",
     "map": "Mapa",
     "organizations": "Organizaciones",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "security": "Seguridad",
+    "password": "Contraseña",
+    "2fa": "2FA",
+    "recovery-codes": "Códigos de recuperación",
+    "refresh-codes": "Renovar códigos"
   },
   "fields": {
     "email": "Correo electrónico",
