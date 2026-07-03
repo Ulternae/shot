@@ -66,7 +66,7 @@ const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
           <InputPassword
             name="newPassword"
             autoComplete="new-password"
-            placeholder={tCommon("fields.newPassword")}
+            placeholder={tCommon("fields.new_password")}
             defaultValue={state.values.newPassword}
             isInvalid={Boolean(state.fieldErrors?.newPassword)}
             showErrorLabel={showErrorLabel}
@@ -75,7 +75,7 @@ const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
           <InputPassword
             name="confirmPassword"
             autoComplete="new-password"
-            placeholder={tCommon("fields.confirmPassword")}
+            placeholder={tCommon("fields.confirm_password")}
             defaultValue={state.values.confirmPassword}
             isInvalid={Boolean(state.fieldErrors?.confirmPassword)}
             showErrorLabel={showErrorLabel}

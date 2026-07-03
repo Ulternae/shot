@@ -17,10 +17,10 @@
     "email": "Email",
     "password": "Password",
     "name": "Name",
-    "newPassword": "New password",
-    "confirmPassword": "Confirm password",
-    "totpCode": "2FA code",
-    "backupCode": "Backup code",
+    "new_password": "New password",
+    "confirm_password": "Confirm password",
+    "totp_code": "2FA code",
+    "backup_code": "Backup code",
     "error": "Error"
   },
   "actions": {

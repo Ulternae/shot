@@ -17,10 +17,10 @@
     "email": "Correo electrónico",
     "password": "Contraseña",
     "name": "Nombre",
-    "newPassword": "Nueva contraseña",
-    "confirmPassword": "Confirmar contraseña",
-    "totpCode": "Código 2FA",
-    "backupCode": "Código de respaldo",
+    "new_password": "Nueva contraseña",
+    "confirm_password": "Confirmar contraseña",
+    "totp_code": "Código 2FA",
+    "backup_code": "Código de respaldo",
     "error": "Error"
   },
   "actions": {

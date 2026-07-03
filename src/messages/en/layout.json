@@ -1,0 +1,14 @@
+{
+  "user_menu": {
+    "loading": "Loading user",
+    "open_menu": "Open user menu",
+    "sign_in": "Sign in",
+    "profile": "Profile",
+    "member_since": "Member since",
+    "logout": "Sign out",
+    "locales": {
+      "es": "Spanish",
+      "en": "English"
+    }
+  }
+}

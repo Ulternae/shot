@@ -1,19 +1,7 @@
 {
   "brand": {
     "footer": {
-      "tagline": "Acceso seguro. Control total."
-    }
-  },
-  "verify_account": {
-    "subject": "Verifica tu cuenta",
-    "preview": "Confirma tu correo para activar tu cuenta en Netmee",
-    "heading": "Verifica tu cuenta",
-    "body": {
-      "welcome": "Hola {name}, ¡Gracias por registrarte en Netmee! Por favor, verifica tu dirección de correo electrónico para comenzar.",
-      "button": "Verificar Correo",
-      "ignore_title": "¿No te registraste?",
-      "ignore_text": "No te preocupes, puedes ignorar este correo de forma segura.",
-      "link": "Si el botón no funciona, copia y pega el enlace de abajo en tu navegador:"
+      "tagline": "Capturas verificables. Control total."
     }
   },
   "subjects": {
@@ -24,31 +12,39 @@
     "two_factor_enabled": "Se activó la autenticación en dos pasos",
     "two_factor_disabled": "Se desactivó la autenticación en dos pasos"
   },
+  "verify_account": {
+    "preview": "Confirma tu correo para activar tu cuenta en Shot",
+    "heading": "Verifica tu cuenta",
+    "body": {
+      "welcome": "Hola {name}, gracias por registrarte en Shot. Verifica tu correo electrónico para comenzar.",
+      "button": "Verificar correo",
+      "ignore_title": "¿No te registraste?",
+      "ignore_text": "No te preocupes, puedes ignorar este correo de forma segura.",
+      "link": "Si el botón no funciona, copia y pega el enlace de abajo en tu navegador:"
+    }
+  },
   "reset_password": {
-    "subject": "Restablece tu contraseña",
-    "preview": "Solicitud para restablecer tu contraseña en Netmee",
+    "preview": "Solicitud para restablecer tu contraseña en Shot",
     "heading": "Restablece tu contraseña",
     "body": {
-      "request": "Hola {name}, recibimos una solicitud para restablecer la contraseña de la cuenta, haz clic en el siguiente enlace para crear una nueva contraseña:",
+      "request": "Hola {name}, recibimos una solicitud para restablecer la contraseña de tu cuenta. Usa el siguiente enlace para crear una nueva contraseña:",
       "button": "Restablecer contraseña",
       "ignore_title": "¿Recibiste este correo por error?",
       "ignore_text": "No te preocupes, puedes ignorarlo."
     }
   },
   "backup_codes_regenerated": {
-    "subject": "Se generaron nuevos códigos de respaldo",
-    "preview": "Regeneramos tus códigos de respaldo de Netmee",
+    "preview": "Regeneramos tus códigos de respaldo de Shot",
     "heading": "Códigos de respaldo actualizados",
     "body": {
       "greeting": "Hola {name},",
-      "message": "se generaron nuevos códigos de respaldo para tu cuenta. Los anteriores ya no funcionan. Revisa tu panel de seguridad si no los guardaste.",
+      "message": "se generaron nuevos códigos de respaldo para tu cuenta. Los anteriores ya no funcionan.",
       "button": "Gestionar códigos de respaldo",
       "footer": "Si no fuiste tú, protege tu cuenta desde el panel de seguridad."
     }
   },
   "password_changed": {
-    "subject": "Tu contraseña fue cambiada",
-    "preview": "Detectamos un cambio de contraseña en tu cuenta de Netmee",
+    "preview": "Detectamos un cambio de contraseña en tu cuenta de Shot",
     "heading": "Contraseña actualizada",
     "body": {
       "greeting": "Hola {name},",
@@ -58,8 +54,7 @@
     }
   },
   "two_factor_enabled": {
-    "subject": "Se activó la autenticación en dos pasos",
-    "preview": "El 2FA ahora está activo en tu cuenta de Netmee",
+    "preview": "El 2FA ahora está activo en tu cuenta de Shot",
     "heading": "2FA habilitado",
     "body": {
       "greeting": "Hola {name},",
@@ -69,8 +64,7 @@
     }
   },
   "two_factor_disabled": {
-    "subject": "Se desactivó la autenticación en dos pasos",
-    "preview": "Se desactivó el 2FA en tu cuenta de Netmee",
+    "preview": "Se desactivó el 2FA en tu cuenta de Shot",
     "heading": "2FA deshabilitado",
     "body": {
       "greeting": "Hola {name},",

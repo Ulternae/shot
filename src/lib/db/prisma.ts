@@ -4,11 +4,12 @@ import { PrismaClient } from "@prisma/client";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { serverEnv } from "@/config/env.server";
 
-const createPrismaClient = () => {
-  const adapter = new PrismaLibSql({
-    url: serverEnv.DATABASE_URL,
-  });
+const adapter = new PrismaLibSql({
+  url: serverEnv.DATABASE_URL,
+  authToken: serverEnv.DATABASE_TOKEN
+});
 
+const createPrismaClient = () => {
   return new PrismaClient({ adapter });
 };
 

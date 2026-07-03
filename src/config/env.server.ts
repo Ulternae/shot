@@ -5,6 +5,8 @@ const nonEmpty = z.string().min(1);
 const serverEnvSchema = z.object({
 
   DATABASE_URL: nonEmpty,
+  DATABASE_TOKEN: nonEmpty,
+
   BETTER_AUTH_SECRET: nonEmpty.min(32),
 
   // API keys

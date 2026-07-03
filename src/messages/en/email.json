@@ -1,19 +1,7 @@
 {
   "brand": {
     "footer": {
-      "tagline": "Secure access. Total control."
-    }
-  },
-  "verify_account": {
-    "subject": "Verify your account",
-    "preview": "Confirm your email to activate your account on Netmee",
-    "heading": "Verify your account",
-    "body": {
-      "welcome": "Hi {name}, thanks for signing up for Netmee! Please verify your email address to get started.",
-      "button": "Verify Email",
-      "ignore_title": "Didn't sign up?",
-      "ignore_text": "Don't worry, you can safely ignore this email.",
-      "link": "If the button doesn't work, copy and paste the link below into your browser:"
+      "tagline": "Verifiable captures. Total control."
     }
   },
   "subjects": {
@@ -24,31 +12,39 @@
     "two_factor_enabled": "Two-factor authentication enabled",
     "two_factor_disabled": "Two-factor authentication disabled"
   },
+  "verify_account": {
+    "preview": "Confirm your email to activate your Shot account",
+    "heading": "Verify your account",
+    "body": {
+      "welcome": "Hi {name}, thanks for signing up for Shot. Verify your email address to get started.",
+      "button": "Verify email",
+      "ignore_title": "Didn't sign up?",
+      "ignore_text": "Don't worry, you can safely ignore this email.",
+      "link": "If the button doesn't work, copy and paste the link below into your browser:"
+    }
+  },
   "reset_password": {
-    "subject": "Reset your password",
-    "preview": "Reset your password request for Netmee",
+    "preview": "Reset your Shot password",
     "heading": "Reset your password",
     "body": {
-      "request": "Hi {name}, we received a request to reset your account password, click the link below to create a new password:",
-      "button": "Reset Password",
+      "request": "Hi {name}, we received a request to reset your account password. Use the link below to create a new password:",
+      "button": "Reset password",
       "ignore_title": "Did you receive this email by mistake?",
       "ignore_text": "Don't worry, you can ignore it."
     }
   },
   "backup_codes_regenerated": {
-    "subject": "New backup codes generated",
-    "preview": "We regenerated your Netmee backup codes",
+    "preview": "We regenerated your Shot backup codes",
     "heading": "Backup codes refreshed",
     "body": {
       "greeting": "Hi {name},",
-      "message": "new backup codes were generated for your account. Previous codes no longer work, so make sure to store this new set in a safe place.",
+      "message": "new backup codes were generated for your account. Previous codes no longer work.",
       "button": "Manage backup codes",
       "footer": "If this wasn't you, secure your account from your security dashboard."
     }
   },
   "password_changed": {
-    "subject": "Your password was changed",
-    "preview": "We detected a password change on your Netmee account",
+    "preview": "We detected a password change on your Shot account",
     "heading": "Password updated",
     "body": {
       "greeting": "Hi {name},",
@@ -58,8 +54,7 @@
     }
   },
   "two_factor_enabled": {
-    "subject": "Two-factor authentication enabled",
-    "preview": "2FA is now active on your Netmee account",
+    "preview": "2FA is now active on your Shot account",
     "heading": "Two-factor enabled",
     "body": {
       "greeting": "Hi {name},",
@@ -69,8 +64,7 @@
     }
   },
   "two_factor_disabled": {
-    "subject": "Two-factor authentication disabled",
-    "preview": "2FA was turned off on your Netmee account",
+    "preview": "2FA was turned off on your Shot account",
     "heading": "Two-factor disabled",
     "body": {
       "greeting": "Hi {name},",
