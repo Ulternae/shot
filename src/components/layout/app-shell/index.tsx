@@ -1,0 +1,26 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { AppPreferences } from "@/components/common/app-preferences";
+import { AppHeader } from "@/components/layout/app-header";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+
+interface AppShellProps {
+  children: ReactNode;
+}
+
+function AppShell({ children }: AppShellProps) {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset className="relative">
+        <AppHeader />
+        <div className="px-3 pb-3 md:pl-4">{children}</div>
+        <AppPreferences className="absolute right-3 bottom-3 z-50 rounded-tl-lg rounded-br-lg bg-[color-mix(in_srgb,var(--background)_80%,transparent)] p-2 backdrop-blur-2xl" />
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+
+export { AppShell };
