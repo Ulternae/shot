@@ -51,11 +51,11 @@ const ForgotPasswordForm = () => {
       />
 
       {isCompleted ? (
-        <div className="relative mt-3 rounded-lg border border-border bg-background p-4 text-[13px] leading-tight text-foreground transition-colors">
-          <span className="absolute top-0 left-4 max-w-[calc(100%-2rem)] -translate-y-1/2 overflow-hidden text-ellipsis whitespace-nowrap bg-background px-2 text-[11px] font-semibold leading-none text-primary uppercase">
+        <div className="relative mt-3 rounded-lg border border-border bg-background px-3 py-4 text-[13px] leading-tight text-foreground transition-colors">
+          <span className="absolute top-0 left-3 max-w-[calc(100%-2rem)] -translate-y-1/2 overflow-hidden text-ellipsis whitespace-nowrap bg-background px-2 text-[11px] font-semibold leading-none text-primary uppercase">
             {tAuth("actions.email_sent")}
           </span>
-          <p className="m-0">{tAuth("screens.forgot_password.message")}</p>
+          <p className="m-0 text-xs">{tAuth("screens.forgot_password.message")}</p>
         </div>
       ) : (
         <FormErrors

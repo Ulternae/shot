@@ -47,6 +47,9 @@ importers:
       '@tanstack/react-virtual':
         specifier: ^3.14.5
         version: 3.14.5(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@zcorvus/bru-react':
+        specifier: ^0.1.0
+        version: 0.1.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       '@zcorvus/core-react':
         specifier: ^0.1.1
         version: 0.1.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -2614,6 +2617,15 @@ packages:
     resolution: {integrity: sha512-nAB74NfSNKknqQ1RrYj6uz8FcXEomu/MATJZxh/x+BArzN2U3JbOYC0APYzUIGhVY3m5hRxA8VPNdPBoG8txlA==}
     cpu: [x64]
     os: [win32]
+
+  '@zcorvus/bru-react@0.1.0':
+    resolution: {integrity: sha512-bkRYtTDggKpNugPgWQWYWohnAa4K60/C6ON4kfWJj0eUjdw4f01HKEmHtcH1PBiQ3JxPEmc8BAJWaelup+uBUw==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
 
   '@zcorvus/core-react@0.1.1':
     resolution: {integrity: sha512-iRiAOR3w11w9HVoCbfOV+e0AXpgDWz8zMIMmszoTcfi8laUXobHJHakGu2fvGAkp1tVtNMXZqPFZTHWMAQKCAA==}
@@ -7869,6 +7881,12 @@ snapshots:
 
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
+
+  '@zcorvus/bru-react@0.1.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      react: 19.2.4
+    optionalDependencies:
+      react-dom: 19.2.4(react@19.2.4)
 
   '@zcorvus/core-react@0.1.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
     dependencies:

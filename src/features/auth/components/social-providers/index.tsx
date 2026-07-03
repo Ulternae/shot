@@ -1,6 +1,6 @@
 "use client";
 
-import { CoreGlobe } from "@zcorvus/core-react";
+import { BruChrome } from "@zcorvus/bru-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/hooks/use-locale";
@@ -26,7 +26,7 @@ const SocialProviders = () => {
       onClick={signInWithGoogle}
       className="w-full [&_svg]:size-[18px]"
     >
-      <CoreGlobe aria-hidden="true" />
+      <BruChrome aria-hidden="true" />
       <span>{t("google")}</span>
     </Button>
   );

@@ -28,11 +28,11 @@ const AppPreferences = ({ className }: AppPreferencesProps) => {
       >
         <CoreSun
           aria-hidden="true"
-          className="hidden size-6 transition-transform motion-reduce:transition-none dark:block"
+          className="hidden transition-transform motion-reduce:transition-none dark:block"
         />
         <CoreMoon
           aria-hidden="true"
-          className="size-6 transition-transform motion-reduce:transition-none dark:hidden"
+          className="transition-transform motion-reduce:transition-none dark:hidden"
         />
       </Button>
       <Button variant="secondary" size="icon" asChild>
@@ -41,7 +41,7 @@ const AppPreferences = ({ className }: AppPreferencesProps) => {
           locale={nextLocale}
           aria-label={t("change_language")}
         >
-          <CoreLanguage aria-hidden="true" className="size-6 transition-transform motion-reduce:transition-none" />
+          <CoreLanguage aria-hidden="true" className="transition-transform motion-reduce:transition-none" />
         </Link>
       </Button>
     </div>

@@ -5,8 +5,8 @@ interface FormErrorsProps<TField extends string> {
   formError?: string;
 }
 
-const errorClassName = "relative rounded-lg border border-border bg-background p-4 text-[13px] text-foreground";
-const labelClassName = "absolute left-4 top-0 max-w-[calc(100%-2rem)] -translate-y-1/2 overflow-hidden text-ellipsis whitespace-nowrap bg-background px-2 text-[11px] font-semibold uppercase leading-none text-destructive";
+const errorClassName = "relative rounded-lg border border-border bg-background px-3 py-4 text-xs text-foreground";
+const labelClassName = "absolute left-3 top-0 max-w-[calc(100%-2rem)] -translate-y-1/2 overflow-hidden text-ellipsis whitespace-nowrap bg-background px-2 text-[11px] font-semibold uppercase leading-none text-destructive";
 const messagesClassName = "m-0 p-0 leading-tight";
 
 const fieldToTranslationKey = (field: string) =>
