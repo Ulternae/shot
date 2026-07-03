@@ -20,8 +20,8 @@ const AuthShell = async ({ children }: AuthShellProps) => {
   return (
     <main className="flex min-h-dvh flex-col overflow-hidden px-4 py-10 sm:px-8 sm:py-14 md:px-16 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] xl:grid-rows-[1fr] xl:gap-4">
       <section className="flex min-h-[calc(100dvh-5rem)] min-w-0 flex-col sm:min-h-[calc(100dvh-7rem)] xl:h-full xl:min-h-0">
-        <Link href="/" className="inline-flex items-center gap-1 self-start text-lg font-bold text-foreground uppercase transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={brand}>
-          <Logo />
+        <Link href="/" className="inline-flex items-center gap-2 self-start text-base font-semibold text-foreground uppercase tracking-wide transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={brand}>
+          <Logo className="size-7" />
           <span>{brand}</span>
         </Link>
 
@@ -35,11 +35,11 @@ const AuthShell = async ({ children }: AuthShellProps) => {
           <img src="/auth/background-light.png" alt="" className="h-full w-auto object-cover opacity-60 transition-opacity motion-reduce:transition-none dark:opacity-0" />
           <img src="/auth/background-dark.png" alt="" className="absolute inset-0 h-full w-auto object-cover opacity-0 transition-opacity motion-reduce:transition-none dark:opacity-60" />
         </div>
-        <section className="z-[1] self-start rounded-lg border border-border bg-[color-mix(in_srgb,var(--background)_10%,transparent)] p-4 backdrop-blur-md">
-          <h1 className="text-[clamp(1.875rem,5vw,2rem)] leading-none font-bold tracking-normal text-primary uppercase">{tAuth("title")}</h1>
-          <h2 className="text-[clamp(1.875rem,5vw,2rem)] leading-none font-semibold tracking-normal uppercase">{tAuth("description")}</h2>
+        <section className="z-1 flex flex-col gap-2 w-full max-w-[560px] self-start rounded-xl border border-border/80 bg-background/45 p-6 shadow-[0_18px_60px_rgb(0_0_0/0.18)] backdrop-blur-md dark:bg-background/30">
+          <h1 className="max-w-[12ch] text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] font-bold tracking-normal text-foreground uppercase">{tAuth("title")}</h1>
+          <p className="text-xs max-w-[36rem] leading-tight text-muted-foreground">{tAuth("description")}</p>
         </section>
-        <AppPreferences className="z-[1] self-end" />
+        <AppPreferences className="z-1 self-end" />
       </aside>
     </main>
   );
