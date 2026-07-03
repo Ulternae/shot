@@ -14,6 +14,7 @@
     "capture": "Take photo",
     "password": "Password",
     "2fa": "2FA",
+    "disable": "Disable",
     "recovery-codes": "Recovery codes",
     "refresh-codes": "Refresh codes"
   },

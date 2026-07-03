@@ -113,9 +113,18 @@
       "active_title": "2FA está activo",
       "active_description": "Tu cuenta ya requiere un código adicional.",
       "recovery_codes": "Códigos de respaldo",
+      "recovery_codes_description": "Estos códigos permiten recuperar el acceso si pierdes tu app de autenticación.",
       "refresh_codes": "Regenerar códigos",
+      "refresh_codes_description": "Genera un nuevo set de códigos. Los códigos anteriores dejarán de funcionar.",
       "disable": "Desactivar 2FA",
+      "disable_description": "Confirma tu contraseña para desactivar la autenticación en dos pasos.",
       "copy_secret": "Copiar secreto",
+      "manual_key": "Clave manual",
+      "start_setup": "Iniciar configuración",
+      "new_recovery_codes": "Nuevos códigos de respaldo",
+      "enabled_success": "2FA activado.",
+      "disabled_success": "2FA desactivado.",
+      "codes_refreshed_success": "Códigos regenerados.",
       "finish": "Finalizar"
     }
   },
