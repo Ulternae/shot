@@ -1,5 +1,5 @@
-import { Locale } from "@/i18n/routing";
-import { User } from "@/lib/auth/client";
+import type { Locale } from "@/i18n/routing";
+import type { User } from "@/lib/auth/client";
 
 type EmailUser = Pick<User, "email" | "name">;
 
