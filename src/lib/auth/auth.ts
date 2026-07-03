@@ -46,6 +46,7 @@ const auth = betterAuth({
     }),
     twoFactor({
       issuer: "Shot",
+      skipVerificationOnEnable: false,
     }),
   ],
 });

@@ -6,7 +6,12 @@ interface GetUserSecurityStateParams {
   userId: string;
 }
 
-const getUserSecurityState = async ({ userId }: GetUserSecurityStateParams) => {
+interface UserSecurity {
+  hasPassword: boolean;
+  passwordUpdatedAt: Date | null;
+}
+
+const getUserSecurityState = async ({ userId }: GetUserSecurityStateParams): Promise<UserSecurity> => {
   const account = await prisma.account.findFirst({
     where: {
       userId,
@@ -28,4 +33,4 @@ const getUserSecurityState = async ({ userId }: GetUserSecurityStateParams) => {
   };
 };
 
-export { getUserSecurityState };
+export { getUserSecurityState, type UserSecurity };
