@@ -79,7 +79,17 @@
       "last_seen": "Last activity: {date}",
       "no_activity": "No recent activity",
       "active": "Active",
-      "revoke": "Revoke"
+      "revoke": "Revoke",
+      "revoking": "Revoking...",
+      "revoke_all": "Revoke sessions",
+      "revoke_others_title": "Revoke the other sessions?",
+      "revoke_others_description": "Active sessions on other devices will be closed to protect your account. Your current session will stay active.",
+      "include_current_device": "Include this device",
+      "include_current_device_description": "Turn this on if you also want to close the session on this device.",
+      "revoke_session_success": "Session revoked.",
+      "revoke_sessions_success": "Sessions revoked.",
+      "revoke_current_success": "Sessions revoked. Sign in again.",
+      "revoke_error": "The sessions could not be revoked."
     },
     "password": {
       "title": "Password",

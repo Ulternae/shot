@@ -79,7 +79,17 @@
       "last_seen": "Última actividad: {date}",
       "no_activity": "Sin actividad reciente",
       "active": "Activa",
-      "revoke": "Revocar"
+      "revoke": "Revocar",
+      "revoking": "Revocando...",
+      "revoke_all": "Revocar sesiones",
+      "revoke_others_title": "¿Revocar las otras sesiones?",
+      "revoke_others_description": "Se cerrarán las sesiones activas en otros dispositivos para proteger tu cuenta. Tu sesión actual seguirá activa.",
+      "include_current_device": "Incluir este dispositivo",
+      "include_current_device_description": "Actívalo si también quieres cerrar la sesión en este dispositivo.",
+      "revoke_session_success": "Sesión revocada.",
+      "revoke_sessions_success": "Sesiones revocadas.",
+      "revoke_current_success": "Sesiones revocadas. Vuelve a iniciar sesión.",
+      "revoke_error": "No se pudieron revocar las sesiones."
     },
     "password": {
       "title": "Contraseña",

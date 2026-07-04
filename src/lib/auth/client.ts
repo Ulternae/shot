@@ -13,9 +13,7 @@ const authClient = createAuthClient({
       ac,
       roles: organizationRoles,
     }),
-    twoFactorClient({
-      twoFactorPage: "/2fa",
-    }),
+    twoFactorClient(),
   ],
 });
 
