@@ -52,7 +52,7 @@ const TwoFactorSettingsPage = async () => {
   }
 
   return (
-    <main className="max-w-5xl">
+    <main className="mx-auto flex h-full w-full max-w-5xl flex-1 flex-col">
       {session.user.twoFactorEnabled ? <TwoFactorActiveOverview /> : <TwoFactorEnableForm />}
     </main>
   );

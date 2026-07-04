@@ -159,6 +159,7 @@
       "disable": "Disable 2FA",
       "disable_description": "Confirm your password to disable two-factor authentication.",
       "copy_secret": "Copy secret",
+      "secret_copied": "Secret copied.",
       "manual_key": "Manual key",
       "start_setup": "Start setup",
       "new_recovery_codes": "New recovery codes",

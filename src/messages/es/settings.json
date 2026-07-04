@@ -159,6 +159,7 @@
       "disable": "Desactivar 2FA",
       "disable_description": "Confirma tu contraseña para desactivar la autenticación en dos pasos.",
       "copy_secret": "Copiar secreto",
+      "secret_copied": "Secreto copiado.",
       "manual_key": "Clave manual",
       "start_setup": "Iniciar configuración",
       "new_recovery_codes": "Nuevos códigos de respaldo",
