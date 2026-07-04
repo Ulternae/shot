@@ -1,124 +1,238 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { CoreCheck } from "@zcorvus/core-react";
 import { FormErrors } from "@/components/common/form-errors";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { InputOTPMethod } from "@/components/ui/input-otp-method";
 import { InputPassword } from "@/components/ui/input-password";
 import { Switch } from "@/components/ui/switch";
-import { FORM_STATUS } from "@/lib/forms/form-status";
-import { setPasswordAction } from "../../actions/set-password/set-password.action";
-import { updatePasswordAction } from "../../actions/update-password/update-password.action";
-import type { SetPasswordState, UpdatePasswordState } from "../../types/password-settings.types";
+import { cn } from "@/lib/utils/cn";
+import { PasswordStepIndicator } from "../password-step-indicator";
+import { PASSWORD_SETTINGS_STEP, usePasswordSettingsForm } from "./hooks/use-password-settings-form";
 
 interface PasswordSettingsFormProps {
   hasPassword: boolean;
+  isFresh: boolean;
+  userEmail: string;
 }
 
-const setInitialState: SetPasswordState = {
-  status: FORM_STATUS.IDLE,
-  values: {
-    confirmPassword: "",
-    newPassword: "",
-  },
-};
-
-const updateInitialState: UpdatePasswordState = {
-  status: FORM_STATUS.IDLE,
-  values: {
-    confirmPassword: "",
-    currentPassword: "",
-    newPassword: "",
-    revokeOtherSessions: "",
-  },
-};
-
-const PasswordSettingsForm = ({ hasPassword }: PasswordSettingsFormProps) => {
+const PasswordSettingsForm = ({ hasPassword, isFresh, userEmail }: PasswordSettingsFormProps) => {
   const t = useTranslations("settings.security.password");
   const common = useTranslations("common.actions");
-  const [revokeOtherSessions, setRevokeOtherSessions] = useState(false);
-  const [setState, setAction, isSettingPassword] = useActionState(setPasswordAction, setInitialState);
-  const [updateState, updateAction, isUpdatingPassword] = useActionState(updatePasswordAction, updateInitialState);
-  const state = hasPassword ? updateState : setState;
-  const isPending = hasPassword ? isUpdatingPassword : isSettingPassword;
-  const isCompleted = state.status === FORM_STATUS.SUCCESS;
-  const showErrorLabel = Object.keys(state.fieldErrors ?? {}).length > 1;
-
-  useEffect(() => {
-    if (isCompleted) {
-      toast.success(t("success"));
-    }
-  }, [isCompleted, t]);
+  const authActions = useTranslations("auth.actions");
+  const {
+    actions,
+    backupCode,
+    canSubmitPassword,
+    currentPasswordFieldError,
+    handleCodeChange,
+    handlePasswordChange,
+    handleToggleMethod,
+    isBackupMethod,
+    isPasswordCompleted,
+    isPasswordPending,
+    isReauthenticating,
+    isVerifyingTwoFactor,
+    method,
+    passwordFieldErrors,
+    passwordFormError,
+    passwordForm,
+    recommended,
+    reauthenticateState,
+    requiredRules,
+    revokeOtherSessions,
+    setRevokeOtherSessions,
+    showErrorLabel,
+    step,
+    steps,
+    totpCode,
+    twoFactorFormRef,
+    twoFactorState,
+  } = usePasswordSettingsForm({ hasPassword, isFresh, userEmail });
 
   return (
-    <form action={hasPassword ? updateAction : setAction} className="flex max-w-2xl flex-col gap-6">
-      <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)]">
-        <div className="flex flex-col gap-2">
-          {hasPassword && (
-            <InputPassword
-              name="currentPassword"
-              autoComplete="current-password"
-              placeholder={t("current_password")}
-              defaultValue={hasPassword ? updateState.values.currentPassword : ""}
-              isInvalid={Boolean(hasPassword && updateState.fieldErrors?.currentPassword)}
-              showErrorLabel={showErrorLabel}
-              disabled={isPending || isCompleted}
+    <div className="flex max-w-3xl flex-col gap-8">
+      <PasswordStepIndicator currentStep={step} steps={steps} />
+
+      {step === PASSWORD_SETTINGS_STEP.REAUTHENTICATE && (
+        <div className="flex max-w-xl flex-col gap-8">
+          <header>
+            <h2 className="text-xl font-semibold">{t("reauthenticate_title")}</h2>
+            <p className="mt-1 max-w-lg text-xs/relaxed text-muted-foreground">{t("reauthenticate_description")}</p>
+          </header>
+
+          <form action={actions.reauthenticateAction} className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <Input
+              containerClassName="sm:col-span-2"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder={t("email")}
+              defaultValue={reauthenticateState.values.email}
+              isInvalid={Boolean(reauthenticateState.fieldErrors?.email)}
+              disabled={isReauthenticating}
               required
             />
-          )}
-          <InputPassword
-            name="newPassword"
-            autoComplete="new-password"
-            placeholder={t("new_password")}
-            defaultValue={state.values.newPassword}
-            isInvalid={Boolean(state.fieldErrors?.newPassword)}
-            showErrorLabel={showErrorLabel}
-            disabled={isPending || isCompleted}
-            required
-          />
-          <InputPassword
-            name="confirmPassword"
-            autoComplete="new-password"
-            placeholder={t("confirm_password")}
-            defaultValue={state.values.confirmPassword}
-            isInvalid={Boolean(state.fieldErrors?.confirmPassword)}
-            showErrorLabel={showErrorLabel}
-            disabled={isPending || isCompleted}
-            required
-          />
-
-          {hasPassword && (
-            <label className="mt-4 flex items-center gap-2 text-xs/relaxed text-muted-foreground">
-              <Switch
-                checked={revokeOtherSessions}
-                disabled={isPending || isCompleted}
-                onCheckedChange={setRevokeOtherSessions}
+            <InputPassword
+              name="password"
+              autoComplete="current-password"
+              placeholder={t("current_password")}
+              defaultValue={reauthenticateState.values.password}
+              isInvalid={Boolean(reauthenticateState.fieldErrors?.password)}
+              disabled={isReauthenticating}
+              required
+            />
+            <Button type="submit" disabled={isReauthenticating}>
+              {isReauthenticating ? common("loading") : common("confirm")}
+            </Button>
+            <div className="sm:col-span-2">
+              <FormErrors
+                fieldErrors={reauthenticateState.fieldErrors}
+                formError={reauthenticateState.formError}
               />
-              <span>{t("revoke_other_sessions")}</span>
-              <input type="hidden" name="revokeOtherSessions" value={revokeOtherSessions ? "on" : ""} />
-            </label>
-          )}
-
-          <FormErrors fieldErrors={state.fieldErrors} formError={state.formError} />
+            </div>
+          </form>
         </div>
+      )}
 
-        <aside className="space-y-3 rounded-lg border border-border/70 bg-muted/20 p-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wide">{t("requirements")}</h3>
-          <ul className="space-y-2 text-xs/relaxed text-muted-foreground">
-            <li>{t("min_length")}</li>
-            <li>{t("must_match")}</li>
-            {hasPassword && <li>{t("must_be_different")}</li>}
-          </ul>
-        </aside>
-      </div>
+      {step === PASSWORD_SETTINGS_STEP.TWO_FACTOR && (
+        <div className="flex max-w-xl flex-col gap-8">
+          <header>
+            <h2 className="text-xl font-semibold">{t("two_factor_title")}</h2>
+            <p className="mt-1 max-w-lg text-xs/relaxed text-muted-foreground">{t("two_factor_description")}</p>
+          </header>
 
-      <div className="flex justify-end">
-        <Button type="submit" disabled={isPending || isCompleted}>
-          {isPending ? common("loading") : common("confirm")}
-        </Button>
-      </div>
-    </form>
+          <form ref={twoFactorFormRef} action={actions.twoFactorAction} className="flex flex-col gap-5">
+            <InputOTPMethod
+              value={isBackupMethod ? backupCode : totpCode}
+              method={method}
+              showSeparator={false}
+              pattern={isBackupMethod ? undefined : REGEXP_ONLY_DIGITS}
+              onChange={handleCodeChange}
+              onComplete={() => twoFactorFormRef.current?.requestSubmit()}
+              inputSlotClassName={cn(isBackupMethod && "w-[clamp(1.75rem,7vw,2rem)]")}
+              disabled={isVerifyingTwoFactor}
+            />
+            <Button
+              type="button"
+              variant="link"
+              className="self-end text-xs text-muted-foreground hover:text-foreground"
+              onClick={handleToggleMethod}
+            >
+              {isBackupMethod ? authActions("use_totp_code") : authActions("use_backup_code")}
+            </Button>
+            <FormErrors fieldErrors={twoFactorState.fieldErrors} formError={twoFactorState.formError} />
+            <input type="hidden" name="totpCode" value={totpCode} />
+            <input type="hidden" name="backupCode" value={backupCode} />
+          </form>
+        </div>
+      )}
+
+      {step === PASSWORD_SETTINGS_STEP.PASSWORD && (
+        <form action={hasPassword ? actions.updateAction : actions.setAction} className="flex flex-col gap-8">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)]">
+            <div className="flex flex-col gap-2">
+              {hasPassword && (
+                <InputPassword
+                  name="currentPassword"
+                  autoComplete="current-password"
+                  placeholder={t("current_password")}
+                  value={passwordForm.currentPassword}
+                  onChange={handlePasswordChange}
+                  isInvalid={Boolean(currentPasswordFieldError)}
+                  showErrorLabel={showErrorLabel}
+                  disabled={isPasswordPending || isPasswordCompleted}
+                  required
+                />
+              )}
+              <InputPassword
+                name="newPassword"
+                autoComplete="new-password"
+                placeholder={t("new_password")}
+                value={passwordForm.newPassword}
+                onChange={handlePasswordChange}
+                isInvalid={Boolean(passwordFieldErrors?.newPassword)}
+                showErrorLabel={showErrorLabel}
+                disabled={isPasswordPending || isPasswordCompleted}
+                required
+              />
+              <InputPassword
+                name="confirmPassword"
+                autoComplete="new-password"
+                placeholder={t("confirm_password")}
+                value={passwordForm.confirmPassword}
+                onChange={handlePasswordChange}
+                isInvalid={Boolean(passwordFieldErrors?.confirmPassword)}
+                showErrorLabel={showErrorLabel}
+                disabled={isPasswordPending || isPasswordCompleted}
+                required
+              />
+
+              {hasPassword && (
+                <label className="mt-6 flex items-center gap-2 text-xs/relaxed font-medium">
+                  <Switch
+                    checked={revokeOtherSessions}
+                    disabled={isPasswordPending || isPasswordCompleted}
+                    onCheckedChange={setRevokeOtherSessions}
+                  />
+                  <span>{t("revoke_other_sessions")}</span>
+                  <input type="hidden" name="revokeOtherSessions" value={revokeOtherSessions ? "on" : ""} />
+                </label>
+              )}
+
+              <FormErrors fieldErrors={passwordFieldErrors} formError={passwordFormError} />
+            </div>
+
+            <aside className="space-y-5">
+              <section>
+                <h3 className="text-sm font-semibold">{t("required_group")}</h3>
+                <ul className="mt-1 list-inside list-[disclosure-closed] marker:text-xs">
+                  {requiredRules.map((rule) => (
+                    <li
+                      className={cn(
+                        "text-xs/relaxed text-muted-foreground transition-colors",
+                        rule.met && "text-primary",
+                      )}
+                      key={rule.key}
+                      title={t(rule.tooltip)}
+                    >
+                      {t(rule.key)}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="text-sm font-semibold">{t("recommended_group")}</h3>
+                <ul className="mt-1 list-inside list-[disclosure-closed] marker:text-xs">
+                  {recommended.map((rule) => (
+                    <li
+                       className={cn(
+                        "text-xs/relaxed text-muted-foreground transition-colors",
+                        rule.met && "text-primary",
+                      )}
+                      key={rule.key}
+                    >
+                     
+                      {t(rule.key)}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
+          </div>
+
+          <div className="flex justify-end">
+            <Button type="submit" disabled={!canSubmitPassword}>
+              {isPasswordPending ? common("loading") : common("confirm")}
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
   );
 };
 
