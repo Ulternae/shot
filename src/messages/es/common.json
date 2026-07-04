@@ -29,9 +29,11 @@
     "error": "Error"
   },
   "actions": {
+    "back": "Volver",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "loading": "Cargando...",
+    "next": "Siguiente",
     "redirecting": "Redirigiendo"
   },
   "input_icon": {
