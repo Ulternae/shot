@@ -64,8 +64,11 @@
     },
     "notifications": {
       "title": "Notificaciones",
+      "description": "Elige qué eventos de la cuenta deben notificarte.",
       "security_alerts": "Alertas de seguridad",
       "security_alerts_description": "Recibe avisos cuando cambie tu contraseña o configuración 2FA.",
+      "account_updates": "Actualizaciones de la cuenta",
+      "account_updates_description": "Recibe actualizaciones sobre cambios en tu perfil y métodos de acceso.",
       "enabled": "Activadas"
     },
     "providers": {

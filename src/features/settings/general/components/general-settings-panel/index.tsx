@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppPreferences } from "@/components/common/app-preferences";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
   TooltipContent,
@@ -47,6 +48,11 @@ interface SecurityItemProps {
   tooltip: string;
 }
 
+interface NotificationItemProps {
+  description: string;
+  label: string;
+}
+
 const formatDate = (date: Date | string | null | undefined, locale: string) => {
   if (!date) return null;
 
@@ -78,6 +84,16 @@ const DetailItem = ({ label, value }: DetailItemProps) => (
   </div>
 );
 
+const NotificationItem = ({ description, label }: NotificationItemProps) => (
+  <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div>
+      <p className="text-xs font-medium text-foreground">{label}</p>
+      <p className="text-xs/relaxed text-muted-foreground">{description}</p>
+    </div>
+    <Switch defaultChecked size="sm" aria-label={label} />
+  </div>
+);
+
 const SecurityItemContent = ({
   disabled,
   icon,
@@ -86,6 +102,7 @@ const SecurityItemContent = ({
   <span
     className={cn(
       "flex size-8 items-center justify-center rounded-md bg-muted/50 text-muted-foreground [&_svg]:size-3.5",
+      tone === "default" && "text-foreground",
       tone === "success" && "text-success",
       tone === "warning" && "text-warning",
       disabled && "cursor-not-allowed opacity-60",
@@ -256,6 +273,22 @@ const GeneralSettingsPanel = async ({
                   : "default"
             }
             tooltip={twoFactorTooltip}
+          />
+        </div>
+      </SectionShell>
+
+      <SectionShell
+        title={t("general.notifications.title")}
+        description={t("general.notifications.description")}
+      >
+        <div className="grid gap-4">
+          <NotificationItem
+            label={t("general.notifications.security_alerts")}
+            description={t("general.notifications.security_alerts_description")}
+          />
+          <NotificationItem
+            label={t("general.notifications.account_updates")}
+            description={t("general.notifications.account_updates_description")}
           />
         </div>
       </SectionShell>
