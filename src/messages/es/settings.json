@@ -15,23 +15,32 @@
     "unknown": "Sin fecha"
   },
   "general": {
+    "title": "Información general",
+    "description": "Revisa tu perfil, estado de cuenta y métodos de acceso conectados.",
     "profile": {
       "title": "Perfil",
+      "description": "Perfil e identidad dentro del espacio.",
       "name": "Nombre",
+      "role": "Rol",
+      "role_value": "Miembro",
       "email": "Correo electrónico",
       "email_verified": "Verificado",
       "email_unverified": "Pendiente",
+      "member_since_label": "Miembro desde",
       "member_since": "Miembro desde {date}"
     },
     "preferences": {
       "title": "Preferencias",
+      "description": "Controles de idioma y apariencia.",
       "language": "Idioma",
+      "current_language": "Español",
       "language_description": "Cambia el idioma de la interfaz cuando lo necesites.",
       "theme": "Tema",
       "theme_description": "Ajusta la apariencia de Shot para trabajar con comodidad."
     },
     "security": {
       "title": "Seguridad",
+      "description": "Estado de protección de la cuenta.",
       "email": "Verificación de correo",
       "email_ok": "Tu correo está verificado.",
       "email_pending": "Tu correo todavía necesita verificación.",
@@ -47,9 +56,17 @@
       "security_alerts": "Alertas de seguridad",
       "security_alerts_description": "Recibe avisos cuando cambie tu contraseña o configuración 2FA.",
       "enabled": "Activadas"
+    },
+    "providers": {
+      "title": "Proveedores conectados",
+      "description": "Proveedores de autenticación vinculados a esta cuenta.",
+      "credential": "Credential",
+      "google": "Google"
     }
   },
   "security": {
+    "title": "Seguridad",
+    "description": "Revisa la protección de tu cuenta, métodos de acceso y sesiones activas.",
     "overview": {
       "title": "Protección",
       "password": {

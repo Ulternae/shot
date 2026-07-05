@@ -1,20 +1,14 @@
 import {
-  CoreBell,
-  CoreCircleCheck,
   CoreEnvelope,
-  CoreGear,
-  CoreGlobe,
   CoreKey,
-  CorePalette,
   CoreShieldCheck,
-  CoreUser,
+  CoreSliders,
 } from "@zcorvus/core-react";
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppPreferences } from "@/components/common/app-preferences";
 import { Badge } from "@/components/ui/badge";
-import { SettingsRow } from "@/features/settings/components/settings-row";
-import { SettingsSection } from "@/features/settings/components/settings-section";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
 import type { User } from "@/lib/auth/client";
 
 interface GeneralSettingsPanelProps {
@@ -25,13 +19,67 @@ interface GeneralSettingsPanelProps {
   };
 }
 
+interface SectionShellProps {
+  children: ReactNode;
+  description: string;
+  title: string;
+}
+
+interface DetailItemProps {
+  label: string;
+  value: ReactNode;
+}
+
+interface SecurityItemProps {
+  icon: ReactNode;
+  label: string;
+  status: string;
+}
+
 const formatDate = (date: Date | string | null | undefined, locale: string) => {
   if (!date) return null;
 
   return new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
+    dateStyle: "long",
   }).format(new Date(date));
 };
+
+const SectionShell = ({ children, description, title }: SectionShellProps) => (
+  <section className="grid items-center gap-6 border-b border-border py-8 md:grid-cols-[minmax(12rem,0.75fr)_minmax(0,2fr)]">
+    <header className="flex flex-col gap-1">
+      <h2 className="w-fit rounded-md bg-muted/50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-foreground">
+        {title}
+      </h2>
+      <p className="max-w-xs px-3 text-xs/relaxed text-muted-foreground leading-tight">
+        {description}
+      </p>
+    </header>
+    <div>{children}</div>
+  </section>
+);
+
+const DetailItem = ({ label, value }: DetailItemProps) => (
+  <div>
+    <p className="text-[0.625rem] font-medium uppercase tracking-wide text-muted-foreground">
+      {label}
+    </p>
+    <div className="text-xs/relaxed font-medium text-foreground">{value}</div>
+  </div>
+);
+
+const SecurityItem = ({ icon, label, status }: SecurityItemProps) => (
+  <div className="flex items-center gap-2">
+    <span className="flex size-8 items-center justify-center rounded-md bg-muted/50 text-muted-foreground [&_svg]:size-3.5">
+      {icon}
+    </span>
+    <div>
+      <p className="text-[0.625rem] font-medium uppercase tracking-wide text-muted-foreground">
+        {label}
+      </p>
+      <Badge variant="secondary">{status}</Badge>
+    </div>
+  </div>
+);
 
 const GeneralSettingsPanel = async ({
   user,
@@ -42,104 +90,86 @@ const GeneralSettingsPanel = async ({
     getLocale(),
   ]);
   const memberSince = formatDate(user.createdAt, locale);
-  const passwordUpdatedAt = formatDate(security.passwordUpdatedAt, locale);
 
   return (
-    <main className="flex max-w-4xl flex-col gap-16">
-      <SettingsSection title={t("general.profile.title")}>
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-4">
-            <Avatar className="size-16">
-              <AvatarImage src={user.image ?? ""} alt={user.name} />
-              <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{user.name}</p>
-              <p className="truncate text-xs/relaxed text-muted-foreground">{user.email}</p>
-            </div>
-          </div>
+    <main className="flex w-full max-w-5xl flex-col">
+      <SettingsPageHeader
+        icon={<CoreSliders aria-hidden="true" />}
+        title={t("general.title")}
+        description={t("general.description")}
+      />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <SettingsRow
-              icon={<CoreUser className="size-3.5" aria-hidden="true" />}
-              title={t("general.profile.name")}
-              description={user.name}
-            />
-            <SettingsRow
-              icon={<CoreEnvelope className="size-3.5" aria-hidden="true" />}
-              title={t("general.profile.email")}
-              description={user.email}
-              action={
-                <Badge variant={user.emailVerified ? "default" : "outline"}>
-                  {user.emailVerified
-                    ? t("general.profile.email_verified")
-                    : t("general.profile.email_unverified")}
-                </Badge>
-              }
-            />
-          </div>
-
-          {memberSince && (
-            <p className="text-xs/relaxed text-muted-foreground">
-              {t("general.profile.member_since", { date: memberSince })}
-            </p>
-          )}
-        </div>
-      </SettingsSection>
-
-      <SettingsSection title={t("general.preferences.title")}>
-        <div className="grid gap-6 md:grid-cols-2">
-          <SettingsRow
-            icon={<CoreGlobe className="size-3.5" aria-hidden="true" />}
-            title={t("general.preferences.language")}
-            description={t("general.preferences.language_description")}
+      <SectionShell
+        title={t("general.profile.title")}
+        description={t("general.profile.description")}
+      >
+        <div className="grid gap-x-16 gap-y-6 md:grid-cols-2">
+          <DetailItem label={t("general.profile.name")} value={user.name} />
+          <DetailItem
+            label={t("general.profile.role")}
+            value={t("general.profile.role_value")}
           />
-          <SettingsRow
-            icon={<CorePalette className="size-3.5" aria-hidden="true" />}
-            title={t("general.preferences.theme")}
-            description={t("general.preferences.theme_description")}
-            action={<AppPreferences className="static rounded-md bg-transparent p-0" />}
+          <DetailItem label={t("general.profile.email")} value={user.email} />
+          <DetailItem
+            label={t("general.profile.member_since_label")}
+            value={memberSince ?? t("common.unknown")}
           />
         </div>
-      </SettingsSection>
+      </SectionShell>
 
-      <SettingsSection title={t("general.security.title")}>
-        <div className="flex flex-col gap-4">
-          <SettingsRow
-            icon={<CoreShieldCheck className="size-3.5" aria-hidden="true" />}
-            title={t("general.security.email")}
-            description={user.emailVerified ? t("general.security.email_ok") : t("general.security.email_pending")}
-            action={
-              user.emailVerified ? (
-                <CoreCircleCheck className="size-4 text-green-500" aria-hidden="true" />
-              ) : null
+      <SectionShell
+        title={t("general.preferences.title")}
+        description={t("general.preferences.description")}
+      >
+        <div className="grid gap-x-16 gap-y-6 md:grid-cols-2">
+          <DetailItem
+            label={t("general.preferences.language")}
+            value={t("general.preferences.current_language")}
+          />
+          <div className="flex items-center gap-2 md:justify-start">
+            <AppPreferences className="static rounded-md bg-transparent p-0" />
+          </div>
+        </div>
+      </SectionShell>
+
+      <SectionShell
+        title={t("general.security.title")}
+        description={t("general.security.description")}
+      >
+        <div className="grid gap-x-16 gap-y-6 md:grid-cols-2">
+          <SecurityItem
+            icon={<CoreEnvelope aria-hidden="true" />}
+            label={t("general.security.email")}
+            status={
+              user.emailVerified ? t("common.verified") : t("common.pending")
             }
           />
-          <SettingsRow
-            icon={<CoreKey className="size-3.5" aria-hidden="true" />}
-            title={t("general.security.password")}
-            description={
-              security.hasPassword
-                ? t("general.security.password_ok", { date: passwordUpdatedAt ?? t("common.unknown") })
-                : t("general.security.password_missing")
+          <SecurityItem
+            icon={<CoreKey aria-hidden="true" />}
+            label={t("general.security.password")}
+            status={
+              security.hasPassword ? t("common.enabled") : t("common.disabled")
             }
           />
-          <SettingsRow
-            icon={<CoreGear className="size-3.5" aria-hidden="true" />}
-            title={t("general.security.two_factor")}
-            description={user.twoFactorEnabled ? t("general.security.two_factor_ok") : t("general.security.two_factor_missing")}
+          <SecurityItem
+            icon={<CoreShieldCheck aria-hidden="true" />}
+            label={t("general.security.two_factor")}
+            status={
+              user.twoFactorEnabled ? t("common.enabled") : t("common.disabled")
+            }
           />
         </div>
-      </SettingsSection>
+      </SectionShell>
 
-      <SettingsSection title={t("general.notifications.title")}>
-        <SettingsRow
-          icon={<CoreBell className="size-3.5" aria-hidden="true" />}
-          title={t("general.notifications.security_alerts")}
-          description={t("general.notifications.security_alerts_description")}
-          action={<Badge>{t("general.notifications.enabled")}</Badge>}
-        />
-      </SettingsSection>
+      <SectionShell
+        title={t("general.providers.title")}
+        description={t("general.providers.description")}
+      >
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="outline">{t("general.providers.credential")}</Badge>
+          <Badge variant="outline">{t("general.providers.google")}</Badge>
+        </div>
+      </SectionShell>
     </main>
   );
 };

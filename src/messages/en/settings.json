@@ -15,23 +15,32 @@
     "unknown": "No date"
   },
   "general": {
+    "title": "General information",
+    "description": "Review your profile, account status, and connected access methods.",
     "profile": {
       "title": "Profile",
+      "description": "Profile and identity inside the workspace.",
       "name": "Name",
+      "role": "Role",
+      "role_value": "Member",
       "email": "Email",
       "email_verified": "Verified",
       "email_unverified": "Pending",
+      "member_since_label": "Member since",
       "member_since": "Member since {date}"
     },
     "preferences": {
       "title": "Preferences",
+      "description": "Language and appearance controls.",
       "language": "Language",
+      "current_language": "English",
       "language_description": "Change the interface language whenever you need.",
       "theme": "Theme",
       "theme_description": "Adjust Shot's appearance for comfortable work."
     },
     "security": {
       "title": "Security",
+      "description": "Account protection status.",
       "email": "Email verification",
       "email_ok": "Your email is verified.",
       "email_pending": "Your email still needs verification.",
@@ -47,9 +56,17 @@
       "security_alerts": "Security alerts",
       "security_alerts_description": "Receive alerts when your password or 2FA settings change.",
       "enabled": "Enabled"
+    },
+    "providers": {
+      "title": "Connected providers",
+      "description": "Authentication providers linked to this account.",
+      "credential": "Credential",
+      "google": "Google"
     }
   },
   "security": {
+    "title": "Security",
+    "description": "Review your account protection, access methods, and active sessions.",
     "overview": {
       "title": "Protection",
       "password": {

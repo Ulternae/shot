@@ -3,12 +3,14 @@ import {
   CoreEnvelope,
   CoreKey,
   CoreMobile,
+  CoreShield,
   CoreShieldCheck,
 } from "@zcorvus/core-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ListSessions } from "@/lib/auth/auth";
 import { Button } from "@/components/ui/button";
+import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
 import { SettingsSection } from "@/features/settings/components/settings-section";
 import { SessionRevokeButton } from "@/features/settings/security/components/session-revoke-button";
 import { SettingsStatusCard } from "@/features/settings/security/components/settings-status-card";
@@ -34,6 +36,12 @@ const SecuritySettingsPanel = async ({
 
   return (
     <main className="flex w-full max-w-5xl flex-col gap-12">
+      <SettingsPageHeader
+        icon={<CoreShield aria-hidden="true" />}
+        title={t("security.title")}
+        description={t("security.description")}
+      />
+
       <SettingsSection title={t("security.overview.title")} className="w-full">
         <section className="grid w-full gap-3 md:grid-cols-3">
           <SettingsStatusCard
