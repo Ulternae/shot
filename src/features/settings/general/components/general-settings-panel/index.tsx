@@ -8,18 +8,20 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppPreferences } from "@/components/common/app-preferences";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { NotificationPreferencesForm } from "@/features/settings/general/components/notification-preferences-form";
 import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
 import { Link } from "@/i18n/navigation";
+import type { NotificationPreferences } from "@/lib/server/notifications/notification.types";
 import type { User } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 
 interface GeneralSettingsPanelProps {
+  notificationPreferences: NotificationPreferences;
   user: User;
   security: {
     hasPassword: boolean;
@@ -46,11 +48,6 @@ interface SecurityItemProps {
   status: string;
   tone?: "default" | "success" | "warning";
   tooltip: string;
-}
-
-interface NotificationItemProps {
-  description: string;
-  label: string;
 }
 
 const formatDate = (date: Date | string | null | undefined, locale: string) => {
@@ -81,16 +78,6 @@ const DetailItem = ({ label, value }: DetailItemProps) => (
       {label}
     </p>
     <div className="text-xs/relaxed font-medium text-foreground">{value}</div>
-  </div>
-);
-
-const NotificationItem = ({ description, label }: NotificationItemProps) => (
-  <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
-    <div>
-      <p className="text-xs font-medium text-foreground">{label}</p>
-      <p className="text-xs/relaxed text-muted-foreground">{description}</p>
-    </div>
-    <Switch defaultChecked size="sm" aria-label={label} />
   </div>
 );
 
@@ -156,6 +143,7 @@ const SecurityItem = ({
 };
 
 const GeneralSettingsPanel = async ({
+  notificationPreferences,
   user,
   security,
 }: GeneralSettingsPanelProps) => {
@@ -281,16 +269,7 @@ const GeneralSettingsPanel = async ({
         title={t("general.notifications.title")}
         description={t("general.notifications.description")}
       >
-        <div className="grid gap-4">
-          <NotificationItem
-            label={t("general.notifications.security_alerts")}
-            description={t("general.notifications.security_alerts_description")}
-          />
-          <NotificationItem
-            label={t("general.notifications.account_updates")}
-            description={t("general.notifications.account_updates_description")}
-          />
-        </div>
+        <NotificationPreferencesForm preferences={notificationPreferences} />
       </SectionShell>
 
       <SectionShell

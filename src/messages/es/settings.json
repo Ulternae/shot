@@ -69,7 +69,9 @@
       "security_alerts_description": "Recibe avisos cuando cambie tu contraseña o configuración 2FA.",
       "account_updates": "Actualizaciones de la cuenta",
       "account_updates_description": "Recibe actualizaciones sobre cambios en tu perfil y métodos de acceso.",
-      "enabled": "Activadas"
+      "enabled": "Activadas",
+      "toast_success": "Preferencia de notificación actualizada.",
+      "toast_error": "No se pudo actualizar la preferencia de notificación."
     },
     "providers": {
       "title": "Proveedores conectados",

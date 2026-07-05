@@ -4,21 +4,29 @@ import { redirect } from "@/i18n/navigation";
 import { auth } from "@/lib/auth/auth";
 import { GeneralSettingsPanel } from "@/features/settings/general/components/general-settings-panel";
 import { getUserSecurityState } from "@/features/settings/queries/get-user-security-state";
+import { getNotificationPreferences } from "@/lib/server/notifications/notification-preferences.server";
 
 const SettingsGeneralPage = async () => {
-  const locale = await getLocale();
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const headersList = await headers();
+  const [locale, session] = await Promise.all([
+    getLocale(),
+    auth.api.getSession({
+      headers: headersList,
+    }),
+  ]);
 
   if (!session) {
     return redirect({ href: "/login", locale });
   }
 
-  const security = await getUserSecurityState({ userId: session.user.id });
+  const [notificationPreferences, security] = await Promise.all([
+    getNotificationPreferences({ userId: session.user.id }),
+    getUserSecurityState({ userId: session.user.id }),
+  ]);
 
   return (
     <GeneralSettingsPanel
+      notificationPreferences={notificationPreferences}
       user={session.user}
       security={security}
     />

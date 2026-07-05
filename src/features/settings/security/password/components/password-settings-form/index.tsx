@@ -2,7 +2,6 @@
 
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { useTranslations } from "next-intl";
-import { CoreCheck } from "@zcorvus/core-react";
 import { FormErrors } from "@/components/common/form-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

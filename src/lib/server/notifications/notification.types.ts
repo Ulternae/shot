@@ -6,8 +6,11 @@ export const NOTIFICATION_TYPE = {
 
 export const NOTIFICATION_TOPIC = {
   SECURITY_ALERTS: "SECURITY_ALERTS",
+  ACCOUNT_UPDATES: "ACCOUNT_UPDATES",
 } as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPE)[keyof typeof NOTIFICATION_TYPE];
 
 export type NotificationTopic = (typeof NOTIFICATION_TOPIC)[keyof typeof NOTIFICATION_TOPIC];
+
+export type NotificationPreferences = Record<NotificationTopic, boolean>;

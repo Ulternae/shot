@@ -69,7 +69,9 @@
       "security_alerts_description": "Receive alerts when your password or 2FA settings change.",
       "account_updates": "Account updates",
       "account_updates_description": "Receive updates about changes to your profile and access methods.",
-      "enabled": "Enabled"
+      "enabled": "Enabled",
+      "toast_success": "Notification preference updated.",
+      "toast_error": "Notification preference could not be updated."
     },
     "providers": {
       "title": "Connected providers",
