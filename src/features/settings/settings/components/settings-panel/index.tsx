@@ -33,14 +33,14 @@ const SettingsPanel = async () => {
     <main className="flex w-full flex-col gap-8 lg:gap-10">
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm text-muted-foreground">
+          <h3 className="text-xs text-muted-foreground">
             {t("eyebrow")}
           </h3>
-          <h1 className="border-l-2 border-input pl-2 text-sm font-medium leading-tight">
+          <h1 className="border-l-2 border-input pl-2 text-xs font-semibold leading-tight">
             {t("title")}
           </h1>
         </div>
-        <p className="max-w-2xl text-sm leading-tight text-muted-foreground">
+        <p className="max-w-2xl text-xs/relaxed text-muted-foreground">
           {t("description")}
         </p>
       </section>
@@ -53,15 +53,15 @@ const SettingsPanel = async () => {
           >
             <div className="absolute right-0 top-0 flex items-center justify-end gap-1 rounded-bl-lg border-b border-l px-3 py-2">
               {area.icon}
-              <span className="text-xs text-muted-foreground">
+              <span className="text-[0.625rem] text-muted-foreground">
                 {t(`cards.${area.key}.badge`)}
               </span>
             </div>
 
-            <h1 className="text-base">
+            <h1 className="text-sm font-semibold">
               {t(`cards.${area.key}.title`)}
             </h1>
-            <p className="text-sm leading-tight text-muted-foreground">
+            <p className="text-xs/relaxed text-muted-foreground">
               {t(`cards.${area.key}.description`)}
             </p>
 
@@ -71,8 +71,8 @@ const SettingsPanel = async () => {
                   key={highlight}
                   className="flex items-center gap-2 border-x border-b border-border/70 bg-background px-4 py-2 first:rounded-t-md first:border-t last:rounded-b-md"
                 >
-                  <span className="size-2 rounded-full bg-primary/70" />
-                  <p className="text-sm leading-tight text-foreground/90">
+                  <span className="size-1.5 rounded-full bg-primary/70" />
+                  <p className="text-xs/relaxed text-foreground/90">
                     {t(`cards.${area.key}.highlights.${highlight}`)}
                   </p>
                 </div>
