@@ -51,6 +51,7 @@
   },
   "security": {
     "overview": {
+      "title": "Protection",
       "password": {
         "title": "Password",
         "enabled": "Your account has a local password configured.",
@@ -75,6 +76,11 @@
       "title": "Sessions",
       "current": "Current session",
       "device": "Device",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "tablet": "Tablet",
+      "unknown_browser": "Browser",
+      "unknown_os": "System",
       "unknown_device": "Unknown device",
       "last_seen": "Last activity: {date}",
       "no_activity": "No recent activity",

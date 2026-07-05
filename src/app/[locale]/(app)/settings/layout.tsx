@@ -5,9 +5,8 @@ interface SettingsLayoutProps {
 }
 
 const SettingsLayout = async ({ children }: SettingsLayoutProps) => {
-
   return (
-    <div className="max-w-5xl mx-auto py-4 my-auto h-full flex items-center">
+    <div className="mx-auto my-auto flex h-full w-full max-w-5xl items-center  py-4">
       {children}
     </div>
   );

@@ -68,6 +68,7 @@ model Session {
   updatedAt            DateTime @updatedAt
   ipAddress            String?
   userAgent            String?
+  country              String?
   userId               String
   activeOrganizationId String?
 
