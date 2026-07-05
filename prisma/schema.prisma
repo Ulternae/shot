@@ -37,6 +37,11 @@ enum SyncAttemptStatus {
   failed
 }
 
+enum NotificationTopic {
+  SECURITY_ALERTS
+  ACCOUNT_UPDATES
+}
+
 model User {
   id               String   @id @default(cuid())
   name             String
@@ -56,6 +61,7 @@ model User {
   photoCaptures   PhotoCapture[]
   captureEvents   PhotoCaptureEvent[]  @relation("PhotoCaptureEventActor")
   syncAttempts    CaptureSyncAttempt[] @relation("CaptureSyncAttemptActor")
+  notificationPreferences NotificationPreference[]
 
   @@map("user")
 }
@@ -129,6 +135,20 @@ model TwoFactor {
 
   @@index([userId])
   @@map("twoFactor")
+}
+
+model NotificationPreference {
+  id        String            @id @default(cuid())
+  userId    String
+  topic     NotificationTopic
+  enabled   Boolean           @default(true)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topic], name: "userId_topic")
+  @@map("notificationPreference")
 }
 
 model Organization {
