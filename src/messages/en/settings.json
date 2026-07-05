@@ -49,7 +49,18 @@
       "password_missing": "Add a local password to protect sensitive actions.",
       "two_factor": "Two-factor authentication",
       "two_factor_ok": "2FA is active on your account.",
-      "two_factor_missing": "Enable 2FA to protect access to Shot."
+      "two_factor_missing": "Enable 2FA to protect access to Shot.",
+      "tooltips": {
+        "email_verified": "Email already verified",
+        "email_verify": "Verify your email",
+        "password_create": "Create password",
+        "password_update": "Update password",
+        "two_factor_manage": "Manage 2FA",
+        "two_factor_setup": "Set up 2FA",
+        "two_factor_needs_email": "Verify your email before setting up 2FA",
+        "two_factor_needs_password": "Create a password before setting up 2FA",
+        "two_factor_needs_email_password": "Verify your email and create a password before setting up 2FA"
+      }
     },
     "notifications": {
       "title": "Notifications",

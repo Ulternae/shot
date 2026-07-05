@@ -8,8 +8,15 @@ import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppPreferences } from "@/components/common/app-preferences";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
+import { Link } from "@/i18n/navigation";
 import type { User } from "@/lib/auth/client";
+import { cn } from "@/lib/utils";
 
 interface GeneralSettingsPanelProps {
   user: User;
@@ -31,9 +38,13 @@ interface DetailItemProps {
 }
 
 interface SecurityItemProps {
+  disabled?: boolean;
+  href?: string;
   icon: ReactNode;
   label: string;
   status: string;
+  tone?: "default" | "success" | "warning";
+  tooltip: string;
 }
 
 const formatDate = (date: Date | string | null | undefined, locale: string) => {
@@ -67,19 +78,65 @@ const DetailItem = ({ label, value }: DetailItemProps) => (
   </div>
 );
 
-const SecurityItem = ({ icon, label, status }: SecurityItemProps) => (
-  <div className="flex items-center gap-2">
-    <span className="flex size-8 items-center justify-center rounded-md bg-muted/50 text-muted-foreground [&_svg]:size-3.5">
-      {icon}
-    </span>
-    <div>
-      <p className="text-[0.625rem] font-medium uppercase tracking-wide text-muted-foreground">
-        {label}
-      </p>
-      <Badge variant="secondary">{status}</Badge>
-    </div>
-  </div>
+const SecurityItemContent = ({
+  disabled,
+  icon,
+  tone = "default",
+}: Pick<SecurityItemProps, "disabled" | "icon" | "tone">) => (
+  <span
+    className={cn(
+      "flex size-8 items-center justify-center rounded-md bg-muted/50 text-muted-foreground [&_svg]:size-3.5",
+      tone === "success" && "text-success",
+      tone === "warning" && "text-warning",
+      disabled && "cursor-not-allowed opacity-60",
+    )}
+  >
+    {icon}
+  </span>
 );
+
+const SecurityItem = ({
+  disabled = false,
+  href,
+  icon,
+  label,
+  status,
+  tone,
+  tooltip,
+}: SecurityItemProps) => {
+  const content = (
+    <SecurityItemContent disabled={disabled} icon={icon} tone={tone} />
+  );
+
+  return (
+    <div className="flex items-center gap-2">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          {href && !disabled ? (
+            <Link
+              href={href}
+              className="rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {content}
+            </Link>
+          ) : (
+            <span className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              {content}
+            </span>
+          )}
+        </TooltipTrigger>
+        <TooltipContent>{tooltip}</TooltipContent>
+      </Tooltip>
+
+      <div>
+        <p className="text-[0.625rem] font-medium uppercase tracking-wide text-muted-foreground">
+          {label}
+        </p>
+        <Badge variant="secondary">{status}</Badge>
+      </div>
+    </div>
+  );
+};
 
 const GeneralSettingsPanel = async ({
   user,
@@ -90,6 +147,24 @@ const GeneralSettingsPanel = async ({
     getLocale(),
   ]);
   const memberSince = formatDate(user.createdAt, locale);
+  const canManageTwoFactor = user.emailVerified && security.hasPassword;
+  const twoFactorTooltip = (() => {
+    if (!user.emailVerified && !security.hasPassword) {
+      return t("general.security.tooltips.two_factor_needs_email_password");
+    }
+
+    if (!user.emailVerified) {
+      return t("general.security.tooltips.two_factor_needs_email");
+    }
+
+    if (!security.hasPassword) {
+      return t("general.security.tooltips.two_factor_needs_password");
+    }
+
+    return user.twoFactorEnabled
+      ? t("general.security.tooltips.two_factor_manage")
+      : t("general.security.tooltips.two_factor_setup");
+  })();
 
   return (
     <main className="flex w-full max-w-5xl flex-col">
@@ -138,25 +213,49 @@ const GeneralSettingsPanel = async ({
       >
         <div className="grid gap-x-16 gap-y-6 md:grid-cols-2">
           <SecurityItem
+            href={user.emailVerified ? undefined : "/settings/security"}
             icon={<CoreEnvelope aria-hidden="true" />}
             label={t("general.security.email")}
             status={
               user.emailVerified ? t("common.verified") : t("common.pending")
             }
+            tone={user.emailVerified ? "success" : "warning"}
+            tooltip={
+              user.emailVerified
+                ? t("general.security.tooltips.email_verified")
+                : t("general.security.tooltips.email_verify")
+            }
           />
           <SecurityItem
+            href="/settings/security/password"
             icon={<CoreKey aria-hidden="true" />}
             label={t("general.security.password")}
             status={
               security.hasPassword ? t("common.enabled") : t("common.disabled")
             }
+            tone={security.hasPassword ? "default" : "warning"}
+            tooltip={
+              security.hasPassword
+                ? t("general.security.tooltips.password_update")
+                : t("general.security.tooltips.password_create")
+            }
           />
           <SecurityItem
+            disabled={!canManageTwoFactor}
+            href="/settings/security/2fa"
             icon={<CoreShieldCheck aria-hidden="true" />}
             label={t("general.security.two_factor")}
             status={
               user.twoFactorEnabled ? t("common.enabled") : t("common.disabled")
             }
+            tone={
+              user.twoFactorEnabled
+                ? "success"
+                : canManageTwoFactor
+                  ? "warning"
+                  : "default"
+            }
+            tooltip={twoFactorTooltip}
           />
         </div>
       </SectionShell>
