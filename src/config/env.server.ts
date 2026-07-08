@@ -12,6 +12,13 @@ const serverEnvSchema = z.object({
   // API keys
   RESEND_API_KEY: nonEmpty.regex(/^re/, "Expected Resend API key (re-...)"),
 
+  // Storage
+  S3_BUCKET: nonEmpty,
+  S3_REGION: nonEmpty,
+  S3_ACCESS_KEY_ID: nonEmpty,
+  S3_SECRET_ACCESS_KEY: nonEmpty,
+  S3_ENDPOINT: z.url().optional(),
+
   // Login social providers
   GOOGLE_CLIENT_ID: nonEmpty,
   GOOGLE_CLIENT_SECRET: nonEmpty,
