@@ -23,6 +23,7 @@
     "email": "Email",
     "password": "Password",
     "name": "Name",
+    "role": "Role",
     "new_password": "New password",
     "confirm_password": "Confirm password",
     "totp_code": "2FA code",
@@ -37,6 +38,15 @@
     "loading": "Loading...",
     "next": "Next",
     "redirecting": "Redirecting"
+  },
+  "table": {
+    "filter_results": "Filter results",
+    "no_results": "No results.",
+    "page": "Page {page} of {totalPages}",
+    "first_page": "First page",
+    "previous_page": "Previous page",
+    "next_page": "Next page",
+    "last_page": "Last page"
   },
   "input_icon": {
     "search_placeholder": "Search icon...",

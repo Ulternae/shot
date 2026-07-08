@@ -23,6 +23,7 @@
     "email": "Correo electrónico",
     "password": "Contraseña",
     "name": "Nombre",
+    "role": "Rol",
     "new_password": "Nueva contraseña",
     "confirm_password": "Confirmar contraseña",
     "totp_code": "Código 2FA",
@@ -37,6 +38,15 @@
     "loading": "Cargando...",
     "next": "Siguiente",
     "redirecting": "Redirigiendo"
+  },
+  "table": {
+    "filter_results": "Filtrar resultados",
+    "no_results": "No hay resultados.",
+    "page": "Página {page} de {totalPages}",
+    "first_page": "Primera página",
+    "previous_page": "Página anterior",
+    "next_page": "Página siguiente",
+    "last_page": "Última página"
   },
   "input_icon": {
     "search_placeholder": "Buscar icono...",
