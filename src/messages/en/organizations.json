@@ -1,0 +1,44 @@
+{
+  "list": {
+    "title": "Organizations",
+    "description": "Choose the workspace where captures, members and map activity will be managed.",
+    "new_action": "New organization",
+    "actions_label": "Organization actions",
+    "set_default": "Set as active",
+    "setting_default": "Setting active...",
+    "set_default_success": "Active organization updated.",
+    "set_default_error": "Could not update the active organization.",
+    "view_detail": "View members",
+    "members_count": "{count, plural, one {# member} other {# members}}",
+    "active": "Active"
+  },
+  "new": {
+    "heading": "Create organization",
+    "members_description": "Start with a workspace for your capture team. You can add members after creating it.",
+    "name_placeholder": "Organization name",
+    "name_hint": "Use a clear name your team will recognize."
+  },
+  "detail": {
+    "members_count": "{count, plural, one {# member} other {# members}}",
+    "members_description": "Manage members and their access inside this organization.",
+    "add_member": "Add member",
+    "available_users_title": "Available users",
+    "available_users_description": "Select a user that is not part of this organization yet.",
+    "available_users_empty": "No users available to add.",
+    "adding_member": "Adding...",
+    "add_member_success": "Member added.",
+    "add_member_error": "Could not add the member.",
+    "update_role_success": "Role updated.",
+    "update_role_error": "Could not update the role.",
+    "remove_member": "Remove member",
+    "removing_member": "Removing...",
+    "remove_member_success": "Member removed.",
+    "remove_member_error": "Could not remove the member.",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member",
+      "viewer": "Viewer"
+    }
+  }
+}

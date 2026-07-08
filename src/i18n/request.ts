@@ -16,7 +16,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       auth: (await import(`../messages/${locale}/auth.json`)).default,
       error: (await import(`../messages/${locale}/error.json`)).default,
       settings: (await import(`../messages/${locale}/settings.json`)).default,
-      // organizations: (await import(`../messages/${locale}/organizations.json`)).default,
+      organizations: (await import(`../messages/${locale}/organizations.json`)).default,
       // dashboard: (await import(`../messages/${locale}/dashboard.json`)).default,
     },
   };

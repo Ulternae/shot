@@ -1,0 +1,44 @@
+{
+  "list": {
+    "title": "Organizaciones",
+    "description": "Elige el workspace donde se gestionarán capturas, miembros y actividad del mapa.",
+    "new_action": "Nueva organización",
+    "actions_label": "Acciones de organización",
+    "set_default": "Establecer como activa",
+    "setting_default": "Activando...",
+    "set_default_success": "Organización activa actualizada.",
+    "set_default_error": "No se pudo actualizar la organización activa.",
+    "view_detail": "Ver miembros",
+    "members_count": "{count, plural, one {# miembro} other {# miembros}}",
+    "active": "Activa"
+  },
+  "new": {
+    "heading": "Crear organización",
+    "members_description": "Comienza con un workspace para tu equipo de captura. Podrás agregar miembros después de crearla.",
+    "name_placeholder": "Nombre de la organización",
+    "name_hint": "Usa un nombre claro que tu equipo pueda reconocer."
+  },
+  "detail": {
+    "members_count": "{count, plural, one {# miembro} other {# miembros}}",
+    "members_description": "Gestiona miembros y su acceso dentro de esta organización.",
+    "add_member": "Agregar miembro",
+    "available_users_title": "Usuarios disponibles",
+    "available_users_description": "Selecciona un usuario que todavía no haga parte de esta organización.",
+    "available_users_empty": "No hay usuarios disponibles para agregar.",
+    "adding_member": "Agregando...",
+    "add_member_success": "Miembro agregado.",
+    "add_member_error": "No se pudo agregar el miembro.",
+    "update_role_success": "Rol actualizado.",
+    "update_role_error": "No se pudo actualizar el rol.",
+    "remove_member": "Eliminar miembro",
+    "removing_member": "Eliminando...",
+    "remove_member_success": "Miembro eliminado.",
+    "remove_member_error": "No se pudo eliminar el miembro.",
+    "roles": {
+      "owner": "Propietario",
+      "admin": "Administrador",
+      "member": "Miembro",
+      "viewer": "Lector"
+    }
+  }
+}

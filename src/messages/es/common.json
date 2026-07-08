@@ -15,6 +15,7 @@
     "password": "Contraseña",
     "2fa": "2FA",
     "disable": "Desactivar",
+    "new": "Nueva",
     "recovery-codes": "Códigos de recuperación",
     "refresh-codes": "Renovar códigos"
   },
@@ -31,6 +32,7 @@
   "actions": {
     "back": "Volver",
     "cancel": "Cancelar",
+    "create": "Crear",
     "confirm": "Confirmar",
     "loading": "Cargando...",
     "next": "Siguiente",

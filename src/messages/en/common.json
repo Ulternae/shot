@@ -15,6 +15,7 @@
     "password": "Password",
     "2fa": "2FA",
     "disable": "Disable",
+    "new": "New",
     "recovery-codes": "Recovery codes",
     "refresh-codes": "Refresh codes"
   },
@@ -31,6 +32,7 @@
   "actions": {
     "back": "Back",
     "cancel": "Cancel",
+    "create": "Create",
     "confirm": "Confirm",
     "loading": "Loading...",
     "next": "Next",
