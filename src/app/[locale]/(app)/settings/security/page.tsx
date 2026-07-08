@@ -21,10 +21,14 @@ const SettingsSecurityPage = async () => {
     auth.api.listSessions({ headers: await headers() }),
   ]);
 
-  const listedSessions = sessions
- 
+  const listedSessions = sessions;
+
   return (
-    <SecuritySettingsPanel session={session} security={security} listSessions={listedSessions} />
+    <SecuritySettingsPanel
+      session={session}
+      security={security}
+      listSessions={listedSessions}
+    />
   );
 };
 

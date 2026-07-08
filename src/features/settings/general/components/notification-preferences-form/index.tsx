@@ -90,7 +90,7 @@ const NotificationPreferencesForm = ({
               <span className="block text-xs font-medium text-foreground">
                 {t(item.labelKey)}
               </span>
-              <span className="block text-xs/relaxed text-muted-foreground">
+              <span className="block text-xs/relaxed text-muted-foreground leading-tight">
                 {t(item.descriptionKey)}
               </span>
             </Label>

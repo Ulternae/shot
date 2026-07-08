@@ -108,6 +108,11 @@ const SecurityItem = ({
   tone,
   tooltip,
 }: SecurityItemProps) => {
+  const isLink = Boolean(href && !disabled);
+
+  const triggerClassName =
+    "inline-flex rounded-md outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
   const content = (
     <SecurityItemContent disabled={disabled} icon={icon} tone={tone} />
   );
@@ -116,19 +121,30 @@ const SecurityItem = ({
     <div className="flex items-center gap-2">
       <Tooltip>
         <TooltipTrigger asChild>
-          {href && !disabled ? (
-            <Link
-              href={href}
-              className="rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              {content}
-            </Link>
-          ) : (
-            <span className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-              {content}
-            </span>
-          )}
+          <span className="inline-flex">
+            {isLink ? (
+              <Link
+                href={href!}
+                className={cn(triggerClassName, "hover:opacity-80")}
+                aria-label={label}
+              >
+                {content}
+              </Link>
+            ) : (
+              <span
+                className={cn(
+                  triggerClassName,
+                  disabled && "cursor-not-allowed",
+                )}
+                aria-label={label}
+                aria-disabled={disabled}
+              >
+                {content}
+              </span>
+            )}
+          </span>
         </TooltipTrigger>
+
         <TooltipContent>{tooltip}</TooltipContent>
       </Tooltip>
 
