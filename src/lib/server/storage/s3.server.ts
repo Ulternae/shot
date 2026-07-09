@@ -16,6 +16,11 @@ interface CreatePresignedPutUrlParams {
   key: string;
 }
 
+interface CreatePresignedGetUrlParams {
+  expiresInSeconds?: number;
+  key: string;
+}
+
 interface ReadS3ObjectParams {
   key: string;
 }
@@ -43,6 +48,20 @@ const createPresignedPutUrl = async ({
   const command = new PutObjectCommand({
     Bucket: serverEnv.S3_BUCKET,
     ContentType: contentType,
+    Key: key,
+  });
+
+  return getSignedUrl(s3Client, command, {
+    expiresIn: expiresInSeconds,
+  });
+};
+
+const createPresignedGetUrl = async ({
+  expiresInSeconds = 60 * 5,
+  key,
+}: CreatePresignedGetUrlParams) => {
+  const command = new GetObjectCommand({
+    Bucket: serverEnv.S3_BUCKET,
     Key: key,
   });
 
@@ -90,12 +109,14 @@ const calculateS3ObjectSha256 = async ({ key }: ReadS3ObjectParams) => {
 
 export {
   calculateS3ObjectSha256,
+  createPresignedGetUrl,
   createPresignedPutUrl,
   getS3ObjectMetadata,
   readS3ObjectBytes,
   s3Client,
 };
 export type {
+  CreatePresignedGetUrlParams,
   CreatePresignedPutUrlParams,
   ReadS3ObjectParams,
   S3ObjectMetadata,

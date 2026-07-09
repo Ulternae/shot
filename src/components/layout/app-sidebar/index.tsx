@@ -3,6 +3,7 @@
 import {
   CoreBuilding,
   CoreCamera,
+  CoreClock,
   CoreGear,
   CoreHouse,
   CoreMap,
@@ -36,7 +37,7 @@ const AppSidebar = () => {
 
   const { setOpenMobile } = useSidebar();
 
-  const isAuthenticated = true
+  const isAuthenticated = true;
 
   const closeMobileSidebar = () => {
     setOpenMobile(false);
@@ -59,13 +60,34 @@ const AppSidebar = () => {
           label: tRoutes("map"),
           href: "/map",
           icon: CoreMap,
-          requiresAuth: true
+          requiresAuth: true,
         },
         {
           label: tRoutes("organizations"),
           href: "/organizations",
           icon: CoreBuilding,
           requiresAuth: true,
+        },
+        {
+          label: tRoutes("photo"),
+          href: "/capture",
+          icon: CoreCamera,
+          requiresAuth: true,
+          children: [
+            {
+              label: tRoutes("capture"),
+              href: "/capture",
+              icon: CoreCamera,
+              exact: true,
+              requiresAuth: true,
+            },
+            {
+              label: tRoutes("history"),
+              href: "/capture/history",
+              icon: CoreClock,
+              requiresAuth: true,
+            },
+          ],
         },
         {
           label: tRoutes("settings"),
@@ -110,8 +132,12 @@ const AppSidebar = () => {
             <Logo className="size-5 fill-sidebar-primary-foreground" />
           </span>
           <div className="w-full min-w-0 overflow-hidden whitespace-nowrap opacity-100 transition-[width,opacity] duration-300 [[data-state=collapsed]_&]:w-0 [[data-state=collapsed]_&]:opacity-0">
-            <span className="block truncate text-xs/none font-semibold uppercase tracking-wide">{tCommon("brand")}</span>
-            <p className="mt-1 truncate text-[0.625rem]/none text-muted-foreground">{tSidebar("active_workspace")}</p>
+            <span className="block truncate text-xs/none font-semibold uppercase tracking-wide">
+              {tCommon("brand")}
+            </span>
+            <p className="mt-1 truncate text-[0.625rem]/none text-muted-foreground">
+              {tSidebar("active_workspace")}
+            </p>
           </div>
         </Link>
       </SidebarHeader>
@@ -153,8 +179,7 @@ const AppSidebar = () => {
 
       <SidebarRail />
     </Sidebar>
-
   );
-}
+};
 
 export { AppSidebar };

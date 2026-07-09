@@ -33,7 +33,9 @@ const SidebarNavigationItem = ({
   const hasChildren = Boolean(item.children?.length);
 
   const childActive = item.children?.some((child) =>
-    isRouteActive({ pathname, href: child.href }),
+    child.exact
+      ? pathname === child.href
+      : isRouteActive({ pathname, href: child.href }),
   );
 
   const active =
@@ -106,7 +108,9 @@ const SidebarNavigationItem = ({
 
                 const childIsActive =
                   !childDisabled &&
-                  isRouteActive({ pathname, href: child.href });
+                  (child.exact
+                    ? pathname === child.href
+                    : isRouteActive({ pathname, href: child.href }));
 
                 return (
                   <li className="min-w-0" key={child.href}>

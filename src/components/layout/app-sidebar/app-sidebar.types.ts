@@ -8,6 +8,7 @@ interface NavigationItem {
   href: string;
   icon: NavigationIcon;
   badge?: string;
+  exact?: boolean;
   requiresAuth?: boolean;
   children?: NavigationItem[];
 }
