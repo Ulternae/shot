@@ -24,9 +24,7 @@ const serializeCaptureEventData = (
     return null;
   }
 
-  return typeof eventData === "string"
-    ? eventData
-    : stableStringify(eventData);
+  return typeof eventData === "string" ? eventData : stableStringify(eventData);
 };
 
 const createCaptureEventHashPayload = ({

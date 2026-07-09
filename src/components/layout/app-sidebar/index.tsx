@@ -27,6 +27,7 @@ import {
 import type { NavigationGroup, NavigationItem } from "./app-sidebar.types";
 import { SidebarNavigationItem } from "./sidebar-navigation-item";
 import { Logo } from "@/components/common/logo";
+import { useAppStore } from "@/store/app/app.provider";
 
 const AppSidebar = () => {
   const pathname = usePathname();
@@ -35,6 +36,7 @@ const AppSidebar = () => {
   const tSidebar = useTranslations("layout.sidebar");
   const tRoutes = useTranslations("common.routes");
 
+  const activeOrganization = useAppStore((state) => state.activeOrganization);
   const { setOpenMobile } = useSidebar();
 
   const isAuthenticated = true;
@@ -135,8 +137,8 @@ const AppSidebar = () => {
             <span className="block truncate text-xs/none font-semibold uppercase tracking-wide">
               {tCommon("brand")}
             </span>
-            <p className="mt-1 truncate text-[0.625rem]/none text-muted-foreground">
-              {tSidebar("active_workspace")}
+            <p className="truncate text-xs/tight text-muted-foreground">
+              {activeOrganization?.name ?? tSidebar("active_workspace")}
             </p>
           </div>
         </Link>
