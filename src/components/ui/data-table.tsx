@@ -115,7 +115,7 @@ const DataTable = <TData, TValue>({
     }
 
     return cn(
-      "sticky right-0 bg-[var(--sticky-column-background,var(--background))] before:absolute before:top-0 before:bottom-0 before:-left-px before:w-px before:bg-border before:content-['']",
+      "sticky right-0 w-px bg-[var(--sticky-column-background,var(--background))] whitespace-nowrap before:absolute before:top-0 before:bottom-0 before:-left-px before:w-px before:bg-border before:content-['']",
       isHeader ? "z-20 [--sticky-column-background:var(--background)]" : "z-10",
     );
   };
@@ -153,7 +153,7 @@ const DataTable = <TData, TValue>({
 
   return (
     <div
-      className="w-full min-w-0 max-w-full transition-colors data-[loading=true]:opacity-65"
+      className="w-full min-w-0 max-w-full overflow-hidden transition-colors data-[loading=true]:opacity-65"
       data-loading={isLoading || undefined}
     >
       <div className="flex w-full items-center justify-end gap-2 py-4 pb-8">
@@ -173,10 +173,14 @@ const DataTable = <TData, TValue>({
                 <TableHead
                   key={header.id}
                   className={cn(
-                    "text-muted-foreground uppercase",
+                    "px-1.5 text-muted-foreground uppercase",
                     getStickyEndColumnClassName(header.column.id, true),
                   )}
-                  style={{ minWidth: header.column.columnDef.minSize }}
+                  style={{
+                    width: header.column.getSize(),
+                    minWidth: header.column.columnDef.minSize,
+                    maxWidth: header.column.columnDef.maxSize,
+                  }}
                 >
                   {header.isPlaceholder
                     ? null
@@ -203,7 +207,10 @@ const DataTable = <TData, TValue>({
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={getStickyEndColumnClassName(cell.column.id)}
+                    className={cn(
+                      "px-1.5 py-1.5",
+                      getStickyEndColumnClassName(cell.column.id),
+                    )}
                     style={{
                       width: cell.column.getSize(),
                       minWidth: cell.column.columnDef.minSize,
@@ -228,7 +235,7 @@ const DataTable = <TData, TValue>({
         </TableBody>
       </Table>
 
-      <footer className="flex items-center justify-end gap-3 pt-4 max-sm:justify-start">
+      <footer className="flex items-center justify-end gap-3 pt-4">
         <span className="text-xs text-muted-foreground">
           {tTable("page", {
             page: currentPage,

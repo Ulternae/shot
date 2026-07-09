@@ -30,10 +30,14 @@ const getRoleLabelKey = (role: string) => {
   return `roles.${role}`;
 };
 
-const OrganizationRoleCell = ({ organizationId, canManageMembers, member }: OrganizationRoleCellProps) => {
+const OrganizationRoleCell = ({
+  organizationId,
+  canManageMembers,
+  member,
+}: OrganizationRoleCellProps) => {
   const t = useTranslations("organizations.detail");
   const router = useRouter();
-  const { data } = authClient.useSession()
+  const { data } = authClient.useSession();
 
   const [role, setRole] = useState(member.role);
   const [isPending, setIsPending] = useState(false);
@@ -70,7 +74,7 @@ const OrganizationRoleCell = ({ organizationId, canManageMembers, member }: Orga
     }
   };
 
-  const isSameUser = data?.user?.id === member.user.id || !data
+  const isSameUser = data?.user?.id === member.user.id || !data;
 
   if (!canManageMembers) {
     return (
@@ -91,7 +95,13 @@ const OrganizationRoleCell = ({ organizationId, canManageMembers, member }: Orga
       <SelectTrigger disabled={isSameUser} size="sm" className="min-h-8 w-36">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent align="end" className="min-w-36">
+      <SelectContent
+        align="start"
+        side="bottom"
+        sideOffset={2}
+        position="popper"
+        className="min-w-36"
+      >
         {ORGANIZATION_MEMBER_ROLES.map((roleOption) => (
           <SelectItem key={roleOption} value={roleOption}>
             {t(getRoleLabelKey(roleOption))}

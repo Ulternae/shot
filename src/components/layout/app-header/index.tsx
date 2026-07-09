@@ -21,7 +21,7 @@ const formatSegmentLabel = (segment: string) => {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
-}
+};
 
 const AppHeader = () => {
   const pathname = usePathname();
@@ -48,10 +48,7 @@ const AppHeader = () => {
     <header className="sticky top-3 z-50 m-3 flex h-16 items-center gap-3 border-none bg-transparent px-4 before:absolute before:top-[-0.9375rem] before:left-[-0.9375rem] before:z-[-1] before:h-16 before:w-[calc(100%_+_1.6875rem)] before:bg-[color-mix(in_srgb,var(--background)_95%,transparent)] before:backdrop-blur-2xl before:content-[''] after:absolute after:inset-0 after:z-0 after:rounded-xl after:border after:border-border after:bg-background after:shadow-xs after:content-[''] md:ml-4 [&>*]:relative [&>*]:z-[1]">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <SidebarTrigger />
-        <Separator
-          orientation="vertical"
-          className="h-5"
-        />
+        <Separator orientation="vertical" className="h-5" />
         <Breadcrumb className="min-w-0 overflow-hidden">
           <BreadcrumbList>
             {items.map((item, index) => {
@@ -61,10 +58,17 @@ const AppHeader = () => {
                 <Fragment key={item.href}>
                   <BreadcrumbItem>
                     {isLast ? (
-                      <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                      <BreadcrumbPage className="truncate max-w-[100px]">
+                        {item.label}
+                      </BreadcrumbPage>
                     ) : (
                       <BreadcrumbLink asChild>
-                        <Link href={item.href}>{item.label}</Link>
+                        <Link
+                          className="truncate max-w-[100px]"
+                          href={item.href}
+                        >
+                          {item.label}
+                        </Link>
                       </BreadcrumbLink>
                     )}
                   </BreadcrumbItem>
@@ -80,6 +84,6 @@ const AppHeader = () => {
       </div>
     </header>
   );
-}
+};
 
 export { AppHeader };

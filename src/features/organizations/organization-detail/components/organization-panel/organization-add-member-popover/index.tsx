@@ -102,11 +102,11 @@ const OrganizationAddMemberPopover = ({
                   }}
                 >
                   <UserAvatar size="sm" name={user.name} image={user.image} />
-                  <span className="grid min-w-0 gap-0.5">
-                    <span className="truncate text-xs font-semibold text-foreground">
+                  <span className="grid min-w-0">
+                    <span className="truncate leading-tight text-xs font-semibold text-foreground">
                       {user.name}
                     </span>
-                    <small className="truncate text-xs text-muted-foreground">
+                    <small className="truncate leading-tight text-xs text-muted-foreground">
                       {user.email}
                     </small>
                   </span>

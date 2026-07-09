@@ -14,9 +14,14 @@ const getInitial = (name?: null | string) => {
   return value.charAt(0).toUpperCase();
 };
 
-const UserAvatar = ({ className, image, name, size = "default" }: UserAvatarProps) => {
+const UserAvatar = ({
+  className,
+  image,
+  name,
+  size = "default",
+}: UserAvatarProps) => {
   return (
-    <Avatar className={cn(className)} size={size}>
+    <Avatar className={cn("rounded-full", className)} size={size}>
       <AvatarImage src={image ?? undefined} alt="" />
       <AvatarFallback>{getInitial(name)}</AvatarFallback>
     </Avatar>

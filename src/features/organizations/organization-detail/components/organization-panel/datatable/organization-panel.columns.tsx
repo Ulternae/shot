@@ -36,9 +36,9 @@ const getOrganizationPanelColumns = ({
   },
   {
     id: "actions",
-    minSize: 28,
-    maxSize: 28,
-    size: 28,
+    minSize: 36,
+    maxSize: 36,
+    size: 36,
     header: "",
     cell: ({ row }) => (
       <OrganizationActionsCell
