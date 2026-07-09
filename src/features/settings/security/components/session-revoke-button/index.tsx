@@ -10,10 +10,11 @@ import { authClient } from "@/lib/auth/client";
 import { extractErrorCode } from "@/lib/errors/extract-error-code";
 
 interface SessionRevokeButtonProps {
+  onRevoked?: () => void;
   token: string;
 }
 
-const SessionRevokeButton = ({ token }: SessionRevokeButtonProps) => {
+const SessionRevokeButton = ({ onRevoked, token }: SessionRevokeButtonProps) => {
   const t = useTranslations("settings.security.sessions");
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
@@ -34,6 +35,7 @@ const SessionRevokeButton = ({ token }: SessionRevokeButtonProps) => {
       }
 
       toast.success(t("revoke_session_success"));
+      onRevoked?.();
       router.refresh();
     } catch (error: unknown) {
       toast.error(t("revoke_error"), {

@@ -1,10 +1,9 @@
-import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { auth } from "@/lib/auth/auth";
 import { getCurrentSession } from "@/features/settings/queries/get-current-session";
 import { getUserSecurityState } from "@/features/settings/queries/get-user-security-state";
 import { SecuritySettingsPanel } from "@/features/settings/security/components/security-settings-panel";
+import { getUserActiveSessions } from "@/features/settings/queries/get-user-active-sessions";
 
 const SettingsSecurityPage = async () => {
   const [session, locale] = await Promise.all([
@@ -16,18 +15,16 @@ const SettingsSecurityPage = async () => {
     return redirect({ href: "/login", locale });
   }
 
-  const [security, sessions] = await Promise.all([
+  const [activeSessions, security] = await Promise.all([
+    getUserActiveSessions(),
     getUserSecurityState({ userId: session.user.id }),
-    auth.api.listSessions({ headers: await headers() }),
   ]);
-
-  const listedSessions = sessions;
 
   return (
     <SecuritySettingsPanel
       session={session}
+      activeSessions={activeSessions}
       security={security}
-      listSessions={listedSessions}
     />
   );
 };

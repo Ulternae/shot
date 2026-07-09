@@ -1,4 +1,4 @@
-import type { ListSessions } from "@/lib/auth/auth";
+import type { ListSessions } from "@/lib/auth/client";
 import { UAParser } from "ua-parser-js";
 
 type ListedSession = ListSessions[number];

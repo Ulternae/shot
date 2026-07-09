@@ -62,6 +62,10 @@ const options = {
   },
 
   session: {
+    expiresIn: 60 * 60 * 24 * 7,
+    updateAge: 60 * 60 * 24,
+    // freshAge: 60 * 8, 
+  
     additionalFields: {
       country: {
         type: "string",

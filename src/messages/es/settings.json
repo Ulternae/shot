@@ -83,6 +83,14 @@
   "security": {
     "title": "Seguridad",
     "description": "Revisa la protección de tu cuenta, métodos de acceso y sesiones activas.",
+    "confirm_identity": {
+      "title": "Confirma tu identidad",
+      "description": "Por seguridad, vuelve a iniciar sesión. Han pasado más de 5 minutos desde tu último acceso y esta es una acción crítica.",
+      "two_factor_title": "Verifica el segundo factor",
+      "two_factor_description": "Ingresa el código de tu app de autenticación para continuar.",
+      "email": "Correo electrónico",
+      "password": "Contraseña"
+    },
     "overview": {
       "title": "Protección",
       "password": {
@@ -117,6 +125,12 @@
       "unknown_device": "Dispositivo desconocido",
       "last_seen": "Última actividad: {date}",
       "no_activity": "Sin actividad reciente",
+      "fresh_required_title": "Confirma tu identidad",
+      "fresh_required_description": "Tu sesión no está lo suficientemente fresca para ver y gestionar sesiones activas.",
+      "confirm_identity": "Confirmar identidad",
+      "load_error": "No se pudieron cargar las sesiones.",
+      "retry": "Reintentar",
+      "empty": "No se encontraron sesiones activas.",
       "active": "Activa",
       "revoke": "Revocar",
       "revoking": "Revocando...",

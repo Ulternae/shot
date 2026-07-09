@@ -19,6 +19,9 @@ const authClient = createAuthClient({
 
 type Session = typeof authClient.$Infer.Session;
 type User = Session["user"];
+type ListSessions = NonNullable<
+  Awaited<ReturnType<typeof authClient.listSessions>>["data"]
+>;
 
 export { authClient };
-export type { Session, User };
+export type { ListSessions, Session, User };

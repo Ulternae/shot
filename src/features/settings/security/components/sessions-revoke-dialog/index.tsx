@@ -19,7 +19,11 @@ import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth/client";
 import { extractErrorCode } from "@/lib/errors/extract-error-code";
 
-const SessionsRevokeDialog = () => {
+interface SessionsRevokeDialogProps {
+  onRevoked?: () => void;
+}
+
+const SessionsRevokeDialog = ({ onRevoked }: SessionsRevokeDialogProps) => {
   const t = useTranslations("settings.security.sessions");
   const common = useTranslations("common.actions");
   const router = useRouter();
@@ -50,6 +54,7 @@ const SessionsRevokeDialog = () => {
         return;
       }
 
+      onRevoked?.();
       router.refresh();
     } catch (error: unknown) {
       toast.error(t("revoke_error"), {

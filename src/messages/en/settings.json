@@ -83,6 +83,14 @@
   "security": {
     "title": "Security",
     "description": "Review your account protection, access methods, and active sessions.",
+    "confirm_identity": {
+      "title": "Confirm your identity",
+      "description": "For security, sign in again. More than 5 minutes have passed since your last access and this is a critical action.",
+      "two_factor_title": "Verify the second factor",
+      "two_factor_description": "Enter the code from your authentication app to continue.",
+      "email": "Email",
+      "password": "Password"
+    },
     "overview": {
       "title": "Protection",
       "password": {
@@ -117,6 +125,12 @@
       "unknown_device": "Unknown device",
       "last_seen": "Last activity: {date}",
       "no_activity": "No recent activity",
+      "fresh_required_title": "Confirm your identity",
+      "fresh_required_description": "Your session is not fresh enough to view and manage active sessions.",
+      "confirm_identity": "Confirm identity",
+      "load_error": "The sessions could not be loaded.",
+      "retry": "Retry",
+      "empty": "No active sessions found.",
       "active": "Active",
       "revoke": "Revoke",
       "revoking": "Revoking...",
