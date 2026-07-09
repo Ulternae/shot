@@ -64,7 +64,7 @@
     "online": "Online",
     "offline": "Offline",
     "pending": "Pendientes",
-    "uploading": "Subiendo",
+    "ready_to_upload": "Con URL",
     "failed": "Fallidas",
     "synced": "Sincronizadas",
     "loading": "Cargando cola local...",
@@ -77,7 +77,7 @@
     "status": {
       "draft": "Borrador",
       "pending_upload": "Pendiente",
-      "uploading": "Subiendo",
+      "uploading": "URL lista",
       "uploaded": "Subida",
       "synced": "Sincronizada",
       "failed": "Fallida"

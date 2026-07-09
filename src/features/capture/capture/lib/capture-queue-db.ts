@@ -129,6 +129,57 @@ const retryCaptureQueueRecord = (localCaptureId: string) =>
     updatedAt: new Date().toISOString(),
   }));
 
+const markCaptureQueueRecordUploading = (localCaptureId: string) =>
+  updateCaptureQueueRecord(localCaptureId, (record) => ({
+    ...record,
+    lastError: null,
+    status: "uploading",
+    updatedAt: new Date().toISOString(),
+  }));
+
+const markCaptureQueueRecordUploadRequested = ({
+  headers,
+  localCaptureId,
+  photoCaptureId,
+  publicId,
+  s3KeyOriginal,
+  uploadUrl,
+}: {
+  headers: Record<string, string>;
+  localCaptureId: string;
+  photoCaptureId: string;
+  publicId: string;
+  s3KeyOriginal: string;
+  uploadUrl: string;
+}) =>
+  updateCaptureQueueRecord(localCaptureId, (record) => ({
+    ...record,
+    lastError: null,
+    photoCaptureId,
+    publicId,
+    s3KeyOriginal,
+    status: "uploading",
+    updatedAt: new Date().toISOString(),
+    uploadHeaders: headers,
+    uploadRequestedAt: new Date().toISOString(),
+    uploadUrl,
+  }));
+
+const markCaptureQueueRecordFailed = ({
+  error,
+  localCaptureId,
+}: {
+  error: string;
+  localCaptureId: string;
+}) =>
+  updateCaptureQueueRecord(localCaptureId, (record) => ({
+    ...record,
+    lastError: error,
+    retryCount: record.retryCount + 1,
+    status: "failed",
+    updatedAt: new Date().toISOString(),
+  }));
+
 const removeCaptureQueueRecord = async (localCaptureId: string) => {
   const store = await getCaptureQueueStore("readwrite");
 
@@ -137,6 +188,9 @@ const removeCaptureQueueRecord = async (localCaptureId: string) => {
 
 export {
   listCaptureQueueRecords,
+  markCaptureQueueRecordFailed,
+  markCaptureQueueRecordUploading,
+  markCaptureQueueRecordUploadRequested,
   putCaptureQueueRecord,
   removeCaptureQueueRecord,
   retryCaptureQueueRecord,

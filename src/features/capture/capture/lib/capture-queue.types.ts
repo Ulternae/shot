@@ -17,12 +17,19 @@ interface CaptureQueueRecord {
   latitude: number;
   localCaptureId: string;
   longitude: number;
+  mimeType: string;
   organizationId: string;
   originalBlob: Blob;
+  photoCaptureId?: null | string;
+  publicId?: null | string;
   retryCount: number;
+  s3KeyOriginal?: null | string;
   sha256Original: string;
   size: number;
   status: CaptureQueueStatus;
+  uploadHeaders?: null | Record<string, string>;
+  uploadRequestedAt?: null | string;
+  uploadUrl?: null | string;
   updatedAt: string;
   userId: string;
 }

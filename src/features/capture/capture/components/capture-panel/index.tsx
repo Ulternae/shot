@@ -269,6 +269,7 @@ const CapturePanel = ({
         latitude: position.latitude,
         localCaptureId,
         longitude: position.longitude,
+        mimeType: originalBlob.type || "image/jpeg",
         organizationId,
         originalBlob,
         sha256Original,

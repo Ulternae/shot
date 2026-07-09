@@ -35,8 +35,8 @@ interface CaptureQueuePanelProps {
   summary: {
     failed: number;
     pending: number;
+    readyToUpload: number;
     synced: number;
-    uploading: number;
   };
 }
 
@@ -85,7 +85,10 @@ const CaptureQueuePanel = ({
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <QueueCounter label={t("pending")} value={summary.pending} />
-          <QueueCounter label={t("uploading")} value={summary.uploading} />
+          <QueueCounter
+            label={t("ready_to_upload")}
+            value={summary.readyToUpload}
+          />
           <QueueCounter label={t("failed")} value={summary.failed} />
           <QueueCounter label={t("synced")} value={summary.synced} />
         </div>
@@ -124,6 +127,11 @@ const CaptureQueuePanel = ({
                   <p className="mt-0.5 truncate text-[0.625rem] text-muted-foreground">
                     {record.localCaptureId}
                   </p>
+                  {record.lastError && (
+                    <p className="mt-1 truncate text-[0.625rem] text-destructive">
+                      {record.lastError}
+                    </p>
+                  )}
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Badge
                       variant="outline"

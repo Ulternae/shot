@@ -1,30 +1,55 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   listCaptureQueueRecords,
+  markCaptureQueueRecordFailed,
+  markCaptureQueueRecordUploading,
+  markCaptureQueueRecordUploadRequested,
   putCaptureQueueRecord,
   removeCaptureQueueRecord,
   retryCaptureQueueRecord,
   type CaptureQueueScope,
 } from "@/features/capture/capture/lib/capture-queue-db";
+import { requestCaptureUploadAction } from "@/features/capture/capture/actions/request-capture-upload/request-capture-upload.server";
 import type {
   CaptureQueueDraft,
   CaptureQueueRecord,
 } from "@/features/capture/capture/lib/capture-queue.types";
+import { FORM_STATUS } from "@/lib/forms/form-status";
 
-const getOnlineState = () =>
-  typeof navigator === "undefined" ? true : navigator.onLine;
+const subscribeOnlineStatus = (onStoreChange: () => void) => {
+  window.addEventListener("online", onStoreChange);
+  window.addEventListener("offline", onStoreChange);
+
+  return () => {
+    window.removeEventListener("online", onStoreChange);
+    window.removeEventListener("offline", onStoreChange);
+  };
+};
+
+const getOnlineSnapshot = () => navigator.onLine;
+const getOnlineServerSnapshot = () => true;
 
 const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
   const [records, setRecords] = useState<CaptureQueueRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isOnline, setIsOnline] = useState(getOnlineState);
+  const isOnline = useSyncExternalStore(
+    subscribeOnlineStatus,
+    getOnlineSnapshot,
+    getOnlineServerSnapshot,
+  );
   const [error, setError] = useState<null | string>(null);
+  const activeSyncIdsRef = useRef(new Set<string>());
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true);
-
+  const loadRecords = useCallback(async () => {
     try {
       setRecords(await listCaptureQueueRecords({ organizationId, userId }));
       setError(null);
@@ -36,23 +61,127 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
   }, [organizationId, userId]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    void loadRecords();
+  }, [loadRecords]);
+
+  const refresh = useCallback(async () => {
+    setIsLoading(true);
+    await loadRecords();
+  }, [loadRecords]);
+
+  const syncPendingUploads = useCallback(async () => {
+    if (!isOnline) {
+      return;
+    }
+
+    const pendingRecords = records.filter(
+      (record) =>
+        record.status === "pending_upload" &&
+        !activeSyncIdsRef.current.has(record.localCaptureId),
+    );
+
+    for (const record of pendingRecords) {
+      activeSyncIdsRef.current.add(record.localCaptureId);
+
+      try {
+        const uploadingRecord = await markCaptureQueueRecordUploading(
+          record.localCaptureId,
+        );
+
+        if (uploadingRecord) {
+          setRecords((currentRecords) =>
+            currentRecords.map((item) =>
+              item.localCaptureId === uploadingRecord.localCaptureId
+                ? uploadingRecord
+                : item,
+            ),
+          );
+        }
+
+        const state = await requestCaptureUploadAction({
+          capturedAt: record.capturedAt,
+          clientProofHash: record.clientProofHash,
+          createdOfflineAt: record.createdAt,
+          description: record.description,
+          events: record.events,
+          fileSize: record.size,
+          gpsAccuracyM: record.gpsAccuracyM,
+          latitude: record.latitude,
+          localCaptureId: record.localCaptureId,
+          longitude: record.longitude,
+          mimeType: record.mimeType,
+          organizationId: record.organizationId,
+          sha256Original: record.sha256Original,
+        });
+
+        if (state.status !== FORM_STATUS.SUCCESS || !state.data) {
+          const failedRecord = await markCaptureQueueRecordFailed({
+            error: state.formError ?? "REQUEST_CAPTURE_UPLOAD_FAILED",
+            localCaptureId: record.localCaptureId,
+          });
+
+          if (failedRecord) {
+            setRecords((currentRecords) =>
+              currentRecords.map((item) =>
+                item.localCaptureId === failedRecord.localCaptureId
+                  ? failedRecord
+                  : item,
+              ),
+            );
+          }
+
+          continue;
+        }
+
+        const uploadRequestedRecord =
+          await markCaptureQueueRecordUploadRequested({
+            headers: state.data.headers,
+            localCaptureId: record.localCaptureId,
+            photoCaptureId: state.data.photoCaptureId,
+            publicId: state.data.publicId,
+            s3KeyOriginal: state.data.s3KeyOriginal,
+            uploadUrl: state.data.uploadUrl,
+          });
+
+        if (uploadRequestedRecord) {
+          setRecords((currentRecords) =>
+            currentRecords.map((item) =>
+              item.localCaptureId === uploadRequestedRecord.localCaptureId
+                ? uploadRequestedRecord
+                : item,
+            ),
+          );
+        }
+      } catch (cause) {
+        const failedRecord = await markCaptureQueueRecordFailed({
+          error: cause instanceof Error ? cause.message : "SYNC_FAILED",
+          localCaptureId: record.localCaptureId,
+        });
+
+        if (failedRecord) {
+          setRecords((currentRecords) =>
+            currentRecords.map((item) =>
+              item.localCaptureId === failedRecord.localCaptureId
+                ? failedRecord
+                : item,
+            ),
+          );
+        }
+      } finally {
+        activeSyncIdsRef.current.delete(record.localCaptureId);
+      }
+    }
+  }, [isOnline, records]);
 
   useEffect(() => {
-    const handleOnlineChange = () => {
-      setIsOnline(getOnlineState());
-      void refresh();
-    };
-
-    window.addEventListener("online", handleOnlineChange);
-    window.addEventListener("offline", handleOnlineChange);
+    const timeoutId = window.setTimeout(() => {
+      void syncPendingUploads();
+    }, 0);
 
     return () => {
-      window.removeEventListener("online", handleOnlineChange);
-      window.removeEventListener("offline", handleOnlineChange);
+      window.clearTimeout(timeoutId);
     };
-  }, [refresh]);
+  }, [syncPendingUploads]);
 
   const enqueueCapture = useCallback(
     async (draft: CaptureQueueDraft) => {
@@ -97,9 +226,9 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
       failed: records.filter((record) => record.status === "failed").length,
       pending: records.filter((record) => record.status === "pending_upload")
         .length,
-      synced: records.filter((record) => record.status === "synced").length,
-      uploading: records.filter((record) => record.status === "uploading")
+      readyToUpload: records.filter((record) => record.status === "uploading")
         .length,
+      synced: records.filter((record) => record.status === "synced").length,
     }),
     [records],
   );

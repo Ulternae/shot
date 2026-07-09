@@ -64,7 +64,7 @@
     "online": "Online",
     "offline": "Offline",
     "pending": "Pending",
-    "uploading": "Uploading",
+    "ready_to_upload": "With URL",
     "failed": "Failed",
     "synced": "Synced",
     "loading": "Loading local queue...",
@@ -77,7 +77,7 @@
     "status": {
       "draft": "Draft",
       "pending_upload": "Pending",
-      "uploading": "Uploading",
+      "uploading": "URL ready",
       "uploaded": "Uploaded",
       "synced": "Synced",
       "failed": "Failed"
