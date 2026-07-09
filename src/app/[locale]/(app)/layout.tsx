@@ -12,7 +12,7 @@ const AppLayout = async ({ children }: AppLayoutProps) => {
 
   return (
     <AppStoreProvider initialState={{ activeOrganization }}>
-      <AppShell activeOrganization={activeOrganization}>{children}</AppShell>
+      <AppShell>{children}</AppShell>
     </AppStoreProvider>
   );
 };
