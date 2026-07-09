@@ -24,8 +24,7 @@ const CapturePage = async () => {
   return (
     <CapturePanel
       canCreateCaptures={access.canCreateCaptures}
-      organizationId={organizationId}
-      userId={session.user.id}
+      user={session.user}
     />
   );
 };
