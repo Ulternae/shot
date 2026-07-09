@@ -3,18 +3,13 @@ import { OrganizationsPanel } from "@/features/organizations/organizations/compo
 import { getUserOrganizations } from "@/features/organizations/organizations/queries/get-user-organizations";
 
 const OrganizationsPage = async () => {
-  const { activeOrganizationId, organizations } = await getUserOrganizations();
+  const { organizations } = await getUserOrganizations();
 
   if (organizations.length === 0) {
     return <CreateOrganizationPanel />;
   }
 
-  return (
-    <OrganizationsPanel
-      organizations={organizations}
-      activeOrganizationId={activeOrganizationId}
-    />
-  );
+  return <OrganizationsPanel organizations={organizations} />;
 };
 
 export default OrganizationsPage;

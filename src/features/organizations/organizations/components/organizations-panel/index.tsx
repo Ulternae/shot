@@ -7,18 +7,18 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 import type { UserOrganization } from "../../queries/get-user-organizations";
 import { OrganizationActionsMenu } from "../organization-actions-menu";
+import { useAppStore } from "@/store/app/app.provider";
 
 interface OrganizationsPanelProps {
   organizations: UserOrganization[];
-  activeOrganizationId?: string | null;
 }
 
-const OrganizationsPanel = ({
-  organizations,
-  activeOrganizationId,
-}: OrganizationsPanelProps) => {
+const OrganizationsPanel = ({ organizations }: OrganizationsPanelProps) => {
   const t = useTranslations("organizations.list");
   const tRole = useTranslations("organizations.detail.roles");
+
+  const activeOrganization = useAppStore((state) => state.activeOrganization);
+  const activeOrganizationId = activeOrganization?.id;
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-16 max-sm:py-10">

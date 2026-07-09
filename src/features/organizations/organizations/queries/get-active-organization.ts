@@ -6,15 +6,19 @@ import { prisma } from "@/lib/db/prisma";
 import type { ActiveOrganization } from "@/store/app/organization/organization.types";
 
 const getActiveOrganization = async (): Promise<ActiveOrganization | null> => {
+
+  const requestHeaders = await headers();
+
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: requestHeaders,
   });
 
   if (!session?.user) {
     return null;
   }
-
+  
   const activeOrganizationId = session.session.activeOrganizationId;
+
   const membership = await prisma.member.findFirst({
     where: {
       userId: session.user.id,
@@ -37,6 +41,15 @@ const getActiveOrganization = async (): Promise<ActiveOrganization | null> => {
       },
     },
   });
+
+  if (!activeOrganizationId && membership?.organization) {
+    await auth.api.setActiveOrganization({
+      headers: requestHeaders,
+      body: {
+        organizationId: membership.organization.id,
+      },
+    });
+  }
 
   return membership?.organization ?? null;
 };

@@ -16,7 +16,6 @@ type UserOrganization = {
 };
 
 type UserOrganizationsOverview = {
-  activeOrganizationId?: null | string;
   organizations: UserOrganization[];
 };
 
@@ -58,7 +57,6 @@ const getUserOrganizations = async (): Promise<UserOrganizationsOverview> => {
   });
 
   return {
-    activeOrganizationId: session.session.activeOrganizationId,
     organizations: memberships.map((membership) => ({
       id: membership.organization.id,
       name: membership.organization.name,
