@@ -44,7 +44,7 @@
   },
   "prepared": {
     "title": "Capture saved to offline queue",
-    "description": "The capture now has a local identifier, original hash, and client proof. S3 will be connected in the next phase.",
+    "description": "The capture now has a local identifier, original hash, and client proof. The queue will sync it when there is a connection.",
     "preview_alt": "Capture preview",
     "local_capture_id": "Local capture ID",
     "captured_at": "Captured at",
@@ -64,7 +64,8 @@
     "online": "Online",
     "offline": "Offline",
     "pending": "Pending",
-    "ready_to_upload": "With URL",
+    "uploading": "Uploading",
+    "uploaded": "Uploaded",
     "failed": "Failed",
     "synced": "Synced",
     "loading": "Loading local queue...",
@@ -77,7 +78,7 @@
     "status": {
       "draft": "Draft",
       "pending_upload": "Pending",
-      "uploading": "URL ready",
+      "uploading": "Uploading",
       "uploaded": "Uploaded",
       "synced": "Synced",
       "failed": "Failed"

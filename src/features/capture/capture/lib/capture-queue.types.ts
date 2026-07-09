@@ -24,9 +24,13 @@ interface CaptureQueueRecord {
   publicId?: null | string;
   retryCount: number;
   s3KeyOriginal?: null | string;
+  sealedAt?: null | string;
+  serverProofHash?: null | string;
+  serverSha256Original?: null | string;
   sha256Original: string;
   size: number;
   status: CaptureQueueStatus;
+  syncedAt?: null | string;
   uploadHeaders?: null | Record<string, string>;
   uploadRequestedAt?: null | string;
   uploadUrl?: null | string;

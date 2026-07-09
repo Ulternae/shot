@@ -11,6 +11,8 @@ import {
 import {
   listCaptureQueueRecords,
   markCaptureQueueRecordFailed,
+  markCaptureQueueRecordSynced,
+  markCaptureQueueRecordUploaded,
   markCaptureQueueRecordUploading,
   markCaptureQueueRecordUploadRequested,
   putCaptureQueueRecord,
@@ -24,6 +26,7 @@ import type {
   CaptureQueueRecord,
 } from "@/features/capture/capture/lib/capture-queue.types";
 import { FORM_STATUS } from "@/lib/forms/form-status";
+import { confirmCaptureUploadAction } from "@/features/capture/capture/actions/confirm-capture-upload/confirm-capture-upload.server";
 
 const subscribeOnlineStatus = (onStoreChange: () => void) => {
   window.addEventListener("online", onStoreChange);
@@ -74,83 +77,156 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
       return;
     }
 
-    const pendingRecords = records.filter(
+    const syncableRecords = records.filter(
       (record) =>
-        record.status === "pending_upload" &&
+        ["pending_upload", "uploaded", "uploading"].includes(record.status) &&
         !activeSyncIdsRef.current.has(record.localCaptureId),
     );
 
-    for (const record of pendingRecords) {
+    for (const record of syncableRecords) {
       activeSyncIdsRef.current.add(record.localCaptureId);
+      let currentRecord = record;
 
       try {
-        const uploadingRecord = await markCaptureQueueRecordUploading(
-          record.localCaptureId,
-        );
-
-        if (uploadingRecord) {
-          setRecords((currentRecords) =>
-            currentRecords.map((item) =>
-              item.localCaptureId === uploadingRecord.localCaptureId
-                ? uploadingRecord
-                : item,
-            ),
+        if (currentRecord.status === "pending_upload") {
+          const uploadingRecord = await markCaptureQueueRecordUploading(
+            currentRecord.localCaptureId,
           );
-        }
 
-        const state = await requestCaptureUploadAction({
-          capturedAt: record.capturedAt,
-          clientProofHash: record.clientProofHash,
-          createdOfflineAt: record.createdAt,
-          description: record.description,
-          events: record.events,
-          fileSize: record.size,
-          gpsAccuracyM: record.gpsAccuracyM,
-          latitude: record.latitude,
-          localCaptureId: record.localCaptureId,
-          longitude: record.longitude,
-          mimeType: record.mimeType,
-          organizationId: record.organizationId,
-          sha256Original: record.sha256Original,
-        });
-
-        if (state.status !== FORM_STATUS.SUCCESS || !state.data) {
-          const failedRecord = await markCaptureQueueRecordFailed({
-            error: state.formError ?? "REQUEST_CAPTURE_UPLOAD_FAILED",
-            localCaptureId: record.localCaptureId,
-          });
-
-          if (failedRecord) {
+          if (uploadingRecord) {
+            currentRecord = uploadingRecord;
             setRecords((currentRecords) =>
               currentRecords.map((item) =>
-                item.localCaptureId === failedRecord.localCaptureId
-                  ? failedRecord
+                item.localCaptureId === uploadingRecord.localCaptureId
+                  ? uploadingRecord
                   : item,
               ),
             );
           }
 
-          continue;
-        }
-
-        const uploadRequestedRecord =
-          await markCaptureQueueRecordUploadRequested({
-            headers: state.data.headers,
-            localCaptureId: record.localCaptureId,
-            photoCaptureId: state.data.photoCaptureId,
-            publicId: state.data.publicId,
-            s3KeyOriginal: state.data.s3KeyOriginal,
-            uploadUrl: state.data.uploadUrl,
+          const state = await requestCaptureUploadAction({
+            capturedAt: currentRecord.capturedAt,
+            clientProofHash: currentRecord.clientProofHash,
+            createdOfflineAt: currentRecord.createdAt,
+            description: currentRecord.description,
+            events: currentRecord.events,
+            fileSize: currentRecord.size,
+            gpsAccuracyM: currentRecord.gpsAccuracyM,
+            latitude: currentRecord.latitude,
+            localCaptureId: currentRecord.localCaptureId,
+            longitude: currentRecord.longitude,
+            mimeType: currentRecord.mimeType,
+            organizationId: currentRecord.organizationId,
+            sha256Original: currentRecord.sha256Original,
           });
 
-        if (uploadRequestedRecord) {
-          setRecords((currentRecords) =>
-            currentRecords.map((item) =>
-              item.localCaptureId === uploadRequestedRecord.localCaptureId
-                ? uploadRequestedRecord
-                : item,
-            ),
+          if (state.status !== FORM_STATUS.SUCCESS || !state.data) {
+            const failedRecord = await markCaptureQueueRecordFailed({
+              error: state.formError ?? "REQUEST_CAPTURE_UPLOAD_FAILED",
+              localCaptureId: currentRecord.localCaptureId,
+            });
+
+            if (failedRecord) {
+              setRecords((currentRecords) =>
+                currentRecords.map((item) =>
+                  item.localCaptureId === failedRecord.localCaptureId
+                    ? failedRecord
+                    : item,
+                ),
+              );
+            }
+
+            continue;
+          }
+
+          const uploadRequestedRecord =
+            await markCaptureQueueRecordUploadRequested({
+              headers: state.data.headers,
+              localCaptureId: currentRecord.localCaptureId,
+              photoCaptureId: state.data.photoCaptureId,
+              publicId: state.data.publicId,
+              s3KeyOriginal: state.data.s3KeyOriginal,
+              uploadUrl: state.data.uploadUrl,
+            });
+
+          if (uploadRequestedRecord) {
+            currentRecord = uploadRequestedRecord;
+            setRecords((currentRecords) =>
+              currentRecords.map((item) =>
+                item.localCaptureId === uploadRequestedRecord.localCaptureId
+                  ? uploadRequestedRecord
+                  : item,
+              ),
+            );
+          }
+        }
+
+        if (currentRecord.status === "uploading") {
+          if (!currentRecord.uploadUrl) {
+            throw new Error("CAPTURE_UPLOAD_URL_MISSING");
+          }
+
+          const uploadResponse = await fetch(currentRecord.uploadUrl, {
+            body: currentRecord.originalBlob,
+            headers: currentRecord.uploadHeaders ?? {
+              "Content-Type": currentRecord.mimeType,
+            },
+            method: "PUT",
+          });
+
+          if (!uploadResponse.ok) {
+            throw new Error(`S3_UPLOAD_FAILED_${uploadResponse.status}`);
+          }
+
+          const uploadedRecord = await markCaptureQueueRecordUploaded(
+            currentRecord.localCaptureId,
           );
+
+          if (uploadedRecord) {
+            currentRecord = uploadedRecord;
+            setRecords((currentRecords) =>
+              currentRecords.map((item) =>
+                item.localCaptureId === uploadedRecord.localCaptureId
+                  ? uploadedRecord
+                  : item,
+              ),
+            );
+          }
+        }
+
+        if (currentRecord.status === "uploaded") {
+          if (!currentRecord.photoCaptureId) {
+            throw new Error("CAPTURE_ID_MISSING");
+          }
+
+          const state = await confirmCaptureUploadAction({
+            events: currentRecord.events,
+            localCaptureId: currentRecord.localCaptureId,
+            organizationId: currentRecord.organizationId,
+            photoCaptureId: currentRecord.photoCaptureId,
+          });
+
+          if (state.status !== FORM_STATUS.SUCCESS || !state.data) {
+            throw new Error(state.formError ?? "CONFIRM_CAPTURE_UPLOAD_FAILED");
+          }
+
+          const syncedRecord = await markCaptureQueueRecordSynced({
+            localCaptureId: currentRecord.localCaptureId,
+            sealedAt: state.data.sealedAt,
+            serverProofHash: state.data.serverProofHash,
+            serverSha256Original: state.data.serverSha256Original,
+            syncedAt: state.data.syncedAt,
+          });
+
+          if (syncedRecord) {
+            setRecords((currentRecords) =>
+              currentRecords.map((item) =>
+                item.localCaptureId === syncedRecord.localCaptureId
+                  ? syncedRecord
+                  : item,
+              ),
+            );
+          }
         }
       } catch (cause) {
         const failedRecord = await markCaptureQueueRecordFailed({
@@ -174,13 +250,7 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
   }, [isOnline, records]);
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      void syncPendingUploads();
-    }, 0);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
+    void syncPendingUploads();
   }, [syncPendingUploads]);
 
   const enqueueCapture = useCallback(
@@ -226,7 +296,8 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
       failed: records.filter((record) => record.status === "failed").length,
       pending: records.filter((record) => record.status === "pending_upload")
         .length,
-      readyToUpload: records.filter((record) => record.status === "uploading")
+      uploaded: records.filter((record) => record.status === "uploaded").length,
+      uploading: records.filter((record) => record.status === "uploading")
         .length,
       synced: records.filter((record) => record.status === "synced").length,
     }),

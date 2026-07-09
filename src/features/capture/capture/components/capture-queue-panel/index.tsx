@@ -35,7 +35,8 @@ interface CaptureQueuePanelProps {
   summary: {
     failed: number;
     pending: number;
-    readyToUpload: number;
+    uploaded: number;
+    uploading: number;
     synced: number;
   };
 }
@@ -83,12 +84,10 @@ const CaptureQueuePanel = ({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           <QueueCounter label={t("pending")} value={summary.pending} />
-          <QueueCounter
-            label={t("ready_to_upload")}
-            value={summary.readyToUpload}
-          />
+          <QueueCounter label={t("uploading")} value={summary.uploading} />
+          <QueueCounter label={t("uploaded")} value={summary.uploaded} />
           <QueueCounter label={t("failed")} value={summary.failed} />
           <QueueCounter label={t("synced")} value={summary.synced} />
         </div>

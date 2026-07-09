@@ -180,6 +180,38 @@ const markCaptureQueueRecordFailed = ({
     updatedAt: new Date().toISOString(),
   }));
 
+const markCaptureQueueRecordUploaded = (localCaptureId: string) =>
+  updateCaptureQueueRecord(localCaptureId, (record) => ({
+    ...record,
+    lastError: null,
+    status: "uploaded",
+    updatedAt: new Date().toISOString(),
+  }));
+
+const markCaptureQueueRecordSynced = ({
+  localCaptureId,
+  sealedAt,
+  serverProofHash,
+  serverSha256Original,
+  syncedAt,
+}: {
+  localCaptureId: string;
+  sealedAt: string;
+  serverProofHash: string;
+  serverSha256Original: string;
+  syncedAt: string;
+}) =>
+  updateCaptureQueueRecord(localCaptureId, (record) => ({
+    ...record,
+    lastError: null,
+    sealedAt,
+    serverProofHash,
+    serverSha256Original,
+    status: "synced",
+    syncedAt,
+    updatedAt: new Date().toISOString(),
+  }));
+
 const removeCaptureQueueRecord = async (localCaptureId: string) => {
   const store = await getCaptureQueueStore("readwrite");
 
@@ -189,6 +221,8 @@ const removeCaptureQueueRecord = async (localCaptureId: string) => {
 export {
   listCaptureQueueRecords,
   markCaptureQueueRecordFailed,
+  markCaptureQueueRecordSynced,
+  markCaptureQueueRecordUploaded,
   markCaptureQueueRecordUploading,
   markCaptureQueueRecordUploadRequested,
   putCaptureQueueRecord,

@@ -44,7 +44,7 @@
   },
   "prepared": {
     "title": "Captura guardada en cola offline",
-    "description": "La captura ya tiene identificador local, hash original y prueba cliente. S3 se conectará en la siguiente fase.",
+    "description": "La captura ya tiene identificador local, hash original y prueba cliente. La cola la sincronizará cuando haya conexión.",
     "preview_alt": "Vista previa de la captura",
     "local_capture_id": "Local capture ID",
     "captured_at": "Capturada en",
@@ -64,7 +64,8 @@
     "online": "Online",
     "offline": "Offline",
     "pending": "Pendientes",
-    "ready_to_upload": "Con URL",
+    "uploading": "Subiendo",
+    "uploaded": "Subidas",
     "failed": "Fallidas",
     "synced": "Sincronizadas",
     "loading": "Cargando cola local...",
@@ -77,7 +78,7 @@
     "status": {
       "draft": "Borrador",
       "pending_upload": "Pendiente",
-      "uploading": "URL lista",
+      "uploading": "Subiendo",
       "uploaded": "Subida",
       "synced": "Sincronizada",
       "failed": "Fallida"
