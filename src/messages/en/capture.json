@@ -1,0 +1,66 @@
+{
+  "title": "Take photo",
+  "description": "Capture evidence with location, optional description, and events so it is ready for the offline queue.",
+  "blocked": {
+    "title": "You cannot create captures",
+    "description": "Your current role does not have permission to create captures in the active organization."
+  },
+  "permissions": {
+    "camera": "Camera",
+    "location": "GPS"
+  },
+  "camera": {
+    "title": "Camera",
+    "description": "The original image stays untouched. Sealing and synchronization will be connected in the next steps.",
+    "empty_title": "Enable the camera",
+    "empty_description": "Allow camera access to prepare a verifiable capture.",
+    "request": "Enable camera",
+    "requesting": "Enabling..."
+  },
+  "location": {
+    "request": "Get GPS",
+    "requesting": "Getting..."
+  },
+  "details": {
+    "title": "Details",
+    "description": "Add context without modifying the original file.",
+    "description_placeholder": "Optional description",
+    "event_placeholder": "Optional event, e.g. rain",
+    "no_events": "No events added.",
+    "remove_event": "Remove event {event}"
+  },
+  "metadata": {
+    "title": "Local metadata",
+    "description": "Minimum data that will be used for proof and synchronization.",
+    "organization": "Organization",
+    "location": "Location",
+    "accuracy": "Accuracy",
+    "accuracy_value": "{value} m",
+    "pending": "Pending"
+  },
+  "actions": {
+    "add_event": "Add",
+    "take_photo": "Capture"
+  },
+  "prepared": {
+    "title": "Capture ready for offline queue",
+    "description": "The capture now has a local identifier, original hash, and client proof. IndexedDB and S3 will be connected in the next phases.",
+    "preview_alt": "Capture preview",
+    "local_capture_id": "Local capture ID",
+    "captured_at": "Captured at",
+    "sha256_original": "Original SHA-256",
+    "client_proof_hash": "Client proof hash",
+    "size": "Size",
+    "size_value": "{value} KB",
+    "location": "Location",
+    "accuracy": "Accuracy",
+    "description_label": "Description",
+    "events_label": "Events",
+    "empty_value": "No data"
+  },
+  "errors": {
+    "not_ready": "Camera and GPS must be ready before capturing.",
+    "camera_not_ready": "The camera has not produced a valid image yet.",
+    "capture_failed": "The capture could not be created."
+  }
+}

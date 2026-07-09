@@ -1,0 +1,66 @@
+{
+  "title": "Tomar foto",
+  "description": "Captura una evidencia con ubicación, descripción opcional y eventos para dejarla lista para la cola offline.",
+  "blocked": {
+    "title": "No puedes crear capturas",
+    "description": "Tu rol actual no tiene permiso para crear capturas en la organización activa."
+  },
+  "permissions": {
+    "camera": "Cámara",
+    "location": "GPS"
+  },
+  "camera": {
+    "title": "Cámara",
+    "description": "La imagen original se mantiene intacta. El sellado y la sincronización se harán en los siguientes pasos.",
+    "empty_title": "Activa la cámara",
+    "empty_description": "Permite el acceso a la cámara para preparar una captura verificable.",
+    "request": "Activar cámara",
+    "requesting": "Activando..."
+  },
+  "location": {
+    "request": "Obtener GPS",
+    "requesting": "Obteniendo..."
+  },
+  "details": {
+    "title": "Detalles",
+    "description": "Agrega contexto sin modificar el archivo original.",
+    "description_placeholder": "Descripción opcional",
+    "event_placeholder": "Evento opcional, ej. lluvia",
+    "no_events": "Sin eventos agregados.",
+    "remove_event": "Quitar evento {event}"
+  },
+  "metadata": {
+    "title": "Metadata local",
+    "description": "Datos mínimos que se usarán para la prueba y sincronización.",
+    "organization": "Organización",
+    "location": "Ubicación",
+    "accuracy": "Precisión",
+    "accuracy_value": "{value} m",
+    "pending": "Pendiente"
+  },
+  "actions": {
+    "add_event": "Agregar",
+    "take_photo": "Capturar"
+  },
+  "prepared": {
+    "title": "Captura lista para cola offline",
+    "description": "La captura ya tiene identificador local, hash original y prueba cliente. IndexedDB y S3 se conectan en las siguientes fases.",
+    "preview_alt": "Vista previa de la captura",
+    "local_capture_id": "Local capture ID",
+    "captured_at": "Capturada en",
+    "sha256_original": "SHA-256 original",
+    "client_proof_hash": "Client proof hash",
+    "size": "Tamaño",
+    "size_value": "{value} KB",
+    "location": "Ubicación",
+    "accuracy": "Precisión",
+    "description_label": "Descripción",
+    "events_label": "Eventos",
+    "empty_value": "Sin datos"
+  },
+  "errors": {
+    "not_ready": "La cámara y el GPS deben estar listos antes de capturar.",
+    "camera_not_ready": "La cámara todavía no entregó una imagen válida.",
+    "capture_failed": "No se pudo crear la captura."
+  }
+}
