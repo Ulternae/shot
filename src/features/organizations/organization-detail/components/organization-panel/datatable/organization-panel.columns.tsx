@@ -10,7 +10,10 @@ interface GetOrganizationPanelColumnsInput {
   canManageMembers: boolean;
 }
 
-const getOrganizationPanelColumns = ({ organizationId, canManageMembers }: GetOrganizationPanelColumnsInput): ColumnDef<OrganizationDetailMember>[] => [
+const getOrganizationPanelColumns = ({
+  organizationId,
+  canManageMembers,
+}: GetOrganizationPanelColumnsInput): ColumnDef<OrganizationDetailMember>[] => [
   {
     id: "name",
     accessorKey: "user.name",
@@ -33,9 +36,9 @@ const getOrganizationPanelColumns = ({ organizationId, canManageMembers }: GetOr
   },
   {
     id: "actions",
-    minSize: 22,
-    maxSize: 22,
-    size: 22,
+    minSize: 28,
+    maxSize: 28,
+    size: 28,
     header: "",
     cell: ({ row }) => (
       <OrganizationActionsCell

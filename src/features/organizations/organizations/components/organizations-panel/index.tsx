@@ -13,7 +13,10 @@ interface OrganizationsPanelProps {
   activeOrganizationId?: string | null;
 }
 
-const OrganizationsPanel = ({ organizations, activeOrganizationId }: OrganizationsPanelProps) => {
+const OrganizationsPanel = ({
+  organizations,
+  activeOrganizationId,
+}: OrganizationsPanelProps) => {
   const t = useTranslations("organizations.list");
   const tRole = useTranslations("organizations.detail.roles");
 
@@ -21,8 +24,12 @@ const OrganizationsPanel = ({ organizations, activeOrganizationId }: Organizatio
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-16 max-sm:py-10">
       <header className="flex items-start justify-between gap-4 max-sm:flex-col">
         <div className="flex max-w-2xl flex-col gap-1">
-          <h2 className="text-base font-semibold text-foreground">{t("title")}</h2>
-          <p className="text-xs/relaxed text-muted-foreground">{t("description")}</p>
+          <h2 className="text-base font-semibold text-foreground">
+            {t("title")}
+          </h2>
+          <p className="text-xs/relaxed text-muted-foreground">
+            {t("description")}
+          </p>
         </div>
         <Button asChild className="max-sm:w-full">
           <Link href="/organizations/new">{t("new_action")}</Link>
@@ -45,7 +52,7 @@ const OrganizationsPanel = ({ organizations, activeOrganizationId }: Organizatio
               <OrganizationActionsMenu
                 organization={organization}
                 isActive={isActive}
-                triggerClassName="absolute top-0 right-0 size-6 rounded-none rounded-tr-lg rounded-bl-2xl border-t-0 border-r-0 p-0"
+                triggerClassName="absolute top-0 right-0 size-6 rounded-none rounded-tr-lg rounded-bl-xl border-2 border-t-0 border-r-0 p-0"
               />
               <div className="flex min-w-0 flex-col gap-0.5">
                 <h2
@@ -56,7 +63,9 @@ const OrganizationsPanel = ({ organizations, activeOrganizationId }: Organizatio
                 >
                   {organization.name}
                 </h2>
-                <p className="truncate text-xs text-muted-foreground">{organization.slug}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {organization.slug}
+                </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="outline">{tRole(organization.role)}</Badge>

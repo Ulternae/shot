@@ -1,7 +1,7 @@
 "use client";
 
 import { Column } from "@tanstack/react-table";
-import { CoreSort } from "@zcorvus/core-react";
+import { CoreArrowUpArrowDown } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -24,13 +24,13 @@ const DatatableSorting = <T,>({
     <Button
       variant="ghost"
       className={cn(
-        "w-fit justify-start p-0 text-muted-foreground uppercase hover:bg-transparent hover:text-foreground has-[>svg]:px-0",
+        "w-fit gap-1 justify-start p-0 text-muted-foreground uppercase hover:bg-transparent dark:hover:bg-transparent hover:text-foreground has-[>svg]:px-0",
         className,
       )}
       onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
     >
       {t.has(name) ? t(name) : name}
-      <CoreSort className="size-4 shrink-0" />
+      <CoreArrowUpArrowDown className="size-2.5 shrink-0" />
     </Button>
   );
 };

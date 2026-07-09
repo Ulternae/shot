@@ -21,8 +21,10 @@ interface OrganizationAddMemberPopoverProps {
   availableUsers: OrganizationDetailUser[];
 }
 
-const OrganizationAddMemberPopover = ({ organizationId, availableUsers }: OrganizationAddMemberPopoverProps) => {
-
+const OrganizationAddMemberPopover = ({
+  organizationId,
+  availableUsers,
+}: OrganizationAddMemberPopoverProps) => {
   const t = useTranslations("organizations.detail");
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -64,15 +66,25 @@ const OrganizationAddMemberPopover = ({ organizationId, availableUsers }: Organi
           {t("add_member")}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="flex w-[min(22.5rem,calc(100vw-2rem))] flex-col gap-4">
+      <PopoverContent
+        align="end"
+        sideOffset={8}
+        className="flex w-[min(22.5rem,calc(100vw-2rem))] flex-col gap-4"
+      >
         <div className="grid gap-1">
-          <h3 className="text-xs font-semibold text-foreground">{t("available_users_title")}</h3>
-          <p className="text-xs/relaxed text-muted-foreground">{t("available_users_description")}</p>
+          <h3 className="text-xs font-semibold text-foreground">
+            {t("available_users_title")}
+          </h3>
+          <p className="text-xs/relaxed text-muted-foreground leading-tight">
+            {t("available_users_description")}
+          </p>
         </div>
 
         {availableUsers.length === 0 ? (
           <div className="rounded-md border border-dashed border-border p-4 text-muted-foreground">
-            <p className="text-xs/relaxed">{t("available_users_empty")}</p>
+            <p className="text-xs/relaxed leading-tight">
+              {t("available_users_empty")}
+            </p>
           </div>
         ) : (
           <div className="grid max-h-80 gap-2 overflow-y-auto">
@@ -89,17 +101,21 @@ const OrganizationAddMemberPopover = ({ organizationId, availableUsers }: Organi
                     void handleAddMember(user.id);
                   }}
                 >
-                  <UserAvatar
-                    size="sm"
-                    name={user.name}
-                    image={user.image}
-                  />
+                  <UserAvatar size="sm" name={user.name} image={user.image} />
                   <span className="grid min-w-0 gap-0.5">
-                    <span className="truncate text-xs font-semibold text-foreground">{user.name}</span>
-                    <small className="truncate text-xs text-muted-foreground">{user.email}</small>
+                    <span className="truncate text-xs font-semibold text-foreground">
+                      {user.name}
+                    </span>
+                    <small className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </small>
                   </span>
                   <span className="ml-auto whitespace-nowrap text-xs font-semibold text-muted-foreground [&_svg]:size-4">
-                    {isPending ? t("adding_member") : <CoreUserPlus aria-hidden="true" />}
+                    {isPending ? (
+                      t("adding_member")
+                    ) : (
+                      <CoreUserPlus aria-hidden="true" />
+                    )}
                   </span>
                 </button>
               );

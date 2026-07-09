@@ -18,8 +18,10 @@ const INITIAL_STATE: CreateOrganizationState = {
 };
 
 const CreateOrganizationForm = () => {
-
-  const [state, action, isPending] = useActionState<CreateOrganizationState, FormData>(createOrganizationAction, INITIAL_STATE);
+  const [state, action, isPending] = useActionState<
+    CreateOrganizationState,
+    FormData
+  >(createOrganizationAction, INITIAL_STATE);
   const t = useTranslations("organizations.new");
   const tCommon = useTranslations("common");
   const router = useRouter();
@@ -31,7 +33,7 @@ const CreateOrganizationForm = () => {
       return;
     }
 
-    router.replace("/");
+    router.replace("/organizations");
   }, [router, state.status]);
 
   return (
@@ -56,10 +58,7 @@ const CreateOrganizationForm = () => {
 
       <p className="text-xs/relaxed text-muted-foreground">{t("name_hint")}</p>
 
-      <FormErrors
-        fieldErrors={state.fieldErrors}
-        formError={state.formError}
-      />
+      <FormErrors fieldErrors={state.fieldErrors} formError={state.formError} />
     </form>
   );
 };

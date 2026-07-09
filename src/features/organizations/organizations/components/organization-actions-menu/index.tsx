@@ -82,7 +82,7 @@ const OrganizationActionsMenu = ({
           aria-label={t("actions_label")}
           disabled={isPending}
         >
-          <CoreEllipsis className="size-4" aria-hidden="true" />
+          <CoreEllipsis className="size-2.5" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">

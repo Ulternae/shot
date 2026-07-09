@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CoreEllipsis } from "@zcorvus/core-react";
+import { CorePen } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -64,13 +64,13 @@ const OrganizationActionsCell = ({
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger className="grid justify-center" asChild>
         <Button
-          className="size-full border-none p-0"
+          className="border-none"
           size="icon"
           variant="ghost"
           aria-label={t("remove_member")}
           disabled={isPending || !canManageMembers}
         >
-          <CoreEllipsis className="size-4" aria-hidden="true" />
+          <CorePen className="size-2.5" aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
