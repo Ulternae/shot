@@ -43,8 +43,8 @@
     "take_photo": "Capture"
   },
   "prepared": {
-    "title": "Capture ready for offline queue",
-    "description": "The capture now has a local identifier, original hash, and client proof. IndexedDB and S3 will be connected in the next phases.",
+    "title": "Capture saved to offline queue",
+    "description": "The capture now has a local identifier, original hash, and client proof. S3 will be connected in the next phase.",
     "preview_alt": "Capture preview",
     "local_capture_id": "Local capture ID",
     "captured_at": "Captured at",
@@ -58,9 +58,35 @@
     "events_label": "Events",
     "empty_value": "No data"
   },
+  "queue": {
+    "title": "Offline queue",
+    "description": "Captures stored locally by ID so they can sync without duplicates when S3 is connected.",
+    "online": "Online",
+    "offline": "Offline",
+    "pending": "Pending",
+    "uploading": "Uploading",
+    "failed": "Failed",
+    "synced": "Synced",
+    "loading": "Loading local queue...",
+    "empty": "No captures are stored on this device yet.",
+    "untitled": "Capture without description",
+    "retry": "Retry",
+    "remove": "Remove from queue",
+    "events_count": "{count, plural, =0 {No events} one {# event} other {# events}}",
+    "size_value": "{value} KB",
+    "status": {
+      "draft": "Draft",
+      "pending_upload": "Pending",
+      "uploading": "Uploading",
+      "uploaded": "Uploaded",
+      "synced": "Synced",
+      "failed": "Failed"
+    }
+  },
   "errors": {
     "not_ready": "Camera and GPS must be ready before capturing.",
     "camera_not_ready": "The camera has not produced a valid image yet.",
-    "capture_failed": "The capture could not be created."
+    "capture_failed": "The capture could not be created.",
+    "queue_failed": "The capture could not be saved to the local queue."
   }
 }

@@ -28,6 +28,9 @@ import {
   createBrowserCaptureProofHash,
   sha256Blob,
 } from "@/features/capture/capture/lib/browser-capture-hash";
+import { CaptureQueuePanel } from "@/features/capture/capture/components/capture-queue-panel";
+import { useCaptureQueue } from "@/features/capture/capture/hooks/use-capture-queue";
+import type { CaptureQueueDraft } from "@/features/capture/capture/lib/capture-queue.types";
 
 interface CapturePanelProps {
   canCreateCaptures: boolean;
@@ -43,19 +46,8 @@ interface CapturePosition {
   longitude: number;
 }
 
-interface PreparedCapture {
-  capturedAt: string;
-  clientProofHash: string;
-  description: string;
-  events: string[];
-  gpsAccuracyM: number | null;
-  latitude: number;
-  localCaptureId: string;
-  longitude: number;
-  originalBlob: Blob;
+interface PreparedCapture extends CaptureQueueDraft {
   previewUrl: string;
-  sha256Original: string;
-  size: number;
 }
 
 const captureVideoConstraints: MediaStreamConstraints = {
@@ -104,6 +96,16 @@ const CapturePanel = ({
   const [preparedCapture, setPreparedCapture] =
     useState<PreparedCapture | null>(null);
   const [captureError, setCaptureError] = useState<string | null>(null);
+  const {
+    enqueueCapture,
+    error: queueError,
+    isLoading: isQueueLoading,
+    isOnline,
+    records: queueRecords,
+    removeCapture,
+    retryCapture,
+    summary: queueSummary,
+  } = useCaptureQueue({ organizationId, userId });
 
   const isCameraReady = cameraStatus === "ready";
   const isLocationReady = locationStatus === "ready" && position;
@@ -258,22 +260,30 @@ const CapturePanel = ({
         userId,
       });
 
-      setPreparedCapture({
+      const captureDraft: CaptureQueueDraft = {
         capturedAt,
         clientProofHash,
         description: description.trim(),
-        events,
+        events: [...events],
         gpsAccuracyM: position.accuracy,
         latitude: position.latitude,
         localCaptureId,
         longitude: position.longitude,
+        organizationId,
         originalBlob,
-        previewUrl: URL.createObjectURL(originalBlob),
         sha256Original,
         size: originalBlob.size,
+        userId,
+      };
+
+      await enqueueCapture(captureDraft);
+
+      setPreparedCapture({
+        ...captureDraft,
+        previewUrl: URL.createObjectURL(originalBlob),
       });
     } catch {
-      setCaptureError(t("errors.capture_failed"));
+      setCaptureError(t("errors.queue_failed"));
     }
   };
 
@@ -553,6 +563,16 @@ const CapturePanel = ({
           </CardContent>
         </Card>
       )}
+
+      <CaptureQueuePanel
+        error={queueError}
+        isLoading={isQueueLoading}
+        isOnline={isOnline}
+        records={queueRecords}
+        summary={queueSummary}
+        onRemove={removeCapture}
+        onRetry={retryCapture}
+      />
     </main>
   );
 };
