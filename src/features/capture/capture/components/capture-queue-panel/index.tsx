@@ -20,26 +20,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import type {
-  CaptureQueueRecord,
-  CaptureQueueStatus,
-} from "@/features/capture/capture/lib/capture-queue.types";
-
-interface CaptureQueuePanelProps {
-  error: null | string;
-  isLoading: boolean;
-  isOnline: boolean;
-  onRemove: (localCaptureId: string) => Promise<void>;
-  onRetry: (localCaptureId: string) => Promise<void>;
-  records: CaptureQueueRecord[];
-  summary: {
-    failed: number;
-    pending: number;
-    uploaded: number;
-    uploading: number;
-    synced: number;
-  };
-}
+import { useCaptureQueueContext } from "../../store/capture.provider";
+import type { CaptureQueueStatus } from "../../types/capture-queue.types";
 
 const statusClassNames: Record<CaptureQueueStatus, string> = {
   draft: "text-muted-foreground",
@@ -50,16 +32,17 @@ const statusClassNames: Record<CaptureQueueStatus, string> = {
   uploading: "text-primary",
 };
 
-const CaptureQueuePanel = ({
-  error,
-  isLoading,
-  isOnline,
-  onRemove,
-  onRetry,
-  records,
-  summary,
-}: CaptureQueuePanelProps) => {
+const CaptureQueuePanel = () => {
   const t = useTranslations("capture.queue");
+  const {
+    error,
+    isLoading,
+    isOnline,
+    records,
+    removeCapture,
+    retryCapture,
+    summary,
+  } = useCaptureQueueContext();
 
   return (
     <Card>
@@ -159,7 +142,7 @@ const CaptureQueuePanel = ({
                       variant="outline"
                       size="icon-sm"
                       onClick={() => {
-                        void onRetry(record.localCaptureId);
+                        void retryCapture(record.localCaptureId);
                       }}
                     >
                       <CoreArrowsRotate aria-hidden="true" />
@@ -171,7 +154,7 @@ const CaptureQueuePanel = ({
                     variant="outline"
                     size="icon-sm"
                     onClick={() => {
-                      void onRemove(record.localCaptureId);
+                      void removeCapture(record.localCaptureId);
                     }}
                   >
                     <CoreTrash aria-hidden="true" />

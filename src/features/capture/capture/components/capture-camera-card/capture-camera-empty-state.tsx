@@ -2,7 +2,7 @@
 
 import { CoreCameraSlash } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
-import { useCaptureStore } from "../../hooks/use-capture-store";
+import { useCaptureStore } from "../../store/capture.provider";
 
 const CaptureCameraEmptyState = () => {
   const t = useTranslations("capture.camera");

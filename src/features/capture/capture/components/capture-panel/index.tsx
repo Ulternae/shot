@@ -10,7 +10,7 @@ import { CaptureDetailsPanel } from "../capture-details-panel";
 import { CaptureOrganizationRequired } from "../capture-organization-required";
 import { PreparedCapturePanel } from "../prepared-capture-panel";
 import { CaptureQueuePanel } from "../capture-queue-panel";
-import { CaptureProvider } from "../capture-provider";
+import { CaptureProvider } from "../../store/capture.provider";
 
 interface CapturePanelProps {
   canCreateCaptures: boolean;

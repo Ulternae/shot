@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useCaptureStore } from "../../hooks/use-capture-store";
+import { useCaptureStore } from "../../store/capture.provider";
 import { CaptureCameraControls } from "./capture-camera-controls";
 import { CaptureCameraEmptyState } from "./capture-camera-empty-state";
 import { CaptureCameraError } from "./capture-camera-error";

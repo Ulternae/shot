@@ -18,13 +18,13 @@ import {
   putCaptureQueueRecord,
   removeCaptureQueueRecord,
   retryCaptureQueueRecord,
-  type CaptureQueueScope,
 } from "@/features/capture/capture/lib/capture-queue-db";
 import { requestCaptureUploadAction } from "@/features/capture/capture/actions/request-capture-upload/request-capture-upload.server";
 import type {
   CaptureQueueDraft,
   CaptureQueueRecord,
-} from "@/features/capture/capture/lib/capture-queue.types";
+  CaptureQueueScope,
+} from "@/features/capture/capture/types/capture-queue.types";
 import { FORM_STATUS } from "@/lib/forms/form-status";
 import { confirmCaptureUploadAction } from "@/features/capture/capture/actions/confirm-capture-upload/confirm-capture-upload.server";
 
@@ -318,3 +318,4 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
 };
 
 export { useCaptureQueue };
+export type CaptureQueueController = ReturnType<typeof useCaptureQueue>;

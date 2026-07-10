@@ -1,13 +1,13 @@
-import type { StoreApi } from "zustand";
-import type { CaptureQueueDraft } from "../types/capture-queue.types";
+import type { StateCreator, StoreApi } from "zustand";
+import type { CaptureQueueDraft } from "../../types/capture-queue.types";
 import type {
   CapturePermissionStatus,
   CapturePosition,
   CapturePreparationError,
   PreparedCapture,
-} from "../types/capture.types";
+} from "../../types/capture.types";
 
-interface CaptureStoreState {
+interface CaptureState {
   cameraStatus: CapturePermissionStatus;
   description: string;
   eventInput: string;
@@ -19,7 +19,7 @@ interface CaptureStoreState {
   preparedCapture: PreparedCapture | null;
 }
 
-interface CaptureStoreActions {
+interface CaptureActions {
   addEvent: () => void;
   bindVideoElement: (element: HTMLVideoElement | null) => void;
   dispose: () => void;
@@ -31,7 +31,15 @@ interface CaptureStoreActions {
   setEventInput: (value: string) => void;
 }
 
-type CaptureStore = CaptureStoreActions & CaptureStoreState;
+type CaptureSlice = CaptureActions & CaptureState;
+type CaptureStore = CaptureSlice;
+
+interface CaptureRuntime {
+  isDisposed: boolean;
+  previewUrl: string | null;
+  stream: MediaStream | null;
+  videoElement: HTMLVideoElement | null;
+}
 
 interface CreateCaptureStoreInput {
   enqueueCapture: (draft: CaptureQueueDraft) => Promise<unknown>;
@@ -39,12 +47,30 @@ interface CreateCaptureStoreInput {
   userId: string;
 }
 
+type CaptureSliceStore = StateCreator<
+  CaptureStore,
+  [["zustand/immer", never]],
+  [],
+  CaptureSlice
+>;
+
+interface CaptureActionContext {
+  get: Parameters<CaptureSliceStore>[1];
+  input: CreateCaptureStoreInput;
+  runtime: CaptureRuntime;
+  set: Parameters<CaptureSliceStore>[0];
+}
+
 type CaptureStoreApi = StoreApi<CaptureStore>;
 
 export type {
+  CaptureActionContext,
+  CaptureActions,
+  CaptureRuntime,
+  CaptureSlice,
+  CaptureSliceStore,
+  CaptureState,
   CaptureStore,
-  CaptureStoreActions,
   CaptureStoreApi,
-  CaptureStoreState,
   CreateCaptureStoreInput,
 };

@@ -3,7 +3,7 @@
 import { CoreCamera, CoreCameraSlash, CoreLocationDot } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { useCaptureStore } from "../../hooks/use-capture-store";
+import { useCaptureStore } from "../../store/capture.provider";
 import { cn } from "@/lib/utils";
 
 const CaptureCameraControls = () => {

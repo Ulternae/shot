@@ -2,8 +2,8 @@
 
 import { CoreCameraSlash } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
-import { useCaptureStore } from "../../hooks/use-capture-store";
-import { CapturePreparationError } from "../../types/capture.types";
+import { useCaptureStore } from "../../store/capture.provider";
+import type { CapturePreparationError } from "../../types/capture.types";
 
 const CaptureCameraError = () => {
   const preparationError = useCaptureStore((state) => state.preparationError);
