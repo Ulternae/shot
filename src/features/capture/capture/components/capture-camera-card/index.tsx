@@ -1,71 +1,34 @@
-import { useCallback, useRef, useState } from "react";
-import { CaptureCameraCardActions } from "./capture-camera-card-actions";
-import { CaptureCameraCardPermissions } from "./capture-camera-card-permissions";
+"use client";
+
 import { cn } from "@/lib/utils";
-
-type PermissionStatus = "blocked" | "idle" | "ready" | "requesting";
-
-const captureVideoConstraints: MediaStreamConstraints = {
-  audio: false,
-  video: {
-    facingMode: { ideal: "environment" },
-  },
-};
-
-const stopStream = (stream: MediaStream | null) => {
-  stream?.getTracks().forEach((track) => track.stop());
-};
+import { useCaptureStore } from "../../hooks/use-capture-store";
+import { CaptureCameraControls } from "./capture-camera-controls";
+import { CaptureCameraEmptyState } from "./capture-camera-empty-state";
+import { CaptureCameraError } from "./capture-camera-error";
 
 const CaptureCameraCard = () => {
-  const [cameraStatus, setCameraStatus] = useState<PermissionStatus>("idle");
-  const [captureError, setCaptureError] = useState<string | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const requestCamera = useCallback(async () => {
-    setCaptureError(null);
-    setCameraStatus("requesting");
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia(
-        captureVideoConstraints,
-      );
-
-      stopStream(streamRef.current);
-      streamRef.current = stream;
-
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
-
-      setCameraStatus("ready");
-    } catch {
-      setCameraStatus("blocked");
-    }
-  }, []);
+  const bindVideoElement = useCaptureStore((state) => state.bindVideoElement);
+  const preparationError = useCaptureStore((state) => state.preparationError);
+  const cameraStatus = useCaptureStore((state) => state.cameraStatus);
 
   const isCameraReady = cameraStatus === "ready";
+  const hasError = Boolean(preparationError) || "true";
 
   return (
-    <div className="bg-card w-full border-border border border-r-0 rounded-l-lg p-2 relative">
+    <section className="relative min-h-[26rem] w-full overflow-hidden rounded-t-lg border border-border bg-card p-2 lg:rounded-l-lg lg:rounded-tr-none lg:border-r-0">
       <video
-        ref={videoRef}
-        className={cn(
-          "h-full w-full object-contain rounded-lg",
-          !isCameraReady && "hidden",
-        )}
+        ref={bindVideoElement}
+        className={cn("h-full min-h-[24rem] w-full rounded-lg object-contain", !isCameraReady && "hidden")}
         playsInline
         muted
       />
 
-      {!isCameraReady && (
-        <>
-          <CaptureCameraCardPermissions />
-        </>
-      )}
-      <CaptureCameraCardActions requestCamera={requestCamera} />
-    </div>
+      {hasError ? <CaptureCameraError /> : null}
+
+      {!isCameraReady ? <CaptureCameraEmptyState /> : null}
+
+      <CaptureCameraControls />
+    </section>
   );
 };
 

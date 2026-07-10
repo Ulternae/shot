@@ -8,7 +8,7 @@ interface CapturePosition {
   longitude: number;
 }
 
-interface PreparedCapture extends CaptureQueueDraft {
+interface PreparedCapture extends Omit<CaptureQueueDraft, "originalBlob"> {
   previewUrl: string;
 }
 
