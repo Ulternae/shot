@@ -14,6 +14,51 @@
     "camera": "Cámara",
     "location": "GPS"
   },
+  "progress": {
+    "title": "Progreso de captura",
+    "description": "Sigue el estado de la evidencia desde la preparación del dispositivo hasta su sincronización.",
+    "status": {
+      "complete": "Completado",
+      "current": "Paso actual",
+      "error": "Requiere atención",
+      "upcoming": "Pendiente"
+    },
+    "steps": {
+      "prepare": {
+        "title": "Preparar captura",
+        "waiting": "Activa los permisos de cámara y GPS.",
+        "requesting": "Solicitando permisos del dispositivo.",
+        "ready": "Cámara, GPS y conexión listos.",
+        "offline": "Cámara y GPS listos; se guardará sin conexión.",
+        "blocked": "Revisa los permisos de cámara o ubicación."
+      },
+      "photo": {
+        "title": "Tomar foto",
+        "waiting": "Captura la imagen cuando el dispositivo esté listo.",
+        "complete": "La imagen original fue capturada."
+      },
+      "details": {
+        "title": "Agregar detalles",
+        "waiting": "La descripción y los eventos son opcionales.",
+        "complete": "Los detalles quedaron asociados a la captura."
+      },
+      "upload": {
+        "title": "Subir imagen",
+        "waiting": "La carga comenzará después de tomar la foto.",
+        "pending": "La imagen está pendiente de carga.",
+        "offline": "Pendiente hasta recuperar la conexión.",
+        "uploading": "Subiendo el archivo original.",
+        "verifying": "Carga completa; verificando la evidencia.",
+        "complete": "La imagen fue cargada y verificada.",
+        "failed": "La carga falló y requiere un reintento."
+      },
+      "sync": {
+        "title": "Sincronizada",
+        "waiting": "Pendiente de confirmación del servidor.",
+        "complete": "La captura está sellada y sincronizada."
+      }
+    }
+  },
   "camera": {
     "title": "Cámara",
     "description": "La imagen original se mantiene intacta. El sellado y la sincronización se harán en los siguientes pasos.",

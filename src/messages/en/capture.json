@@ -14,6 +14,51 @@
     "camera": "Camera",
     "location": "GPS"
   },
+  "progress": {
+    "title": "Capture progress",
+    "description": "Follow the evidence from device preparation through final synchronization.",
+    "status": {
+      "complete": "Complete",
+      "current": "Current step",
+      "error": "Needs attention",
+      "upcoming": "Pending"
+    },
+    "steps": {
+      "prepare": {
+        "title": "Prepare capture",
+        "waiting": "Enable camera and GPS permissions.",
+        "requesting": "Requesting device permissions.",
+        "ready": "Camera, GPS, and connection are ready.",
+        "offline": "Camera and GPS are ready; it will be saved offline.",
+        "blocked": "Review the camera or location permissions."
+      },
+      "photo": {
+        "title": "Take photo",
+        "waiting": "Capture the image when the device is ready.",
+        "complete": "The original image was captured."
+      },
+      "details": {
+        "title": "Add details",
+        "waiting": "The description and events are optional.",
+        "complete": "The details were associated with the capture."
+      },
+      "upload": {
+        "title": "Upload image",
+        "waiting": "The upload will begin after taking the photo.",
+        "pending": "The image is waiting to upload.",
+        "offline": "Waiting until the connection is restored.",
+        "uploading": "Uploading the original file.",
+        "verifying": "Upload complete; verifying the evidence.",
+        "complete": "The image was uploaded and verified.",
+        "failed": "The upload failed and needs to be retried."
+      },
+      "sync": {
+        "title": "Synchronized",
+        "waiting": "Waiting for server confirmation.",
+        "complete": "The capture is sealed and synchronized."
+      }
+    }
+  },
   "camera": {
     "title": "Camera",
     "description": "The original image stays untouched. Sealing and synchronization will be connected in the next steps.",
