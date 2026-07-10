@@ -1,11 +1,16 @@
 "use client";
 
 import { CoreCamera } from "@zcorvus/core-react";
-import { CaptureCameraCard } from "../capture-camera-card";
 import { useTranslations } from "next-intl";
-import { User } from "@/lib/auth/client";
-import { CaptureCameraState } from "../capture-camera-state";
-import { CaptureCameraDetail } from "../capture-camera-detail";
+import type { User } from "@/lib/auth/client";
+import { useAppStore } from "@/store/app/app.provider";
+import { CaptureBlockedState } from "../capture-blocked-state";
+import { CaptureCameraCard } from "../capture-camera-card";
+import { CaptureDetailsPanel } from "../capture-details-panel";
+import { CaptureOrganizationRequired } from "../capture-organization-required";
+import { PreparedCapturePanel } from "../prepared-capture-panel";
+import { CaptureQueuePanel } from "../capture-queue-panel";
+import { CaptureProvider } from "../capture-provider";
 
 interface CapturePanelProps {
   canCreateCaptures: boolean;
@@ -13,10 +18,32 @@ interface CapturePanelProps {
 }
 
 const CapturePanel = ({ canCreateCaptures, user }: CapturePanelProps) => {
+  const activeOrganization = useAppStore((state) => state.activeOrganization);
+
+  if (!activeOrganization) {
+    return <CaptureOrganizationRequired />;
+  }
+
+  if (!canCreateCaptures) {
+    return <CaptureBlockedState />;
+  }
+
+  return (
+    <CaptureProvider
+      key={`${activeOrganization.id}:${user.id}`}
+      organizationId={activeOrganization.id}
+      user={user}
+    >
+      <CapturePanelContent />
+    </CaptureProvider>
+  );
+};
+
+const CapturePanelContent = () => {
   const t = useTranslations("capture");
 
   return (
-    <main className="mx-auto flex w-full h-full max-w-6xl flex-col gap-8 px-4 py-10">
+    <main className="mx-auto flex h-full w-full max-w-6xl flex-col gap-8 px-4 py-10">
       <header className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <CoreCamera className="size-3.5 text-primary" aria-hidden="true" />
@@ -28,13 +55,14 @@ const CapturePanel = ({ canCreateCaptures, user }: CapturePanelProps) => {
           {t("description")}
         </p>
       </header>
-      <section className="grid grid-cols-[3fr_2fr] h-full">
+
+      <section className="grid min-h-[26rem] lg:grid-cols-[3fr_2fr]">
         <CaptureCameraCard />
-        <CaptureCameraDetail />
+        <CaptureDetailsPanel />
       </section>
-      <section>
-        <CaptureCameraState />
-      </section>
+
+      <PreparedCapturePanel />
+      <CaptureQueuePanel />
     </main>
   );
 };

@@ -30,7 +30,7 @@ import {
 } from "@/features/capture/capture/lib/browser-capture-hash";
 import { CaptureQueuePanel } from "@/features/capture/capture/components/capture-queue-panel";
 import { useCaptureQueue } from "@/features/capture/capture/hooks/use-capture-queue";
-import type { CaptureQueueDraft } from "@/features/capture/capture/lib/capture-queue.types";
+import type { CaptureQueueDraft } from "@/features/capture/capture/types/capture-queue.types";
 
 interface CapturePanelProps {
   canCreateCaptures: boolean;
