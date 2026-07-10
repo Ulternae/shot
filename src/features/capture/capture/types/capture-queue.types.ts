@@ -38,9 +38,19 @@ interface CaptureQueueRecord {
   userId: string;
 }
 
+interface CaptureQueueScope {
+  organizationId: string;
+  userId: string;
+}
+
 type CaptureQueueDraft = Omit<
   CaptureQueueRecord,
   "createdAt" | "lastError" | "retryCount" | "status" | "updatedAt"
 >;
 
-export type { CaptureQueueDraft, CaptureQueueRecord, CaptureQueueStatus };
+export type {
+  CaptureQueueDraft,
+  CaptureQueueRecord,
+  CaptureQueueScope,
+  CaptureQueueStatus,
+};

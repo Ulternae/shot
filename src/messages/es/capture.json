@@ -5,6 +5,11 @@
     "title": "No puedes crear capturas",
     "description": "Tu rol actual no tiene permiso para crear capturas en la organización activa."
   },
+  "organization_required": {
+    "title": "Selecciona una organización",
+    "description": "Necesitas una organización activa antes de preparar una captura.",
+    "action": "Ir a organizaciones"
+  },
   "permissions": {
     "camera": "Cámara",
     "location": "GPS"
@@ -14,6 +19,7 @@
     "description": "La imagen original se mantiene intacta. El sellado y la sincronización se harán en los siguientes pasos.",
     "empty_title": "Activa la cámara",
     "empty_description": "Permite el acceso a la cámara para preparar una captura verificable.",
+    "blocked_description": "No fue posible acceder a la cámara. Revisa el permiso del navegador e inténtalo de nuevo.",
     "request": "Activar cámara",
     "requesting": "Activando..."
   },
@@ -40,6 +46,7 @@
   },
   "actions": {
     "add_event": "Agregar",
+    "preparing": "Preparando...",
     "take_photo": "Capturar"
   },
   "prepared": {

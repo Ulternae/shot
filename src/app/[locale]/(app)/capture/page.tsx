@@ -15,12 +15,6 @@ const CapturePage = async () => {
     return redirect({ href: "/login", locale });
   }
 
-  const organizationId = session.session.activeOrganizationId;
-
-  if (!organizationId) {
-    return redirect({ href: "/organizations", locale });
-  }
-
   return (
     <CapturePanel
       canCreateCaptures={access.canCreateCaptures}

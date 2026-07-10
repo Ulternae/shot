@@ -1,16 +1,12 @@
 import type {
   CaptureQueueDraft,
   CaptureQueueRecord,
-} from "@/features/capture/capture/lib/capture-queue.types";
+  CaptureQueueScope,
+} from "@/features/capture/capture/types/capture-queue.types";
 
 const CAPTURE_QUEUE_DATABASE_NAME = "shot-capture-queue";
 const CAPTURE_QUEUE_DATABASE_VERSION = 1;
 const CAPTURE_QUEUE_STORE_NAME = "captures";
-
-interface CaptureQueueScope {
-  organizationId: string;
-  userId: string;
-}
 
 const requestToPromise = <T>(request: IDBRequest<T>) =>
   new Promise<T>((resolve, reject) => {
@@ -229,4 +225,3 @@ export {
   removeCaptureQueueRecord,
   retryCaptureQueueRecord,
 };
-export type { CaptureQueueScope };

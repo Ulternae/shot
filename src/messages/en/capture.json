@@ -5,6 +5,11 @@
     "title": "You cannot create captures",
     "description": "Your current role does not have permission to create captures in the active organization."
   },
+  "organization_required": {
+    "title": "Select an organization",
+    "description": "You need an active organization before preparing a capture.",
+    "action": "Go to organizations"
+  },
   "permissions": {
     "camera": "Camera",
     "location": "GPS"
@@ -14,6 +19,7 @@
     "description": "The original image stays untouched. Sealing and synchronization will be connected in the next steps.",
     "empty_title": "Enable the camera",
     "empty_description": "Allow camera access to prepare a verifiable capture.",
+    "blocked_description": "The camera could not be accessed. Check the browser permission and try again.",
     "request": "Enable camera",
     "requesting": "Enabling..."
   },
@@ -40,6 +46,7 @@
   },
   "actions": {
     "add_event": "Add",
+    "preparing": "Preparing...",
     "take_photo": "Capture"
   },
   "prepared": {
