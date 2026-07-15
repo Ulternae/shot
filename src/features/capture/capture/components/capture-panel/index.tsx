@@ -48,7 +48,7 @@ const CapturePanelContent = () => {
         <p className="max-w-2xl text-xs/relaxed text-muted-foreground">{t("description")}</p>
       </header>
 
-      <section className="grid min-h-[26rem] @4xl/capture-workspace:grid-cols-[3fr_2fr]">
+      <section className="grid min-h-[468px] @4xl/capture-workspace:grid-cols-[3fr_2fr]">
         <CaptureCameraCard />
         <CaptureDetailsPanel />
       </section>
