@@ -75,6 +75,10 @@
   "details": {
     "title": "Detalles",
     "description": "Agrega contexto sin modificar el archivo original.",
+    "tabs": {
+      "details": "Información",
+      "preview": "Vista previa"
+    },
     "description_placeholder": "Descripción opcional",
     "event_placeholder": "Evento opcional, ej. lluvia",
     "no_events": "Sin eventos agregados.",

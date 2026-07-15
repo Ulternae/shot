@@ -75,6 +75,10 @@
   "details": {
     "title": "Details",
     "description": "Add context without modifying the original file.",
+    "tabs": {
+      "details": "Information",
+      "preview": "Preview"
+    },
     "description_placeholder": "Optional description",
     "event_placeholder": "Optional event, e.g. rain",
     "no_events": "No events added.",

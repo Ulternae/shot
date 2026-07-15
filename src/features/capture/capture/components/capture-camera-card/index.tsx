@@ -15,7 +15,7 @@ const CaptureCameraCard = () => {
   const hasError = Boolean(preparationError) || "true";
 
   return (
-    <section className="relative min-h-[26rem] w-full overflow-hidden rounded-t-lg border border-border bg-card lg:rounded-l-lg lg:rounded-tr-none lg:border-r-0">
+    <section className="relative min-h-[26rem] w-full overflow-hidden rounded-t-lg border border-border bg-card @4xl/capture-workspace:rounded-l-lg @4xl/capture-workspace:rounded-tr-none @4xl/capture-workspace:border-r-0">
       <video
         ref={bindVideoElement}
         className={cn("h-full min-h-[24rem] w-full rounded-lg object-contain", !isCameraReady && "hidden")}
