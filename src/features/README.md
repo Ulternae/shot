@@ -69,6 +69,22 @@ Create a dedicated `access` folder when access control grows into multiple
 policies or supporting files. Move access code to the domain's `shared` area
 only when at least two subdomains consume the same policy.
 
+## Generated UI Artifacts
+
+Keep generated UI artifacts inside the subdomain that owns them. For Boneyard
+skeletons, use the following feature-local folders:
+
+```txt
+history/
+  bones/       # Versioned JSON consumed at runtime
+  boneyard/    # Development-only fixture data and measurement components
+```
+
+Import bone JSON directly with `initialBones`; do not register feature bones in
+the root layout. Keep fixture routes thin and development-only under
+`src/app/[locale]/boneyard/<feature>`. Regenerate and commit bones whenever a
+layout, fixture, breakpoint, or typography change affects their measurements.
+
 ## Examples
 
 ```txt

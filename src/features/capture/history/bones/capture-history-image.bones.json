@@ -1,0 +1,143 @@
+{
+  "breakpoints": {
+    "375": {
+      "name": "capture-history-image",
+      "viewportWidth": 327,
+      "width": 327,
+      "height": 288,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          288,
+          8,
+          true
+        ],
+        [
+          0.3058,
+          53,
+          99.3884,
+          183,
+          8
+        ]
+      ]
+    },
+    "640": {
+      "name": "capture-history-image",
+      "viewportWidth": 528,
+      "width": 528,
+      "height": 298,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          298,
+          8,
+          true
+        ],
+        [
+          0.1894,
+          1,
+          99.6212,
+          296,
+          8
+        ]
+      ]
+    },
+    "768": {
+      "name": "capture-history-image",
+      "viewportWidth": 528,
+      "width": 528,
+      "height": 298,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          298,
+          8,
+          true
+        ],
+        [
+          0.1894,
+          1,
+          99.6212,
+          296,
+          8
+        ]
+      ]
+    },
+    "1024": {
+      "name": "capture-history-image",
+      "viewportWidth": 624,
+      "width": 624,
+      "height": 352,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          352,
+          8,
+          true
+        ],
+        [
+          0.1603,
+          1,
+          99.6795,
+          350,
+          8
+        ]
+      ]
+    },
+    "1280": {
+      "name": "capture-history-image",
+      "viewportWidth": 624,
+      "width": 624,
+      "height": 352,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          352,
+          8,
+          true
+        ],
+        [
+          0.1603,
+          1,
+          99.6795,
+          350,
+          8
+        ]
+      ]
+    },
+    "1536": {
+      "name": "capture-history-image",
+      "viewportWidth": 624,
+      "width": 624,
+      "height": 352,
+      "bones": [
+        [
+          0,
+          0,
+          100,
+          352,
+          8,
+          true
+        ],
+        [
+          0.1603,
+          1,
+          99.6795,
+          350,
+          8
+        ]
+      ]
+    }
+  },
+  "_hash": "2f919d4beb6e79425073a2cf241690fc"
+}
