@@ -3,12 +3,21 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import type { NavigationItem } from "./app-sidebar.types";
@@ -27,6 +36,7 @@ const SidebarNavigationItem = ({
   isAuthenticated,
   onNavigate,
 }: SidebarNavigationItemProps) => {
+  const { state } = useSidebar();
   const Icon = item.icon;
 
   const disabled = isItemDisabled({ item, isAuthenticated });
@@ -68,6 +78,77 @@ const SidebarNavigationItem = ({
   }
 
   if (hasChildren) {
+    if (state === "collapsed") {
+      return (
+        <SidebarMenuItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <SidebarMenuButton
+                type="button"
+                isActive={active}
+                aria-label={item.label}
+                aria-haspopup="menu"
+              >
+                {content}
+              </SidebarMenuButton>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent
+              side="right"
+              align="start"
+              sideOffset={8}
+              className="w-44"
+            >
+              <DropdownMenuLabel>{item.label}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+
+              {item.children?.map((child) => {
+                const ChildIcon = child.icon;
+                const childDisabled = isItemDisabled({
+                  item: child,
+                  isAuthenticated,
+                });
+                const childIsActive =
+                  !childDisabled &&
+                  (child.exact
+                    ? pathname === child.href
+                    : isRouteActive({ pathname, href: child.href }));
+
+                if (childDisabled) {
+                  return (
+                    <DropdownMenuItem key={child.href} disabled>
+                      <ChildIcon aria-hidden="true" />
+                      <span>{child.label}</span>
+                    </DropdownMenuItem>
+                  );
+                }
+
+                return (
+                  <DropdownMenuItem
+                    key={child.href}
+                    asChild
+                    className={cn(
+                      childIsActive &&
+                        "bg-accent text-accent-foreground",
+                    )}
+                  >
+                    <Link
+                      href={child.href}
+                      onClick={onNavigate}
+                      aria-current={childIsActive ? "page" : undefined}
+                    >
+                      <ChildIcon aria-hidden="true" />
+                      <span>{child.label}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      );
+    }
+
     return (
       <Collapsible open={open} onOpenChange={setOpen} asChild>
         <SidebarMenuItem className="space-y-0.5">
@@ -83,7 +164,7 @@ const SidebarNavigationItem = ({
               <svg
                 aria-hidden="true"
                 viewBox="0 0 20 20"
-                className="ml-auto size-3 shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                className="ml-auto size-3 shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 group-data-[state=collapsed]/sidebar:hidden"
               >
                 <path
                   d="M7.5 5l5 5-5 5"
