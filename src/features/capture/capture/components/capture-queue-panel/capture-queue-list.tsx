@@ -23,7 +23,7 @@ const CaptureQueueList = ({
   const t = useTranslations("capture.queue");
 
   return (
-    <>
+    <div className="flex h-72 min-h-0 flex-col gap-2" aria-busy={isLoading}>
       {error ? <p className="text-xs/relaxed text-destructive">{error}</p> : null}
 
       {isLoading ? (
@@ -34,7 +34,7 @@ const CaptureQueueList = ({
           {t("empty")}
         </div>
       ) : (
-        <div className="grid gap-2">
+        <div className="no-scrollbar grid min-h-0 flex-1 content-start gap-2 overflow-y-auto overscroll-contain contain-content">
           {records.map((record) => (
             <CaptureQueueItem
               key={record.localCaptureId}
@@ -45,7 +45,7 @@ const CaptureQueueList = ({
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 };
 

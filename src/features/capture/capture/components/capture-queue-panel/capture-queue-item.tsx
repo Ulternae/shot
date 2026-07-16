@@ -1,20 +1,26 @@
 "use client";
 
-import { CoreArrowsRotate, CoreCheck, CoreCloudArrowUp, CoreTrash } from "@zcorvus/core-react";
-import { useTranslations } from "next-intl";
+import { CoreArrowsRotate, CoreCheck, CoreClock, CoreTrash } from "@zcorvus/core-react";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { CaptureQueueRecord, CaptureQueueStatus } from "../../types/capture-queue.types";
+import { CaptureQueueThumbnail } from "./capture-queue-thumbnail";
 
 const statusClassNames: Record<CaptureQueueStatus, string> = {
-  draft: "text-muted-foreground",
-  failed: "text-destructive",
-  pending_upload: "text-warning",
-  synced: "text-success",
-  uploaded: "text-primary",
-  uploading: "text-primary",
+  draft: "border-transparent bg-muted text-muted-foreground",
+  failed: "border-transparent bg-destructive/10 text-destructive",
+  pending_upload: "border-transparent bg-warning/10 text-warning",
+  synced: "border-transparent bg-success/10 text-success",
+  uploaded: "border-transparent bg-primary/10 text-primary",
+  uploading: "border-transparent bg-primary/10 text-primary",
 };
+
+const formatDate = (value: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value));
 
 interface CaptureQueueItemProps {
   record: CaptureQueueRecord;
@@ -23,41 +29,38 @@ interface CaptureQueueItemProps {
 }
 
 const CaptureQueueItem = ({ record, removeCapture, retryCapture }: CaptureQueueItemProps) => {
+  const locale = useLocale();
   const t = useTranslations("capture.queue");
 
   return (
-    <article className="grid gap-3 rounded-md border border-border bg-background px-3 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-center gap-2">
-          <CoreCloudArrowUp
-            className={cn("size-3.5 shrink-0", statusClassNames[record.status])}
-            aria-hidden="true"
-          />
-          <p className="truncate text-xs font-semibold">{record.description || t("untitled")}</p>
+    <article className="flex items-center gap-3 rounded-lg border border-border bg-background/60 p-2.5 transition-colors hover:bg-muted/20">
+      <CaptureQueueThumbnail blob={record.originalBlob} />
+
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xs font-medium text-foreground">{record.description || t("untitled")}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.625rem] text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <CoreClock className="size-3" aria-hidden="true" />
+            {formatDate(record.capturedAt, locale)}
+          </span>
+          <Badge variant="secondary" className="h-4 px-1.5 font-normal text-muted-foreground">
+            {t("events_count", { count: record.events.length })}
+          </Badge>
         </div>
-        <p className="mt-0.5 truncate text-[0.625rem] text-muted-foreground">{record.localCaptureId}</p>
         {record.lastError ? (
           <p className="mt-1 truncate text-[0.625rem] text-destructive">{record.lastError}</p>
         ) : null}
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Badge variant="outline" className={statusClassNames[record.status]}>
-            {record.status === "synced" ? <CoreCheck aria-hidden="true" /> : null}
-            {t(`status.${record.status}`)}
-          </Badge>
-          <Badge variant="outline">{t("events_count", { count: record.events.length })}</Badge>
-          <Badge variant="outline">
-            {t("size_value", {
-              value: Math.round(record.size / 1024),
-            })}
-          </Badge>
-        </div>
       </div>
 
-      <div className="flex items-center gap-1 sm:justify-end">
+      <div className="flex shrink-0 items-center gap-1">
+        <Badge variant="outline" className={statusClassNames[record.status]}>
+          {record.status === "synced" ? <CoreCheck aria-hidden="true" /> : null}
+          {t(`status.${record.status}`)}
+        </Badge>
         {record.status === "failed" ? (
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             size="icon-sm"
             onClick={() => {
               void retryCapture(record.localCaptureId);
@@ -69,8 +72,9 @@ const CaptureQueueItem = ({ record, removeCapture, retryCapture }: CaptureQueueI
         ) : null}
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           size="icon-sm"
+          className="text-muted-foreground hover:text-destructive"
           onClick={() => {
             void removeCapture(record.localCaptureId);
           }}

@@ -18,7 +18,7 @@ const CaptureQueueSummary = ({ summary }: CaptureQueueSummaryProps) => {
   const t = useTranslations("capture.queue");
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+    <div className="flex flex-wrap gap-2">
       <QueueCounter label={t("pending")} value={summary.pending} />
       <QueueCounter label={t("uploading")} value={summary.uploading} />
       <QueueCounter label={t("uploaded")} value={summary.uploaded} />
@@ -29,9 +29,9 @@ const CaptureQueueSummary = ({ summary }: CaptureQueueSummaryProps) => {
 };
 
 const QueueCounter = ({ label, value }: { label: string; value: number }) => (
-  <div className="rounded-md border border-border bg-muted/20 px-3 py-2">
+  <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/20 px-2 py-1">
     <p className="text-[0.625rem] uppercase tracking-wide text-muted-foreground">{label}</p>
-    <p className="text-sm font-semibold">{value}</p>
+    <p className="text-xs font-semibold text-foreground">{value}</p>
   </div>
 );
 
