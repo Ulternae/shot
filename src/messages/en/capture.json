@@ -191,6 +191,8 @@
     "location": "Location",
     "accuracy": "Accuracy",
     "accuracy_value": "{value} m",
+    "device": "Device",
+    "platform": "Platform",
     "client_hash": "Client hash",
     "client_proof_hash": "Client proof",
     "server_hash": "Server hash",
