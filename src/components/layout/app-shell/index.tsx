@@ -1,18 +1,29 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 import { AppPreferences } from "@/components/common/app-preferences";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { useAppStore } from "@/store/app/app.provider";
 
 interface AppShellProps {
   children: ReactNode;
 }
 
 function AppShell({ children }: AppShellProps) {
+  const sidebarOpen = useAppStore((state) => state.sidebarOpen);
+  const setSidebarOpen = useAppStore((state) => state.setSidebarOpen);
+  const handleSidebarOpenChange = useCallback(
+    (open: boolean) => setSidebarOpen({ open }),
+    [setSidebarOpen],
+  );
+
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      open={sidebarOpen}
+      onOpenChange={handleSidebarOpenChange}
+    >
       <AppSidebar />
       <SidebarInset className="relative">
         <AppHeader />
