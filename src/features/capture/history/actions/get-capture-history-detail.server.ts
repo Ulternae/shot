@@ -33,6 +33,12 @@ const getCaptureHistoryDetail = async ({
       clientProofHash: true,
       clientSha256Original: true,
       description: true,
+      device: {
+        select: {
+          name: true,
+          platform: true,
+        },
+      },
       events: {
         orderBy: {
           createdAt: "asc",

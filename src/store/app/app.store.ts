@@ -26,8 +26,8 @@ export const appStore = (initialState: Partial<AppStoreState> = {}) => {
         {
           name: "shot",
           partialize: (state) => ({
-            mapViewportByProject: state.mapViewportByProject,
-            incidentLocationDraftByProject: state.incidentLocationDraftByProject,
+            mapFiltersByOrganization: state.mapFiltersByOrganization,
+            mapViewportByOrganization: state.mapViewportByOrganization,
           }),
         },
       ),

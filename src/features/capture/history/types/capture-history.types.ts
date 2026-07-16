@@ -33,6 +33,10 @@ interface CaptureHistoryDetail {
   clientProofHash: null | string;
   clientSha256Original: null | string;
   description: null | string;
+  device: null | {
+    name: null | string;
+    platform: null | string;
+  };
   events: CaptureHistoryEvent[];
   fileSize: null | number;
   gpsAccuracyM: null | number;

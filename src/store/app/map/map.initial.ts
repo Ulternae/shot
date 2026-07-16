@@ -1,8 +1,20 @@
-import type { MapState } from "./map.types";
+import type { MapFilters, MapState } from "./map.types";
 
-const initialMapState: MapState = {
-  mapViewportByProject: {},
-  incidentLocationDraftByProject: {},
+const DEFAULT_MAP_FILTERS: MapFilters = {
+  dateRange: null,
+  period: "today",
+  userIds: [],
+  visualization: "points",
 };
 
-export { initialMapState };
+const initialMapState: MapState = {
+  mapFiltersByOrganization: {},
+  mapViewportByOrganization: {},
+};
+
+const createDefaultMapFilters = (): MapFilters => ({
+  ...DEFAULT_MAP_FILTERS,
+  userIds: [],
+});
+
+export { createDefaultMapFilters, DEFAULT_MAP_FILTERS, initialMapState };

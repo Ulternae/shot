@@ -43,6 +43,10 @@ const captureHistoryDetailFixture: CaptureHistoryDetail = {
   clientProofHash: "5d98668e28a49a71950ce2e7e727268e",
   clientSha256Original: "39d0959aaffbefc709a17a4ecb8619d4909656b9b33b6d5d922e8",
   description: null,
+  device: {
+    name: "Fixture device",
+    platform: "web",
+  },
   events: [
     {
       actorUser: {

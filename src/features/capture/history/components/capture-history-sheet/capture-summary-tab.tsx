@@ -49,6 +49,14 @@ const CaptureSummaryTab = ({
               : "-"
           }
         />
+        <DetailItem
+          label={t("device")}
+          value={capture.device?.name ?? "-"}
+        />
+        <DetailItem
+          label={t("platform")}
+          value={capture.device?.platform ?? "-"}
+        />
         <DetailItem label={t("mime_type")} value={capture.mimeType ?? "-"} />
         <DetailItem
           label={t("file_size")}
