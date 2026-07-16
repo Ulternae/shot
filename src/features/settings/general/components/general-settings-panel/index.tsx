@@ -14,7 +14,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { NotificationPreferencesForm } from "@/features/settings/general/components/notification-preferences-form";
-import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
+import { PageHeader } from "@/components/common/page-header";
 import { Link } from "@/i18n/navigation";
 import type { NotificationPreferences } from "@/lib/server/notifications/notification.types";
 import type { User } from "@/lib/auth/client";
@@ -189,7 +189,8 @@ const GeneralSettingsPanel = async ({
 
   return (
     <main className="flex w-full max-w-5xl flex-col">
-      <SettingsPageHeader
+      <PageHeader
+        className="mb-6"
         icon={<CoreSliders aria-hidden="true" />}
         title={t("general.title")}
         description={t("general.description")}

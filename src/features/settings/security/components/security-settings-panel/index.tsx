@@ -6,8 +6,8 @@ import {
 } from "@zcorvus/core-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
-import { SettingsPageHeader } from "@/features/settings/components/settings-page-header";
 import { SettingsSection } from "@/features/settings/components/settings-section";
 import { SecuritySessionsSection } from "@/features/settings/security/components/security-sessions-section";
 import { SettingsStatusCard } from "@/features/settings/security/components/settings-status-card";
@@ -30,7 +30,8 @@ const SecuritySettingsPanel = async ({
 
   return (
     <main className="flex w-full max-w-5xl flex-col gap-12">
-      <SettingsPageHeader
+      <PageHeader
+        className="mb-6"
         icon={<CoreShield aria-hidden="true" />}
         title={t("security.title")}
         description={t("security.description")}
