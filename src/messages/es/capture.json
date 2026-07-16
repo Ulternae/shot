@@ -77,7 +77,7 @@
     "description": "Agrega contexto sin modificar el archivo original.",
     "tabs": {
       "details": "Información",
-      "preview": "Vista previa"
+      "preview": "Resultado"
     },
     "description_placeholder": "Descripción opcional",
     "event_placeholder": "Evento opcional, ej. lluvia",
@@ -96,12 +96,14 @@
   "actions": {
     "add_event": "Agregar",
     "preparing": "Preparando...",
+    "retake_photo": "Tomar otra foto",
     "take_photo": "Capturar"
   },
   "prepared": {
     "title": "Captura guardada en cola offline",
     "description": "La captura ya tiene identificador local, hash original y prueba cliente. La cola la sincronizará cuando haya conexión.",
     "preview_alt": "Vista previa de la captura",
+    "review_label": "Captura guardada",
     "local_capture_id": "Local capture ID",
     "captured_at": "Capturada en",
     "sha256_original": "SHA-256 original",
@@ -113,6 +115,12 @@
     "description_label": "Descripción",
     "events_label": "Eventos",
     "empty_value": "Sin datos"
+  },
+  "toasts": {
+    "preparing": "Preparando captura...",
+    "saved": "Captura guardada en la cola.",
+    "error": "No se pudo guardar la captura.",
+    "ready": "Lista para una nueva captura."
   },
   "queue": {
     "title": "Cola offline",

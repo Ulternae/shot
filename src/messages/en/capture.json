@@ -77,7 +77,7 @@
     "description": "Add context without modifying the original file.",
     "tabs": {
       "details": "Information",
-      "preview": "Preview"
+      "preview": "Result"
     },
     "description_placeholder": "Optional description",
     "event_placeholder": "Optional event, e.g. rain",
@@ -96,12 +96,14 @@
   "actions": {
     "add_event": "Add",
     "preparing": "Preparing...",
+    "retake_photo": "Take another photo",
     "take_photo": "Capture"
   },
   "prepared": {
     "title": "Capture saved to offline queue",
     "description": "The capture now has a local identifier, original hash, and client proof. The queue will sync it when there is a connection.",
     "preview_alt": "Capture preview",
+    "review_label": "Capture saved",
     "local_capture_id": "Local capture ID",
     "captured_at": "Captured at",
     "sha256_original": "Original SHA-256",
@@ -113,6 +115,12 @@
     "description_label": "Description",
     "events_label": "Events",
     "empty_value": "No data"
+  },
+  "toasts": {
+    "preparing": "Preparing capture...",
+    "saved": "Capture saved to the queue.",
+    "error": "The capture could not be saved.",
+    "ready": "Ready for a new capture."
   },
   "queue": {
     "title": "Offline queue",

@@ -2,6 +2,7 @@
 
 import { CoreCamera, CoreCameraSlash, CoreLocationDot } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCaptureStore } from "../../store/capture.provider";
 import { cn } from "@/lib/utils";
@@ -10,10 +11,12 @@ const CaptureCameraControls = () => {
   const t = useTranslations("capture");
   const cameraStatus = useCaptureStore((state) => state.cameraStatus);
   const isPreparing = useCaptureStore((state) => state.isPreparing);
+  const isReviewingCapture = useCaptureStore((state) => state.isReviewingCapture);
   const locationStatus = useCaptureStore((state) => state.locationStatus);
   const prepareCapture = useCaptureStore((state) => state.prepareCapture);
   const requestCamera = useCaptureStore((state) => state.requestCamera);
   const requestLocation = useCaptureStore((state) => state.requestLocation);
+  const startNewCapture = useCaptureStore((state) => state.startNewCapture);
 
   const isCameraRequesting = cameraStatus === "requesting";
   const isLocationRequesting = locationStatus === "requesting";
@@ -23,8 +26,36 @@ const CaptureCameraControls = () => {
 
   const canTakePhoto = activeCamera && activeLocation;
 
+  const handlePrepareCapture = async () => {
+    const toastId = toast.loading(t("toasts.preparing"));
+    const wasPrepared = await prepareCapture();
+
+    if (wasPrepared) {
+      toast.success(t("toasts.saved"), { id: toastId });
+      return;
+    }
+
+    toast.error(t("toasts.error"), { id: toastId });
+  };
+
+  const handleStartNewCapture = () => {
+    startNewCapture();
+    toast.info(t("toasts.ready"));
+  };
+
+  if (isReviewingCapture) {
+    return (
+      <div className="absolute bottom-0 right-0 z-10 rounded-tl-lg bg-card/40 p-2 backdrop-blur-lg">
+        <Button type="button" className="gap-1" onClick={handleStartNewCapture}>
+          <CoreCamera className="size-3.5" aria-hidden="true" />
+          <span>{t("actions.retake_photo")}</span>
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <div className="absolute bottom-0 right-0 flex w-fit flex-wrap justify-end gap-2 rounded-tl-lg bg-card/40 p-2 backdrop-blur-lg">
+    <div className="absolute bottom-0 right-0 z-10 flex w-fit flex-wrap justify-end gap-2 rounded-tl-lg bg-card/40 p-2 backdrop-blur-lg">
       <Button
         type="button"
         variant="secondary"
@@ -53,7 +84,7 @@ const CaptureCameraControls = () => {
         type="button"
         className="gap-1"
         disabled={!canTakePhoto || isPreparing}
-        onClick={() => void prepareCapture()}
+        onClick={() => void handlePrepareCapture()}
       >
         <CoreCamera className="size-3.5" aria-hidden="true" />
         <span>{isPreparing ? t("actions.preparing") : t("actions.take_photo")}</span>

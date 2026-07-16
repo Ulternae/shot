@@ -1,7 +1,5 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
-
 import { useTranslations } from "next-intl";
 import { useCaptureStore } from "../../store/capture.provider";
 import { CaptureMetadataRow } from "../capture-metadata-row";
@@ -22,12 +20,6 @@ const CapturePreviewTab = () => {
         <p className="text-xs font-semibold">{t("prepared.title")}</p>
         <p className="text-xs/tight text-muted-foreground">{t("prepared.description")}</p>
       </div>
-
-      <img
-        src={capture.previewUrl}
-        alt={t("prepared.preview_alt")}
-        className="max-h-[700px] max-w-[300px] mx-auto rounded-md border border-border bg-background object-contain"
-      />
 
       <div className="flex min-w-0 flex-wrap gap-3 [&>*]:min-w-48 [&>*]:flex-[1_0_calc((100%_-_1.5rem)/3)]">
         <CaptureMetadataRow label={t("prepared.local_capture_id")} value={capture.localCaptureId} />

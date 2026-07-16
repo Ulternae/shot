@@ -6,6 +6,7 @@ const initialCaptureState: CaptureState = {
   eventInput: "",
   events: [],
   isPreparing: false,
+  isReviewingCapture: false,
   locationStatus: "idle",
   position: null,
   preparationError: null,

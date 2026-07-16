@@ -106,6 +106,7 @@ const captureActions = ({
         draft.description = "";
         draft.eventInput = "";
         draft.events = [];
+        draft.isReviewingCapture = true;
         draft.preparedCapture = preparedCapture;
         draft.preparationError = null;
       });
@@ -253,6 +254,19 @@ const captureActions = ({
   setEventInput: (eventInput) => {
     set((state) => {
       state.eventInput = eventInput;
+    });
+  },
+
+  startNewCapture: () => {
+    if (runtime.previewUrl) {
+      URL.revokeObjectURL(runtime.previewUrl);
+      runtime.previewUrl = null;
+    }
+
+    set((state) => {
+      state.isReviewingCapture = false;
+      state.preparedCapture = null;
+      state.preparationError = null;
     });
   },
 });
