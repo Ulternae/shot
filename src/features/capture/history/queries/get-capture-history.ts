@@ -2,191 +2,119 @@ import "server-only";
 
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { auth } from "@/lib/auth/auth";
-import { headers } from "next/headers";
 import { prisma } from "@/lib/db/prisma";
-import { getOrganizationAccess } from "@/lib/auth/access/get-organization-access";
-import { createPresignedGetUrl } from "@/lib/server/storage/s3.server";
+import type { CaptureHistoryPageData } from "@/features/capture/history/types/capture-history.types";
+import { getCaptureHistoryAccess } from "./get-capture-history-access";
 
-type CaptureHistoryItem = Awaited<
-  ReturnType<typeof getCaptureHistory>
->["captures"][number];
+const DEFAULT_PAGE_SIZE = 10;
 
-type CaptureHistoryDetail = NonNullable<
-  Awaited<ReturnType<typeof getCaptureHistory>>["selectedCapture"]
->;
+interface GetCaptureHistoryProps {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+}
 
-const getCaptureImageUrl = async (s3KeyOriginal: null | string) => {
-  if (!s3KeyOriginal) {
-    return null;
-  }
-
-  try {
-    return await createPresignedGetUrl({
-      key: s3KeyOriginal,
-    });
-  } catch {
-    return null;
-  }
-};
-
-const getCaptureHistory = async ({
-  selectedPublicId,
-}: {
-  selectedPublicId?: string;
-}) => {
+const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, search = "",}: GetCaptureHistoryProps): Promise<CaptureHistoryPageData> => {
+  
+  const normalizedPage = Math.max(1, Math.trunc(page));
+  const normalizedPageSize = Math.max(1, Math.trunc(pageSize));
+  const normalizedSearch = search.trim().slice(0, 120);
   const locale = await getLocale();
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const access = await getCaptureHistoryAccess();
 
-  if (!session?.user) {
-    redirect({ href: "/login", locale });
-  }
+  if (!access.canReadCaptures) {
+    if (access.reason === "UNAUTHENTICATED") {
+      redirect({ href: "/login", locale });
+    }
 
-  const organizationId = session.session.activeOrganizationId;
+    if (access.reason === "ORGANIZATION_REQUIRED") {
+      redirect({ href: "/organizations", locale });
+    }
 
-  if (!organizationId) {
-    redirect({ href: "/organizations", locale });
-  }
-
-  const access = await getOrganizationAccess();
-  const currentMember = await prisma.member.findUnique({
-    where: {
-      organizationId_userId: {
-        organizationId,
-        userId: session.user.id,
-      },
-    },
-    select: {
-      id: true,
-    },
-  });
-  const canReadCaptures = access.canReadAnyCaptures || Boolean(currentMember);
-
-  if (!canReadCaptures) {
     return {
       captures: [],
-      selectedCapture: null,
+      pagination: {
+        page: normalizedPage,
+        pageSize: normalizedPageSize,
+        totalItems: 0,
+        totalPages: 1,
+      },
+      search: normalizedSearch,
     };
   }
 
-  const ownerWhere = access.canReadAnyCaptures
+  const ownerWhere = access.canReadAllCaptures
     ? {}
     : {
-        userId: session.user.id,
+        userId: access.userId,
       };
-  const captures = await prisma.photoCapture.findMany({
-    where: {
-      organizationId,
-      syncStatus: "synced",
-      ...ownerWhere,
-    },
-    orderBy: {
-      capturedAt: "desc",
-    },
-    take: 50,
-    select: {
-      capturedAt: true,
-      description: true,
-      gpsAccuracyM: true,
-      id: true,
-      latitude: true,
-      longitude: true,
-      publicId: true,
-      sealedAt: true,
-      serverProofHash: true,
-      syncStatus: true,
-      tagAssignments: {
-        where: {
-          removedAt: null,
-        },
-        select: {
-          tag: {
-            select: {
-              name: true,
-              slug: true,
+  const searchWhere = normalizedSearch
+    ? {
+        OR: [
+          {
+            description: {
+              contains: normalizedSearch,
             },
           },
-        },
-      },
-      user: {
-        select: {
-          email: true,
-          name: true,
-        },
-      },
-    },
-  });
-  const selectedCapture = selectedPublicId
-    ? await prisma.photoCapture.findFirst({
-        where: {
-          organizationId,
-          publicId: selectedPublicId,
-          syncStatus: "synced",
-          ...ownerWhere,
-        },
-        select: {
-          capturedAt: true,
-          clientProofHash: true,
-          clientSha256Original: true,
-          description: true,
-          events: {
-            orderBy: {
-              createdAt: "asc",
-            },
-            select: {
-              createdAt: true,
-              eventHash: true,
-              eventType: true,
-              id: true,
-              prevEventHash: true,
+          {
+            publicId: {
+              contains: normalizedSearch,
             },
           },
-          fileSize: true,
-          gpsAccuracyM: true,
-          latitude: true,
-          longitude: true,
-          mimeType: true,
-          publicId: true,
-          s3KeyOriginal: true,
-          sealedAt: true,
-          serverProofHash: true,
-          serverSha256Original: true,
-          syncedAt: true,
-          tagAssignments: {
-            where: {
-              removedAt: null,
-            },
-            select: {
-              tag: {
-                select: {
-                  name: true,
-                  slug: true,
-                },
+        ],
+      }
+    : {};
+  const where = {
+    organizationId: access.organizationId,
+    syncStatus: "synced" as const,
+    ...ownerWhere,
+    ...searchWhere,
+  };
+  const [totalItems, captures] = await Promise.all([
+    prisma.photoCapture.count({ where }),
+    prisma.photoCapture.findMany({
+      where,
+      orderBy: {
+        capturedAt: "desc",
+      },
+      skip: (normalizedPage - 1) * normalizedPageSize,
+      take: normalizedPageSize,
+      select: {
+        capturedAt: true,
+        description: true,
+        publicId: true,
+        _count: {
+          select: {
+            tagAssignments: {
+              where: {
+                removedAt: null,
               },
             },
           },
-          user: {
-            select: {
-              email: true,
-              name: true,
-            },
+        },
+        user: {
+          select: {
+            email: true,
+            name: true,
           },
         },
-      })
-    : null;
+      },
+    }),
+  ]);
 
   return {
-    captures,
-    selectedCapture: selectedCapture
-      ? {
-          ...selectedCapture,
-          imageUrl: await getCaptureImageUrl(selectedCapture.s3KeyOriginal),
-        }
-      : null,
+    captures: captures.map(({ _count, ...capture }) => ({
+      ...capture,
+      eventCount: _count.tagAssignments,
+    })),
+    pagination: {
+      page: normalizedPage,
+      pageSize: normalizedPageSize,
+      totalItems,
+      totalPages: Math.max(1, Math.ceil(totalItems / normalizedPageSize)),
+    },
+    search: normalizedSearch,
   };
 };
 
-export { getCaptureHistory };
-export type { CaptureHistoryDetail, CaptureHistoryItem };
+export { DEFAULT_PAGE_SIZE, getCaptureHistory };

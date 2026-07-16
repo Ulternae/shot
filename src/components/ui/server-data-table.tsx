@@ -32,6 +32,7 @@ type ServerDataTablePagination = {
 interface ServerDataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  emptyMessage?: string;
   pagination: ServerDataTablePagination;
   isLoading?: boolean;
   onPageChange: (page: number) => void;
@@ -41,6 +42,7 @@ interface ServerDataTableProps<TData, TValue> {
 const ServerDataTable = <TData, TValue>({
   columns,
   data,
+  emptyMessage,
   pagination,
   isLoading = false,
   onPageChange,
@@ -145,7 +147,7 @@ const ServerDataTable = <TData, TValue>({
                 colSpan={columns.length}
                 className="h-24 text-center text-muted-foreground"
               >
-                {tTable("no_results")}
+                {emptyMessage ?? tTable("no_results")}
               </TableCell>
             </TableRow>
           )}

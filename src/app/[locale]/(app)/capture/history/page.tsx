@@ -4,13 +4,16 @@ import { getCaptureHistory } from "@/features/capture/history/queries/get-captur
 interface CaptureHistoryPageProps {
   searchParams: Promise<{
     capture?: string;
+    page?: string;
+    q?: string;
   }>;
 }
 
 const CaptureHistoryPage = async ({ searchParams }: CaptureHistoryPageProps) => {
-  const { capture } = await searchParams;
+  const { page, q } = await searchParams;
   const data = await getCaptureHistory({
-    selectedPublicId: capture,
+    page: Number(page) || 1,
+    search: q,
   });
 
   return <CaptureHistoryPanel data={data} />;
