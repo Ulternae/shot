@@ -8,6 +8,9 @@ import { getCurrentSession } from "@/features/settings/queries/get-current-sessi
 import { getUserSecurityState } from "@/features/settings/queries/get-user-security-state";
 import { TwoFactorActiveOverview } from "@/features/settings/security/two-factor/components/two-factor-active-overview";
 import { TwoFactorEnableForm } from "@/features/settings/security/two-factor/components/two-factor-enable-form";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("settingsTwoFactor");
 
 const TwoFactorSettingsPage = async () => {
   const [session, t, locale] = await Promise.all([

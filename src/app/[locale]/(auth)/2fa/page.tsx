@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { TwoFactorForm } from "@/features/auth/components/two-factor-form";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
 import styles from "../auth-page.module.css";
+
+export const generateMetadata = createPageMetadata("authTwoFactor");
 
 const TwoFactorAuthenticationPage = async () => {
   const t = await getTranslations("auth");

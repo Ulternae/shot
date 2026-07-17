@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -34,7 +35,7 @@ type OrganizationDetail = {
   };
 };
 
-const getOrganizationDetail = async ({ organizationId }: { organizationId: string; }): Promise<OrganizationDetail> => {
+const getOrganizationDetail = cache(async ({ organizationId }: { organizationId: string; }): Promise<OrganizationDetail> => {
   const locale = await getLocale();
 
   const session = await auth.api.getSession({
@@ -121,7 +122,7 @@ const getOrganizationDetail = async ({ organizationId }: { organizationId: strin
       canManageMembers,
     },
   };
-};
+});
 
 export { getOrganizationDetail };
 export type {

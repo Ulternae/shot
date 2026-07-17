@@ -2,6 +2,9 @@ import { getLocale } from "next-intl/server";
 import { DashboardPanel } from "@/features/dashboard/components/dashboard-panel";
 import { getDashboardData } from "@/features/dashboard/queries/get-dashboard-data";
 import { redirect } from "@/i18n/navigation";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("dashboard");
 
 const DashboardPage = async () => {
   const [locale, context] = await Promise.all([

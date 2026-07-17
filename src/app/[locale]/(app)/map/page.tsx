@@ -3,6 +3,9 @@ import { redirect } from "@/i18n/navigation";
 import { MapBlockedState } from "@/features/map/components/map-blocked-state";
 import { MapPanel } from "@/features/map/components/map-panel";
 import { getMapContext } from "@/features/map/queries/get-map-context";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("map");
 
 const MapPage = async () => {
   const [locale, context] = await Promise.all([getLocale(), getMapContext()]);

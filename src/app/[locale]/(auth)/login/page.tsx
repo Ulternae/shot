@@ -1,7 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import { SocialProviders } from "@/features/auth/components/social-providers";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
 import styles from "../auth-page.module.css";
+
+export const generateMetadata = createPageMetadata("login");
 
 const LoginPage = async () => {
   const t = await getTranslations("auth");

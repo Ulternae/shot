@@ -4,6 +4,9 @@ import { FormErrors } from "@/components/common/form-errors";
 import { SettingsSection } from "@/features/settings/components/settings-section";
 import { getCurrentSession } from "@/features/settings/queries/get-current-session";
 import { getTwoFactorBackupCodes } from "@/features/settings/security/two-factor/queries/get-two-factor-backup-codes";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("settingsRecoveryCodes");
 
 const RecoveryCodesPage = async () => {
   const [session, t, locale] = await Promise.all([

@@ -3,7 +3,8 @@ import { Kameron } from "next/font/google";
 import "mapbox-gl/dist/mapbox-gl.css";
 import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { serverEnv } from "@/config/env.server";
 import { LOCALES } from "@/i18n/routing";
 import { ExternalTranslationDomGuard } from "@/internal/instrumentation/external-translation-dom-guard";
 import { ReactScan } from "@/internal/instrumentation/react-scan";
@@ -16,7 +17,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const generateStaticParams = () => {
   return LOCALES.map((locale) => ({ locale }));
-}
+};
 
 const kameron = Kameron({
   variable: "--font-kameron",
@@ -24,18 +25,48 @@ const kameron = Kameron({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Shot",
-  description: "Project and map-based incident management.",
-};
-
 interface RootLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }
 
-const RootLayout = async ({ children, params }: Readonly<RootLayoutProps>) => {
+export async function generateMetadata({ params }: Pick<RootLayoutProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
 
+  const t = await getTranslations({
+    locale,
+    namespace: "metadata.brand",
+  });
+
+  const brandName = t("name");
+  const description = t("description");
+
+  return {
+    metadataBase: new URL(serverEnv.HOST),
+
+    applicationName: brandName,
+    description,
+
+    title: {
+      default: brandName,
+      template: `%s | ${brandName}`,
+    },
+
+    robots: {
+      index: false,
+      follow: false,
+      nocache: true,
+
+      googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+      },
+    },
+  };
+}
+
+const RootLayout = async ({ children, params }: Readonly<RootLayoutProps>) => {
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
@@ -51,14 +82,12 @@ const RootLayout = async ({ children, params }: Readonly<RootLayoutProps>) => {
           <Toaster />
           <ThemeProvider>
             <ThemeClassSync />
-            <TooltipProvider>
-              {children}
-            </TooltipProvider>
+            <TooltipProvider>{children}</TooltipProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>
   );
-}
+};
 
 export default RootLayout;

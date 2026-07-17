@@ -4,6 +4,9 @@ import { getCurrentSession } from "@/features/settings/queries/get-current-sessi
 import { getUserSecurityState } from "@/features/settings/queries/get-user-security-state";
 import { SecuritySettingsPanel } from "@/features/settings/security/components/security-settings-panel";
 import { getUserActiveSessions } from "@/features/settings/queries/get-user-active-sessions";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("settingsSecurity");
 
 const SettingsSecurityPage = async () => {
   const [session, locale] = await Promise.all([

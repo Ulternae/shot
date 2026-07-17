@@ -3,6 +3,9 @@ import { redirect } from "@/i18n/navigation";
 import { SettingsSection } from "@/features/settings/components/settings-section";
 import { getCurrentSession } from "@/features/settings/queries/get-current-session";
 import { TwoFactorDisableForm } from "@/features/settings/security/two-factor/components/two-factor-disable-form";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("settingsTwoFactorDisable");
 
 const DisableTwoFactorPage = async () => {
   const [session, t, locale] = await Promise.all([

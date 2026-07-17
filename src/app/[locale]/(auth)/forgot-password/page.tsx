@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
 import styles from "../auth-page.module.css";
+
+export const generateMetadata = createPageMetadata("forgotPassword");
 
 const ForgotPasswordPage = async () => {
   const t = await getTranslations("auth");

@@ -5,6 +5,9 @@ import { auth } from "@/lib/auth/auth";
 import { GeneralSettingsPanel } from "@/features/settings/general/components/general-settings-panel";
 import { getUserSecurityState } from "@/features/settings/queries/get-user-security-state";
 import { getNotificationPreferences } from "@/lib/server/notifications/notification-preferences.server";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("settingsGeneral");
 
 const SettingsGeneralPage = async () => {
   const headersList = await headers();

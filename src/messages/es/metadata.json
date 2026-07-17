@@ -1,0 +1,88 @@
+{
+  "brand": {
+    "name": "Shot",
+    "description": "Captura y gestiona evidencia fotográfica con ubicación, trazabilidad y sellado de integridad."
+  },
+  "pages": {
+    "authTwoFactor": {
+      "title": "Autenticación en dos pasos",
+      "description": "Verifica el segundo factor para acceder de forma segura a Shot."
+    },
+    "capture": {
+      "title": "Tomar foto",
+      "description": "Captura evidencia con ubicación, descripción opcional y eventos para sincronizarla de forma segura."
+    },
+    "captureHistory": {
+      "title": "Historial de capturas",
+      "description": "Revisa capturas sincronizadas, su metadata y la cadena de auditoría."
+    },
+    "dashboard": {
+      "title": "Resumen operativo",
+      "description": "Consulta la actividad reciente y continúa rápidamente con las tareas principales."
+    },
+    "forgotPassword": {
+      "title": "Recuperar contraseña",
+      "description": "Solicita un enlace seguro para recuperar el acceso a tu cuenta de Shot."
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "description": "Accede a Shot para capturar y gestionar evidencia verificable."
+    },
+    "map": {
+      "title": "Mapa de capturas",
+      "description": "Explora ubicaciones, actividad y patrones de las capturas sincronizadas."
+    },
+    "organizationDetail": {
+      "title": "{organizationName}",
+      "description": "Gestiona miembros y accesos de {organizationName}."
+    },
+    "organizationNew": {
+      "title": "Crear organización",
+      "description": "Crea un espacio de trabajo para organizar capturas, miembros y actividad."
+    },
+    "organizations": {
+      "title": "Organizaciones",
+      "description": "Elige el espacio donde se gestionarán capturas, miembros y actividad del mapa."
+    },
+    "resetPassword": {
+      "title": "Restablecer contraseña",
+      "description": "Define una nueva contraseña para recuperar el acceso seguro a Shot."
+    },
+    "settings": {
+      "title": "Configuración",
+      "description": "Administra tu cuenta, seguridad y preferencias de Shot."
+    },
+    "settingsGeneral": {
+      "title": "Información general",
+      "description": "Revisa tu perfil, preferencias, notificaciones y métodos de acceso conectados."
+    },
+    "settingsPassword": {
+      "title": "Contraseña",
+      "description": "Crea o actualiza la contraseña que protege tu cuenta de Shot."
+    },
+    "settingsRecoveryCodes": {
+      "title": "Códigos de respaldo",
+      "description": "Consulta y conserva los códigos de respaldo de tu autenticación en dos pasos."
+    },
+    "settingsRefreshCodes": {
+      "title": "Regenerar códigos de respaldo",
+      "description": "Genera un nuevo conjunto de códigos de respaldo para tu cuenta."
+    },
+    "settingsSecurity": {
+      "title": "Seguridad",
+      "description": "Revisa la protección de tu cuenta, métodos de acceso y sesiones activas."
+    },
+    "settingsTwoFactor": {
+      "title": "Autenticación en dos pasos",
+      "description": "Configura y administra la autenticación en dos pasos de tu cuenta."
+    },
+    "settingsTwoFactorDisable": {
+      "title": "Desactivar autenticación en dos pasos",
+      "description": "Confirma tu identidad para desactivar la protección adicional de tu cuenta."
+    },
+    "signup": {
+      "title": "Crear cuenta",
+      "description": "Crea una cuenta de Shot para comenzar a capturar evidencia verificable."
+    }
+  }
+}

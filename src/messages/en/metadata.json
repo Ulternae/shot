@@ -1,0 +1,88 @@
+{
+  "brand": {
+    "name": "Shot",
+    "description": "Capture and manage location-aware photographic evidence with traceability and integrity sealing."
+  },
+  "pages": {
+    "authTwoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Verify the second factor to securely access Shot."
+    },
+    "capture": {
+      "title": "Take photo",
+      "description": "Capture evidence with a location, optional description, and events for secure synchronization."
+    },
+    "captureHistory": {
+      "title": "Capture history",
+      "description": "Review synchronized captures, their metadata, and audit trail."
+    },
+    "dashboard": {
+      "title": "Operations overview",
+      "description": "Review recent activity and quickly continue with the main tasks."
+    },
+    "forgotPassword": {
+      "title": "Recover password",
+      "description": "Request a secure link to recover access to your Shot account."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Access Shot to capture and manage verifiable evidence."
+    },
+    "map": {
+      "title": "Capture map",
+      "description": "Explore locations, activity, and patterns across synchronized captures."
+    },
+    "organizationDetail": {
+      "title": "{organizationName}",
+      "description": "Manage members and access for {organizationName}."
+    },
+    "organizationNew": {
+      "title": "Create organization",
+      "description": "Create a workspace for captures, members, and activity."
+    },
+    "organizations": {
+      "title": "Organizations",
+      "description": "Choose the workspace where captures, members, and map activity are managed."
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Set a new password to securely recover access to Shot."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your Shot account, security, and preferences."
+    },
+    "settingsGeneral": {
+      "title": "General information",
+      "description": "Review your profile, preferences, notifications, and connected sign-in methods."
+    },
+    "settingsPassword": {
+      "title": "Password",
+      "description": "Create or update the password that protects your Shot account."
+    },
+    "settingsRecoveryCodes": {
+      "title": "Backup codes",
+      "description": "Review and safely store your two-factor authentication backup codes."
+    },
+    "settingsRefreshCodes": {
+      "title": "Regenerate backup codes",
+      "description": "Generate a new set of backup codes for your account."
+    },
+    "settingsSecurity": {
+      "title": "Security",
+      "description": "Review your account protection, sign-in methods, and active sessions."
+    },
+    "settingsTwoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Configure and manage two-factor authentication for your account."
+    },
+    "settingsTwoFactorDisable": {
+      "title": "Disable two-factor authentication",
+      "description": "Confirm your identity to disable the additional protection on your account."
+    },
+    "signup": {
+      "title": "Create account",
+      "description": "Create a Shot account to start capturing verifiable evidence."
+    }
+  }
+}

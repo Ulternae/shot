@@ -1,5 +1,8 @@
 import { CaptureHistoryPanel } from "@/features/capture/history/components/capture-history-panel";
 import { getCaptureHistory } from "@/features/capture/history/queries/get-capture-history";
+import { createPageMetadata } from "@/lib/metadata/page-metadata";
+
+export const generateMetadata = createPageMetadata("captureHistory");
 
 interface CaptureHistoryPageProps {
   searchParams: Promise<{
