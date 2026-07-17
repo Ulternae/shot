@@ -12,6 +12,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Popover,
   PopoverContent,
@@ -64,11 +65,12 @@ const AppUserMenu = () => {
   if (isPending) {
     return (
       <div
-        className="grid size-10 place-content-center text-muted-foreground"
+        className="flex h-10 w-10 items-center gap-2 rounded-lg bg-muted/50 px-[7px] md:w-28 md:px-2"
         role="status"
         aria-label={tAccount("loading")}
       >
-        <CoreArrowsRotate aria-hidden="true" className="size-[18px] animate-[spin_700ms_linear_infinite] motion-reduce:animate-none" />
+        <Skeleton className="size-[26px] shrink-0 rounded-full" />
+        <Skeleton className="hidden h-3 min-w-0 flex-1 md:block" />
       </div>
     );
   }
