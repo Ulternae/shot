@@ -30,7 +30,7 @@ const DashboardPanel = async ({ data }: DashboardPanelProps) => {
     }).format(value);
 
   return (
-    <main className="w-full max-w-6xl self-start py-4 pb-16 md:py-6 md:pb-16">
+    <main className="w-full max-w-6xl place-self-center py-4 md:py-5">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Badge variant="outline" className="mb-2 max-w-full">
