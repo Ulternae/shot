@@ -239,7 +239,65 @@
   }
 }
 
-@layer utilities {
+/* UTILITIES MAPBOXGL*/
+
+  .capture-map .mapboxgl-popup-content {
+    overflow: hidden;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.22);
+  }
+
+  .capture-map .mapboxgl-popup-tip {
+    border-top-color: var(--popover);
+    border-bottom-color: var(--popover);
+  }
+
+  .capture-map .mapboxgl-popup-close-button {
+    z-index: 2;
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    margin: 0.375rem;
+    border-radius: var(--radius-md);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    font-size: 1rem;
+  }
+
+  .capture-map .mapboxgl-popup-close-button:hover {
+    background: var(--muted);
+  }
+
+  .capture-map .mapboxgl-popup-close-button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .capture-map .mapboxgl-ctrl-bottom-right {
+    bottom: 9.5rem;
+  }
+
+  .capture-map .mapboxgl-ctrl-group {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 1023px) {
+    .capture-map .mapboxgl-ctrl-bottom-right {
+      bottom: 10.5rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .capture-map .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl-group {
+      display: none;
+    }
+  }
+
   input.no-spinner[type="number"]::-webkit-outer-spin-button,
   input.no-spinner[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -252,4 +310,3 @@
     -moz-appearance: textfield;
     appearance: textfield;
   }
-}
