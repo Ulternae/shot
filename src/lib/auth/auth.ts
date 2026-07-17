@@ -61,7 +61,7 @@ const options = {
     storage: "database",
   },
 
-  trustedOrigins: ["http://localhost:3000", "http://192.168.1.6:3000"],
+  // trustedOrigins: ["http://localhost:3000", "http://192.168.1.6:3000"],
 
   session: {
     expiresIn: 60 * 60 * 24 * 7,
