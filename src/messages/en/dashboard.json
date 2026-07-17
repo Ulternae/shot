@@ -1,0 +1,36 @@
+{
+  "title": "Operations overview",
+  "description": "Review recent activity and quickly continue with the main tasks.",
+  "actions": {
+    "open_map": "Open map",
+    "take_photo": "Take photo",
+    "view_history": "View history",
+    "first_capture": "Create first capture"
+  },
+  "activity": {
+    "title": "Activity in the last 24 hours",
+    "captures": "synced captures",
+    "summary": "{captures, plural, one {# capture recorded} other {# captures recorded}} by {users, plural, one {# active user} other {# active users}}.",
+    "empty": "There is no activity in this period yet. You can start with a new capture."
+  },
+  "metrics": {
+    "active_users": "Active users",
+    "with_events": "With events",
+    "total_captures": "Captures in archive"
+  },
+  "recent": {
+    "title": "Recent captures",
+    "description": "Latest synced records",
+    "untitled": "Capture without description",
+    "events": "{count, plural, =0 {No events} one {# event} other {# events}}",
+    "empty_title": "No captures yet",
+    "empty_description": "Synced captures will appear here so you can quickly continue your work."
+  },
+  "shortcuts": {
+    "title": "Quick access",
+    "description": "Continue wherever you need",
+    "capture_description": "Record new evidence",
+    "map_description": "Explore locations and active areas",
+    "history_description": "Review every capture"
+  }
+}

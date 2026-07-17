@@ -19,7 +19,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       organizations: (await import(`../messages/${locale}/organizations.json`)).default,
       capture: (await import(`../messages/${locale}/capture.json`)).default,
       map: (await import(`../messages/${locale}/map.json`)).default,
-      // dashboard: (await import(`../messages/${locale}/dashboard.json`)).default,
+      dashboard: (await import(`../messages/${locale}/dashboard.json`)).default,
     },
   };
 });

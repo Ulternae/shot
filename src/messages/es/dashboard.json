@@ -1,0 +1,36 @@
+{
+  "title": "Resumen operativo",
+  "description": "Consulta la actividad reciente y continúa rápidamente con las tareas principales.",
+  "actions": {
+    "open_map": "Abrir mapa",
+    "take_photo": "Tomar foto",
+    "view_history": "Ver historial",
+    "first_capture": "Crear primera captura"
+  },
+  "activity": {
+    "title": "Actividad de las últimas 24 horas",
+    "captures": "capturas sincronizadas",
+    "summary": "{captures, plural, one {# captura registrada} other {# capturas registradas}} por {users, plural, one {# usuario activo} other {# usuarios activos}}.",
+    "empty": "Aún no hay actividad en este periodo. Puedes comenzar con una nueva captura."
+  },
+  "metrics": {
+    "active_users": "Usuarios activos",
+    "with_events": "Con eventos",
+    "total_captures": "Capturas en el archivo"
+  },
+  "recent": {
+    "title": "Capturas recientes",
+    "description": "Últimos registros sincronizados",
+    "untitled": "Captura sin descripción",
+    "events": "{count, plural, =0 {Sin eventos} one {# evento} other {# eventos}}",
+    "empty_title": "Todavía no hay capturas",
+    "empty_description": "Las capturas sincronizadas aparecerán aquí para que puedas retomar el trabajo rápidamente."
+  },
+  "shortcuts": {
+    "title": "Accesos rápidos",
+    "description": "Continúa donde lo necesites",
+    "capture_description": "Registra una nueva evidencia",
+    "map_description": "Explora ubicaciones y zonas activas",
+    "history_description": "Consulta todas las capturas"
+  }
+}
