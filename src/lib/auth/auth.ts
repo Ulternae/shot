@@ -57,9 +57,11 @@ const options = {
     },
   },
 
-  rateLimit: {
-    storage: "database",
-  },
+  // Keep Better Auth's default in-memory rate-limit storage until the
+  // `rateLimit` Prisma model and its production migration are available.
+  // rateLimit: {
+  //   storage: "database",
+  // },
 
   // trustedOrigins: ["http://localhost:3000", "http://192.168.1.6:3000"],
 
