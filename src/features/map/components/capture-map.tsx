@@ -9,6 +9,7 @@ import type { MapPoint } from "@/features/map/types/map.types";
 import { MapLocationPopup } from "./map-location-popup";
 import { useAppStore } from "@/store/app/app.provider";
 import type { MapVisualization } from "@/store/app/map/map.types";
+import { useTheme } from "@/store/theme/theme.provider";
 
 const SOURCE_ID = "capture-locations";
 const CLUSTER_LAYER_ID = "capture-clusters";
@@ -54,8 +55,10 @@ const CaptureMap = ({
   visualization,
 }: CaptureMapProps) => {
   const t = useTranslations("map.accessibility");
+  const { theme } = useTheme();
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapboxMap | null>(null);
+  const initialTheme = useRef(theme);
   const initialViewport = useRef(
     useAppStore((state) => state.mapViewportByOrganization[organizationId] ?? DEFAULT_VIEWPORT),
   );
@@ -80,9 +83,14 @@ const CaptureMap = ({
     try {
       map = new mapboxgl.Map({
         center: [viewport.longitude, viewport.latitude],
+        config: {
+          basemap: {
+            lightPreset: initialTheme.current === "dark" ? "night" : "day",
+          },
+        },
         container,
         cooperativeGestures: false,
-        style: "mapbox://styles/mapbox/dark-v11",
+        style: "mapbox://styles/mapbox/standard",
         zoom: viewport.zoom,
       });
     } catch {
@@ -247,6 +255,13 @@ const CaptureMap = ({
       mapRef.current = null;
     };
   }, [onMapUnavailable, onSelectPoint, organizationId, setMapViewport]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loaded) return;
+
+    map.setConfigProperty("basemap", "lightPreset", theme === "dark" ? "night" : "day");
+  }, [loaded, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
