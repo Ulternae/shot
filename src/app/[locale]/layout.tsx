@@ -25,7 +25,7 @@ const kameron = Kameron({
 });
 
 export const metadata: Metadata = {
-  title: "Spybee",
+  title: "Shot",
   description: "Project and map-based incident management.",
 };
 

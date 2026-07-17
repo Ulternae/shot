@@ -1,5 +1,5 @@
 const USER_PREFERENCES_COOKIE_KEY = "user_prefs";
-const APPEARANCE_THEME_STORAGE_KEY = "spybee:theme";
+const APPEARANCE_THEME_STORAGE_KEY = "shot:theme";
 const DEFAULT_THEME = "light";
 
 export {

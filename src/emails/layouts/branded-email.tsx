@@ -31,10 +31,10 @@ const BrandedEmail = async ({ children, locale, title, preview }: BrandedEmailPr
             <Row>
               <Column className="w-[26px]">
                 <Img
-                  src="https://spybee.zcorvus.com/brand/logo.png"
+                  src="https://shot.zcorvus.com/brand/logo.png"
                   width="26"
                   height="26"
-                  alt="SPYBEE"
+                  alt="Shot"
                 />
               </Column>
               <Column className="pl-2">
@@ -50,7 +50,7 @@ const BrandedEmail = async ({ children, locale, title, preview }: BrandedEmailPr
           </Section>
         </Section>
         <Section className="text-center py-8 bg-white border-l border-r border-b border-[#EAEAEA] rounded-b-md">
-          <Text className="text-[12px] text-[#222222] leading-tight uppercase m-0">© {new Date().getFullYear()} SPYBEE</Text>
+          <Text className="text-[12px] text-[#222222] leading-tight uppercase m-0">© {new Date().getFullYear()} Shot</Text>
           <Text className="text-[12px] text-[#222222] opacity-70 leading-tight m-0">{t('tagline')}</Text>
         </Section>
       </Container>
