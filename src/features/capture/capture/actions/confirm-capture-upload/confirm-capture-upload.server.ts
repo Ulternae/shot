@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { CaptureEventType, type Prisma } from "@prisma/client";
+import { getLocale } from "next-intl/server";
 import { auth } from "@/lib/auth/auth";
 import { hasOrganizationPermissions } from "@/lib/auth/access/has-permission";
 import {
@@ -14,6 +15,7 @@ import { prisma } from "@/lib/db/prisma";
 import { extractErrorCode } from "@/lib/errors/extract-error-code";
 import { createCaptureEventHash } from "@/features/capture/lib/capture-event-hash";
 import { createCaptureProofHash } from "@/features/capture/lib/capture-hash";
+import { resolveFormattedLocation } from "@/features/capture/lib/resolve-formatted-location.server";
 import { stableStringify, type StableValue } from "@/features/capture/lib/stable-stringify";
 import { calculateS3ObjectSha256 } from "@/lib/server/storage/s3.server";
 import { resolveCaptureParticipantUserIds } from "../../lib/resolve-capture-participants.server";
@@ -212,6 +214,11 @@ const confirmCaptureUploadAction = async (
     }
 
     const serverReceivedAt = new Date();
+    const formattedLocation = await resolveFormattedLocation({
+      language: await getLocale(),
+      latitude: capture.latitude,
+      longitude: capture.longitude,
+    });
     const serverProofHash = createCaptureProofHash({
       capturedAt: capture.capturedAt,
       deviceId: capture.deviceId,
@@ -239,6 +246,7 @@ const confirmCaptureUploadAction = async (
           id: capture.id,
         },
         data: {
+          formattedLocation,
           sealedAt,
           serverProofHash,
           serverReceivedAt,
@@ -381,6 +389,7 @@ const confirmCaptureUploadAction = async (
       await createCaptureEvent({
         actorUserId: session.user.id,
         eventData: {
+          formattedLocation,
           serverProofHash,
           serverReceivedAt: serverReceivedAt.toISOString(),
         },

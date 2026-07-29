@@ -84,6 +84,11 @@ const getCaptureHistory = async ({
               contains: normalizedSearch,
             },
           },
+          {
+            formattedLocation: {
+              contains: normalizedSearch,
+            },
+          },
         ],
       }
     : {};
@@ -110,6 +115,7 @@ const getCaptureHistory = async ({
       select: {
         capturedAt: true,
         description: true,
+        formattedLocation: true,
         publicId: true,
         _count: {
           select: {

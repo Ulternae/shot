@@ -23,6 +23,7 @@ const captureHistoryPageFixture: CaptureHistoryPageData = {
     capturedAt: new Date(CAPTURE_HISTORY_FIXTURE_DATE.getTime() - index * 60_000),
     description: null,
     eventCount: index === 3 ? 3 : 0,
+    formattedLocation: "Ubaté, Cundinamarca, Colombia",
     participantCount: 1,
     publicId: CAPTURE_HISTORY_PUBLIC_IDS[index],
     user: {
@@ -71,6 +72,7 @@ const captureHistoryDetailFixture: CaptureHistoryDetail = {
     },
   ],
   fileSize: 26_624,
+  formattedLocation: "Ubaté, Cundinamarca, Colombia",
   gpsAccuracyM: 88,
   latitude: 5.022815,
   longitude: -73.995958,

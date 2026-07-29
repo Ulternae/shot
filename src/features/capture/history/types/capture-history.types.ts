@@ -28,6 +28,7 @@ interface CaptureHistoryItem {
   capturedAt: Date;
   description: null | string;
   eventCount: number;
+  formattedLocation: null | string;
   participantCount: number;
   publicId: string;
   user: {
@@ -47,6 +48,7 @@ interface CaptureHistoryDetail {
   };
   events: CaptureHistoryEvent[];
   fileSize: null | number;
+  formattedLocation: null | string;
   gpsAccuracyM: null | number;
   latitude: number;
   longitude: number;

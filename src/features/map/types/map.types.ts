@@ -8,6 +8,7 @@ interface MapPoint {
   capturedAt: string;
   description: null | string;
   eventCount: number;
+  formattedLocation: null | string;
   gpsAccuracyM: null | number;
   latitude: number;
   longitude: number;

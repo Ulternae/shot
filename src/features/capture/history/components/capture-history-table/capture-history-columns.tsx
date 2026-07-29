@@ -60,6 +60,20 @@ const useCaptureHistoryColumns = ({ onOpenCapture }: { onOpenCapture: (publicId:
         ),
       },
       {
+        accessorKey: "formattedLocation",
+        header: t("columns.location"),
+        minSize: 180,
+        size: 220,
+        cell: ({ row }) => (
+          <p
+            className="max-w-52 truncate text-muted-foreground"
+            title={row.original.formattedLocation ?? undefined}
+          >
+            {row.original.formattedLocation ?? t("location_pending")}
+          </p>
+        ),
+      },
+      {
         accessorKey: "participantCount",
         header: t("columns.participants"),
         minSize: 110,

@@ -58,6 +58,7 @@ const getCaptureHistoryDetail = async ({
         },
       },
       fileSize: true,
+      formattedLocation: true,
       gpsAccuracyM: true,
       latitude: true,
       longitude: true,

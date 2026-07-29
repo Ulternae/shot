@@ -18,6 +18,7 @@ const MapLocationPopup = ({ onOpenDetail, point }: { onOpenDetail: (publicId: st
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(point.capturedAt));
+  const coordinates = `${point.latitude.toFixed(5)}, ${point.longitude.toFixed(5)}`;
   useEffect(() => {
     let active = true;
 
@@ -74,12 +75,22 @@ const MapLocationPopup = ({ onOpenDetail, point }: { onOpenDetail: (publicId: st
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 border-t border-border pt-2 text-[0.625rem] leading-3.5 text-muted-foreground">
-          <span className="flex min-w-0 items-center gap-1">
-            <CoreLocationDot className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {point.latitude.toFixed(5)}, {point.longitude.toFixed(5)}
-            </span>
-          </span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="flex min-w-0 basis-full items-center gap-1">
+                <CoreLocationDot
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 truncate">
+                  {point.formattedLocation ?? coordinates}
+                </span>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-80">
+              <p>{point.formattedLocation ?? coordinates}</p>
+            </TooltipContent>
+          </Tooltip>
           {point.gpsAccuracyM != null ? (
             <span className="flex items-center gap-1">
               <CoreLocationArrow className="size-3.5 shrink-0" aria-hidden="true" />

@@ -27,7 +27,11 @@ const CaptureSummaryTab = ({ capture }: { capture: CaptureHistoryDetail }) => {
         />
         <DetailItem
           label={t("location")}
-          value={`${formatCaptureCoordinate(capture.latitude)}, ${formatCaptureCoordinate(capture.longitude)}`}
+          value={
+            capture.formattedLocation ??
+            `${formatCaptureCoordinate(capture.latitude)}, ${formatCaptureCoordinate(capture.longitude)}`
+          }
+          title={`${formatCaptureCoordinate(capture.latitude)}, ${formatCaptureCoordinate(capture.longitude)}`}
         />
         <DetailItem
           label={t("accuracy")}
