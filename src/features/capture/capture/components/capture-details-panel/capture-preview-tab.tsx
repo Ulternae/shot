@@ -1,18 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCaptureStore } from "../../store/capture.provider";
+import { useCaptureMembers, useCaptureStore } from "../../store/capture.provider";
 import { CaptureMetadataRow } from "../capture-metadata-row";
 
 const formatCoordinate = (value: number) => value.toFixed(6);
 
 const CapturePreviewTab = () => {
   const t = useTranslations("capture");
+  const members = useCaptureMembers();
   const capture = useCaptureStore((state) => state.preparedCapture);
 
   if (!capture) {
     return null;
   }
+
+  const participantNames = capture.participantUserIds
+    .map((userId) => members.find((member) => member.id === userId)?.name)
+    .filter((name): name is string => Boolean(name));
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto [&>*]:shrink-0">
@@ -53,6 +58,10 @@ const CapturePreviewTab = () => {
         <CaptureMetadataRow
           label={t("prepared.events_label")}
           value={capture.events.length > 0 ? capture.events.join(", ") : t("prepared.empty_value")}
+        />
+        <CaptureMetadataRow
+          label={t("prepared.participants_label")}
+          value={participantNames.length > 0 ? participantNames.join(", ") : t("prepared.empty_value")}
         />
       </div>
     </div>

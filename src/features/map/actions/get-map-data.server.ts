@@ -48,11 +48,12 @@ const getMapData = async (
   }
 
   const { from, to, userIds } = parsed.data;
-  const ownerWhere: Prisma.PhotoCaptureWhereInput = access.canReadAllCaptures
+  const participantWhere: Prisma.PhotoCaptureWhereInput =
+    access.canReadAllCaptures
     ? userIds.length > 0
-      ? { userId: { in: userIds } }
+      ? { participants: { some: { userId: { in: userIds } } } }
       : {}
-    : { userId: access.userId };
+    : { participants: { some: { userId: access.userId } } };
   const where: Prisma.PhotoCaptureWhereInput = {
     capturedAt: {
       gte: new Date(from),
@@ -60,7 +61,7 @@ const getMapData = async (
     },
     organizationId: access.organizationId,
     syncStatus: "synced",
-    ...ownerWhere,
+    ...participantWhere,
   };
 
   const [totalCaptures, rows, activeUsers, capturesWithEvents] =
@@ -92,7 +93,11 @@ const getMapData = async (
           },
         },
       }),
-      prisma.photoCapture.groupBy({ by: ["userId"], where }),
+      prisma.photoCaptureParticipant.findMany({
+        distinct: ["userId"],
+        select: { userId: true },
+        where: { photoCapture: where },
+      }),
       prisma.photoCapture.count({
         where: {
           ...where,

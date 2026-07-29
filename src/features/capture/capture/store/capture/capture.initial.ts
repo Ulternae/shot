@@ -8,6 +8,7 @@ const initialCaptureState: CaptureState = {
   isPreparing: false,
   isReviewingCapture: false,
   locationStatus: "idle",
+  participantUserIds: [],
   position: null,
   preparationError: null,
   preparedCapture: null,

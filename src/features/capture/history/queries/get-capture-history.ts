@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Prisma } from "@prisma/client";
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { prisma } from "@/lib/db/prisma";
@@ -9,16 +10,22 @@ import { getCaptureHistoryAccess } from "./get-capture-history-access";
 const DEFAULT_PAGE_SIZE = 10;
 
 interface GetCaptureHistoryProps {
+  memberId?: string;
   page?: number;
   pageSize?: number;
   search?: string;
 }
 
-const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, search = "",}: GetCaptureHistoryProps): Promise<CaptureHistoryPageData> => {
-  
+const getCaptureHistory = async ({
+  memberId = "",
+  page = 1,
+  pageSize = DEFAULT_PAGE_SIZE,
+  search = "",
+}: GetCaptureHistoryProps): Promise<CaptureHistoryPageData> => {
   const normalizedPage = Math.max(1, Math.trunc(page));
   const normalizedPageSize = Math.max(1, Math.trunc(pageSize));
   const normalizedSearch = search.trim().slice(0, 120);
+  const requestedMemberId = memberId.trim();
   const locale = await getLocale();
   const access = await getCaptureHistoryAccess();
 
@@ -33,6 +40,8 @@ const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, searc
 
     return {
       captures: [],
+      memberId: null,
+      members: [],
       pagination: {
         page: normalizedPage,
         pageSize: normalizedPageSize,
@@ -43,12 +52,26 @@ const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, searc
     };
   }
 
-  const ownerWhere = access.canReadAllCaptures
-    ? {}
-    : {
-        userId: access.userId,
-      };
-  const searchWhere = normalizedSearch
+  const memberships = await prisma.member.findMany({
+    where: {
+      organizationId: access.organizationId,
+      ...(access.canReadAllCaptures ? {} : { userId: access.userId }),
+    },
+    orderBy: { user: { name: "asc" } },
+    select: {
+      user: {
+        select: {
+          email: true,
+          id: true,
+          image: true,
+          name: true,
+        },
+      },
+    },
+  });
+  const members = memberships.map(({ user }) => user);
+  const normalizedMemberId = members.some((member) => member.id === requestedMemberId) ? requestedMemberId : null;
+  const searchWhere: Prisma.PhotoCaptureWhereInput = normalizedSearch
     ? {
         OR: [
           {
@@ -64,11 +87,16 @@ const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, searc
         ],
       }
     : {};
-  const where = {
+  const participantAccessWhere: Prisma.PhotoCaptureWhereInput = access.canReadAllCaptures
+    ? {}
+    : { participants: { some: { userId: access.userId } } };
+  const memberWhere: Prisma.PhotoCaptureWhereInput = normalizedMemberId
+    ? { participants: { some: { userId: normalizedMemberId } } }
+    : {};
+  const where: Prisma.PhotoCaptureWhereInput = {
+    AND: [participantAccessWhere, memberWhere, searchWhere],
     organizationId: access.organizationId,
     syncStatus: "synced" as const,
-    ...ownerWhere,
-    ...searchWhere,
   };
   const [totalItems, captures] = await Promise.all([
     prisma.photoCapture.count({ where }),
@@ -90,6 +118,7 @@ const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, searc
                 removedAt: null,
               },
             },
+            participants: true,
           },
         },
         user: {
@@ -106,7 +135,10 @@ const getCaptureHistory = async ({ page = 1, pageSize = DEFAULT_PAGE_SIZE, searc
     captures: captures.map(({ _count, ...capture }) => ({
       ...capture,
       eventCount: _count.tagAssignments,
+      participantCount: _count.participants,
     })),
+    memberId: normalizedMemberId,
+    members,
     pagination: {
       page: normalizedPage,
       pageSize: normalizedPageSize,

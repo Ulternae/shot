@@ -46,10 +46,13 @@ const CaptureQueueItem = ({ record, removeCapture, retryCapture }: CaptureQueueI
           <Badge variant="secondary" className="h-4 px-1.5 font-normal text-muted-foreground">
             {t("events_count", { count: record.events.length })}
           </Badge>
+          <Badge variant="secondary" className="h-4 px-1.5 font-normal text-muted-foreground">
+            {t("participants_count", {
+              count: record.participantUserIds.length,
+            })}
+          </Badge>
         </div>
-        {record.lastError ? (
-          <p className="mt-1 truncate text-[0.625rem] text-destructive">{record.lastError}</p>
-        ) : null}
+        {record.lastError ? <p className="mt-1 truncate text-[0.625rem] text-destructive">{record.lastError}</p> : null}
       </div>
 
       <div className="flex shrink-0 items-center gap-1">

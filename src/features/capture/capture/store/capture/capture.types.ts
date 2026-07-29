@@ -15,6 +15,7 @@ interface CaptureState {
   isPreparing: boolean;
   isReviewingCapture: boolean;
   locationStatus: CapturePermissionStatus;
+  participantUserIds: string[];
   position: CapturePosition | null;
   preparationError: CapturePreparationError | null;
   preparedCapture: PreparedCapture | null;
@@ -31,6 +32,7 @@ interface CaptureActions {
   setDescription: (value: string) => void;
   setEventInput: (value: string) => void;
   startNewCapture: () => void;
+  toggleParticipant: (userId: string) => void;
 }
 
 type CaptureSlice = CaptureActions & CaptureState;

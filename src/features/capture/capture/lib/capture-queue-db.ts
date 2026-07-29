@@ -16,10 +16,7 @@ const requestToPromise = <T>(request: IDBRequest<T>) =>
 
 const openCaptureQueueDatabase = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(
-      CAPTURE_QUEUE_DATABASE_NAME,
-      CAPTURE_QUEUE_DATABASE_VERSION,
-    );
+    const request = indexedDB.open(CAPTURE_QUEUE_DATABASE_NAME, CAPTURE_QUEUE_DATABASE_VERSION);
 
     request.onerror = () => reject(request.error);
     request.onsuccess = () => resolve(request.result);
@@ -57,10 +54,7 @@ const getCaptureQueueStore = async (mode: IDBTransactionMode) => {
   return transaction.objectStore(CAPTURE_QUEUE_STORE_NAME);
 };
 
-const listCaptureQueueRecords = async ({
-  organizationId,
-  userId,
-}: CaptureQueueScope) => {
+const listCaptureQueueRecords = async ({ organizationId, userId }: CaptureQueueScope) => {
   const store = await getCaptureQueueStore("readonly");
   const records = await requestToPromise(store.getAll());
 
@@ -74,15 +68,20 @@ const listCaptureQueueRecords = async ({
         record.organizationId === organizationId &&
         record.userId === userId,
     )
+    .map((record) => ({
+      ...record,
+      participantUserIds:
+        Array.isArray(record.participantUserIds) && record.participantUserIds.length > 0
+          ? record.participantUserIds
+          : [record.userId],
+    }))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 };
 
 const putCaptureQueueRecord = async (draft: CaptureQueueDraft) => {
   const now = new Date().toISOString();
   const store = await getCaptureQueueStore("readwrite");
-  const existing = (await requestToPromise(
-    store.get(draft.localCaptureId),
-  )) as CaptureQueueRecord | undefined;
+  const existing = (await requestToPromise(store.get(draft.localCaptureId))) as CaptureQueueRecord | undefined;
   const record: CaptureQueueRecord = {
     ...draft,
     createdAt: existing?.createdAt ?? now,
@@ -102,9 +101,7 @@ const updateCaptureQueueRecord = async (
   updater: (record: CaptureQueueRecord) => CaptureQueueRecord,
 ) => {
   const store = await getCaptureQueueStore("readwrite");
-  const record = (await requestToPromise(
-    store.get(localCaptureId),
-  )) as CaptureQueueRecord | undefined;
+  const record = (await requestToPromise(store.get(localCaptureId))) as CaptureQueueRecord | undefined;
 
   if (!record) {
     return null;
@@ -161,13 +158,7 @@ const markCaptureQueueRecordUploadRequested = ({
     uploadUrl,
   }));
 
-const markCaptureQueueRecordFailed = ({
-  error,
-  localCaptureId,
-}: {
-  error: string;
-  localCaptureId: string;
-}) =>
+const markCaptureQueueRecordFailed = ({ error, localCaptureId }: { error: string; localCaptureId: string }) =>
   updateCaptureQueueRecord(localCaptureId, (record) => ({
     ...record,
     lastError: error,

@@ -80,6 +80,11 @@
       "preview": "Resultado"
     },
     "description_placeholder": "Descripción opcional",
+    "participants": "Participantes",
+    "search_participants": "Buscar participantes…",
+    "selected_participants_count": "{count, plural, one {# participante seleccionado} other {# participantes seleccionados}}",
+    "author": "Autor",
+    "no_participants_found": "No se encontraron participantes.",
     "quick_events": "Eventos frecuentes",
     "select_events": "Seleccionar eventos",
     "selected_events_count": "{count, plural, one {# evento seleccionado} other {# eventos seleccionados}}",
@@ -127,6 +132,7 @@
     "accuracy": "Precisión",
     "description_label": "Descripción",
     "events_label": "Eventos",
+    "participants_label": "Participantes",
     "empty_value": "Sin datos"
   },
   "toasts": {
@@ -151,6 +157,7 @@
     "retry": "Reintentar",
     "remove": "Eliminar de la cola",
     "events_count": "{count, plural, =0 {Sin eventos} one {# evento} other {# eventos}}",
+    "participants_count": "{count, plural, one {# participante} other {# participantes}}",
     "size_value": "{value} KB",
     "status": {
       "draft": "Borrador",
@@ -192,6 +199,10 @@
     "audit_system_actor": "Proceso del sistema",
     "author": "Autor",
     "author_email": "Correo del autor",
+    "participants": "Participantes",
+    "participant_filter": "Filtrar por participante",
+    "all_participants": "Todos los participantes",
+    "participant_count": "{count, plural, one {# participante} other {# participantes}}",
     "detail_empty_title": "Selecciona una captura",
     "detail_empty_description": "Abre una captura del historial para revisar su imagen, hashes y auditoría.",
     "preview_alt": "Vista previa de la captura",
@@ -216,6 +227,7 @@
       "description": "Descripción",
       "public_id": "Public ID",
       "user": "Usuario",
+      "participants": "Participantes",
       "captured_at": "Capturada",
       "events": "Eventos",
       "actions": "Acciones"
@@ -242,6 +254,7 @@
       "original_uploaded": "Original subido",
       "hash_verified": "Hash verificado",
       "metadata_sealed": "Metadata sellada",
+      "participant_added": "Participante agregado",
       "tag_added": "Evento agregado",
       "tag_removed": "Evento removido",
       "description_added": "Descripción agregada",

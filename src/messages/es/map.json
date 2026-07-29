@@ -6,16 +6,16 @@
     "last_30_days": "30 días",
     "custom_range": "Rango",
     "custom_range_label": "Rango personalizado",
-    "users": "Usuario",
-    "all_users": "Todos los usuarios",
-    "selected_users": "{count} usuarios",
+    "users": "Participante",
+    "all_users": "Todos los participantes",
+    "selected_users": "{count} participantes",
     "points": "Puntos",
     "heat": "Calor",
     "reset": "Restablecer filtros"
   },
   "statistics": {
     "captures": "Capturas",
-    "active_users": "Usuarios activos",
+    "active_users": "Participantes activos",
     "with_events": "Con eventos",
     "filtered_period": "Periodo filtrado",
     "recent": "Capturas recientes",
@@ -38,7 +38,7 @@
     "error_description": "Revisa tu conexión e inténtalo de nuevo. El historial sigue disponible.",
     "retry": "Reintentar",
     "empty_title": "No hay capturas en este periodo",
-    "empty_description": "Cambia las fechas o los usuarios para consultar otras ubicaciones.",
+    "empty_description": "Cambia las fechas o los participantes para consultar otras ubicaciones.",
     "blocked_title": "No puedes consultar el mapa",
     "blocked_description": "Tu rol actual no tiene permiso para ver las ubicaciones de la organización activa.",
     "truncated": "El mapa muestra las 10.000 capturas más recientes. Reduce el periodo para ver el conjunto completo.",
@@ -46,7 +46,7 @@
   },
   "accessibility": {
     "map": "Mapa interactivo de capturas",
-    "select_users": "Filtrar por usuarios",
+    "select_users": "Filtrar por participantes",
     "selected_location": "Ubicación seleccionada",
     "recent_capture": "Centrar captura {publicId} en el mapa"
   }

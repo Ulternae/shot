@@ -9,11 +9,7 @@ import { Button } from "@/components/ui/button";
 import type { CaptureHistoryItem } from "@/features/capture/history/types/capture-history.types";
 import { formatCaptureDate } from "@/features/capture/history/lib/capture-history-formatters";
 
-const useCaptureHistoryColumns = ({
-  onOpenCapture,
-}: {
-  onOpenCapture: (publicId: string) => void;
-}) => {
+const useCaptureHistoryColumns = ({ onOpenCapture }: { onOpenCapture: (publicId: string) => void }) => {
   const locale = useLocale();
   const t = useTranslations("capture.history");
 
@@ -25,9 +21,7 @@ const useCaptureHistoryColumns = ({
         minSize: 220,
         size: 300,
         cell: ({ row }) => (
-          <p className="max-w-80 truncate font-medium text-foreground">
-            {row.original.description || t("untitled")}
-          </p>
+          <p className="max-w-80 truncate font-medium text-foreground">{row.original.description || t("untitled")}</p>
         ),
       },
       {
@@ -51,12 +45,8 @@ const useCaptureHistoryColumns = ({
         size: 200,
         cell: ({ row }) => (
           <div className="max-w-48 min-w-0">
-            <p className="truncate font-medium text-foreground">
-              {row.original.user.name}
-            </p>
-            <p className="truncate text-[0.625rem] text-muted-foreground">
-              {row.original.user.email}
-            </p>
+            <p className="truncate font-medium text-foreground">{row.original.user.name}</p>
+            <p className="truncate text-[0.625rem] text-muted-foreground">{row.original.user.email}</p>
           </div>
         ),
       },
@@ -66,9 +56,20 @@ const useCaptureHistoryColumns = ({
         minSize: 170,
         size: 190,
         cell: ({ row }) => (
-          <span className="text-muted-foreground">
-            {formatCaptureDate(row.original.capturedAt, locale)}
-          </span>
+          <span className="text-muted-foreground">{formatCaptureDate(row.original.capturedAt, locale)}</span>
+        ),
+      },
+      {
+        accessorKey: "participantCount",
+        header: t("columns.participants"),
+        minSize: 110,
+        size: 130,
+        cell: ({ row }) => (
+          <Badge variant="outline">
+            {t("participant_count", {
+              count: row.original.participantCount,
+            })}
+          </Badge>
         ),
       },
       {
@@ -76,11 +77,7 @@ const useCaptureHistoryColumns = ({
         header: t("columns.events"),
         minSize: 90,
         size: 100,
-        cell: ({ row }) => (
-          <Badge variant="outline">
-            {t("event_count", { count: row.original.eventCount })}
-          </Badge>
-        ),
+        cell: ({ row }) => <Badge variant="outline">{t("event_count", { count: row.original.eventCount })}</Badge>,
       },
       {
         id: "actions",

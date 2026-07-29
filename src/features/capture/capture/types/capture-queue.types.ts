@@ -20,6 +20,7 @@ interface CaptureQueueRecord {
   mimeType: string;
   organizationId: string;
   originalBlob: Blob;
+  participantUserIds: string[];
   photoCaptureId?: null | string;
   publicId?: null | string;
   retryCount: number;

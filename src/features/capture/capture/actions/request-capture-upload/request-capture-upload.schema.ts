@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { participantUserIdsSchema } from "../../schemas/capture-participant.schema";
 
 const requestCaptureUploadSchema = z.object({
   capturedAt: z.iso.datetime(),
@@ -13,6 +14,7 @@ const requestCaptureUploadSchema = z.object({
   longitude: z.number().min(-180).max(180),
   mimeType: z.string().min(1),
   organizationId: z.string().min(1),
+  participantUserIds: participantUserIdsSchema,
   sha256Original: z.string().min(1),
 });
 

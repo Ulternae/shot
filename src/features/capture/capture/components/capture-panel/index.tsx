@@ -4,6 +4,7 @@ import { CoreCamera } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import type { User } from "@/lib/auth/client";
 import { useAppStore } from "@/store/app/app.provider";
+import type { CaptureMember } from "../../types/capture-member.types";
 import { CaptureBlockedState } from "../capture-blocked-state";
 import { CaptureCameraCard } from "../capture-camera-card";
 import { CaptureDetailsPanel } from "../capture-details-panel";
@@ -14,10 +15,11 @@ import { CaptureCameraState } from "../capture-camera-state";
 
 interface CapturePanelProps {
   canCreateCaptures: boolean;
+  members: CaptureMember[];
   user: User;
 }
 
-const CapturePanel = ({ canCreateCaptures, user }: CapturePanelProps) => {
+const CapturePanel = ({ canCreateCaptures, members, user }: CapturePanelProps) => {
   const activeOrganization = useAppStore((state) => state.activeOrganization);
 
   if (!activeOrganization) {
@@ -29,7 +31,12 @@ const CapturePanel = ({ canCreateCaptures, user }: CapturePanelProps) => {
   }
 
   return (
-    <CaptureProvider key={`${activeOrganization.id}:${user.id}`} organizationId={activeOrganization.id} user={user}>
+    <CaptureProvider
+      key={`${activeOrganization.id}:${user.id}`}
+      members={members}
+      organizationId={activeOrganization.id}
+      user={user}
+    >
       <CapturePanelContent />
     </CaptureProvider>
   );

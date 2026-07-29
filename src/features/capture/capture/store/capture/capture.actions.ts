@@ -6,17 +6,9 @@ import {
 } from "../../lib/capture-media";
 import { createCaptureDraft } from "../../lib/create-capture-draft";
 import type { PreparedCapture } from "../../types/capture.types";
-import type {
-  CaptureActionContext,
-  CaptureActions,
-} from "./capture.types";
+import type { CaptureActionContext, CaptureActions } from "./capture.types";
 
-const captureActions = ({
-  get,
-  input,
-  runtime,
-  set,
-}: CaptureActionContext): CaptureActions => ({
+const captureActions = ({ get, input, runtime, set }: CaptureActionContext): CaptureActions => ({
   addEvent: (eventValue) => {
     const value = (eventValue ?? get().eventInput).trim();
 
@@ -59,11 +51,7 @@ const captureActions = ({
       return false;
     }
 
-    if (
-      state.cameraStatus !== "ready" ||
-      state.locationStatus !== "ready" ||
-      !position
-    ) {
+    if (state.cameraStatus !== "ready" || state.locationStatus !== "ready" || !position) {
       set((draft) => {
         draft.preparationError = "not_ready";
       });
@@ -82,6 +70,7 @@ const captureActions = ({
         events: state.events,
         organizationId: input.organizationId,
         originalBlob,
+        participantUserIds: state.participantUserIds,
         position,
         userId: input.userId,
       });
@@ -109,6 +98,7 @@ const captureActions = ({
         draft.eventInput = "";
         draft.events = [];
         draft.isReviewingCapture = true;
+        draft.participantUserIds = [input.userId];
         draft.preparedCapture = preparedCapture;
         draft.preparationError = null;
       });
@@ -117,8 +107,7 @@ const captureActions = ({
     } catch (cause) {
       if (!runtime.isDisposed) {
         set((draft) => {
-          draft.preparationError =
-            cause instanceof CaptureMediaError ? cause.code : "queue_failed";
+          draft.preparationError = cause instanceof CaptureMediaError ? cause.code : "queue_failed";
         });
       }
 
@@ -156,9 +145,7 @@ const captureActions = ({
         return;
       }
 
-      const nextStream = await navigator.mediaDevices.getUserMedia(
-        CAPTURE_VIDEO_CONSTRAINTS,
-      );
+      const nextStream = await navigator.mediaDevices.getUserMedia(CAPTURE_VIDEO_CONSTRAINTS);
 
       if (runtime.isDisposed) {
         stopMediaStream(nextStream);
@@ -269,6 +256,18 @@ const captureActions = ({
       state.isReviewingCapture = false;
       state.preparedCapture = null;
       state.preparationError = null;
+    });
+  },
+
+  toggleParticipant: (userId) => {
+    if (userId === input.userId) {
+      return;
+    }
+
+    set((state) => {
+      state.participantUserIds = state.participantUserIds.includes(userId)
+        ? state.participantUserIds.filter((id) => id !== userId)
+        : [...state.participantUserIds, userId];
     });
   },
 });

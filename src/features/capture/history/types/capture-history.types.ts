@@ -5,6 +5,13 @@ interface CaptureHistoryTag {
   slug: string;
 }
 
+interface CaptureHistoryParticipant {
+  email: string;
+  id: string;
+  image: null | string;
+  name: string;
+}
+
 interface CaptureHistoryEvent {
   actorUser: null | {
     email: string;
@@ -21,6 +28,7 @@ interface CaptureHistoryItem {
   capturedAt: Date;
   description: null | string;
   eventCount: number;
+  participantCount: number;
   publicId: string;
   user: {
     email: string;
@@ -43,6 +51,7 @@ interface CaptureHistoryDetail {
   latitude: number;
   longitude: number;
   mimeType: null | string;
+  participants: CaptureHistoryParticipant[];
   publicId: string;
   sealedAt: null | Date;
   serverProofHash: null | string;
@@ -57,6 +66,8 @@ interface CaptureHistoryDetail {
 
 interface CaptureHistoryPageData {
   captures: CaptureHistoryItem[];
+  memberId: null | string;
+  members: CaptureHistoryParticipant[];
   pagination: {
     page: number;
     pageSize: number;
@@ -88,5 +99,6 @@ export type {
   CaptureHistoryEvent,
   CaptureHistoryItem,
   CaptureHistoryPageData,
+  CaptureHistoryParticipant,
   CaptureHistoryTag,
 };

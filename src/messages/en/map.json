@@ -6,16 +6,16 @@
     "last_30_days": "30 days",
     "custom_range": "Range",
     "custom_range_label": "Custom range",
-    "users": "User",
-    "all_users": "All users",
-    "selected_users": "{count} users",
+    "users": "Participant",
+    "all_users": "All participants",
+    "selected_users": "{count} participants",
     "points": "Points",
     "heat": "Heat",
     "reset": "Reset filters"
   },
   "statistics": {
     "captures": "Captures",
-    "active_users": "Active users",
+    "active_users": "Active participants",
     "with_events": "With events",
     "filtered_period": "Filtered period",
     "recent": "Recent captures",
@@ -38,7 +38,7 @@
     "error_description": "Check your connection and try again. Capture history is still available.",
     "retry": "Try again",
     "empty_title": "No captures in this period",
-    "empty_description": "Change the dates or users to explore other locations.",
+    "empty_description": "Change the dates or participants to explore other locations.",
     "blocked_title": "You can't view the map",
     "blocked_description": "Your current role cannot view locations for the active organization.",
     "truncated": "The map shows the 10,000 most recent captures. Reduce the period to see the complete set.",
@@ -46,7 +46,7 @@
   },
   "accessibility": {
     "map": "Interactive capture map",
-    "select_users": "Filter by users",
+    "select_users": "Filter by participants",
     "selected_location": "Selected location",
     "recent_capture": "Center capture {publicId} on the map"
   }

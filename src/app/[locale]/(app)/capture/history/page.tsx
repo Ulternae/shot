@@ -7,14 +7,16 @@ export const generateMetadata = createPageMetadata("captureHistory");
 interface CaptureHistoryPageProps {
   searchParams: Promise<{
     capture?: string;
+    member?: string;
     page?: string;
     q?: string;
   }>;
 }
 
 const CaptureHistoryPage = async ({ searchParams }: CaptureHistoryPageProps) => {
-  const { page, q } = await searchParams;
+  const { member, page, q } = await searchParams;
   const data = await getCaptureHistory({
+    memberId: member,
     page: Number(page) || 1,
     search: q,
   });

@@ -14,16 +14,11 @@ import { prisma } from "@/lib/db/prisma";
 import { extractErrorCode } from "@/lib/errors/extract-error-code";
 import { createCaptureEventHash } from "@/features/capture/lib/capture-event-hash";
 import { sha256Hex } from "@/features/capture/lib/capture-hash";
-import {
-  stableStringify,
-  type StableValue,
-} from "@/features/capture/lib/stable-stringify";
+import { stableStringify, type StableValue } from "@/features/capture/lib/stable-stringify";
 import { buildCaptureS3Keys } from "@/lib/server/storage/capture-s3-keys";
 import { createPresignedPutUrl } from "@/lib/server/storage/s3.server";
-import {
-  requestCaptureUploadSchema,
-  type RequestCaptureUploadInput,
-} from "./request-capture-upload.schema";
+import { resolveCaptureParticipantUserIds } from "../../lib/resolve-capture-participants.server";
+import { requestCaptureUploadSchema, type RequestCaptureUploadInput } from "./request-capture-upload.schema";
 
 type RequestCaptureUploadActionData = {
   headers: Record<string, string>;
@@ -33,10 +28,7 @@ type RequestCaptureUploadActionData = {
   uploadUrl: string;
 };
 
-type RequestCaptureUploadActionState = FormActionState<
-  RequestCaptureUploadInput,
-  RequestCaptureUploadActionData
->;
+type RequestCaptureUploadActionState = FormActionState<RequestCaptureUploadInput, RequestCaptureUploadActionData>;
 
 const createCapturePublicId = ({
   localCaptureId,
@@ -46,11 +38,7 @@ const createCapturePublicId = ({
   localCaptureId: string;
   organizationId: string;
   userId: string;
-}) =>
-  `cap_${sha256Hex(`${organizationId}:${userId}:${localCaptureId}`).slice(
-    0,
-    32,
-  )}`;
+}) => `cap_${sha256Hex(`${organizationId}:${userId}:${localCaptureId}`).slice(0, 32)}`;
 
 const createDeviceFingerprintHash = ({
   organizationId,
@@ -168,6 +156,12 @@ const requestCaptureUploadAction = async (
     };
 
     const result = await prisma.$transaction(async (tx) => {
+      const participantUserIds = await resolveCaptureParticipantUserIds({
+        authorUserId: session.user.id,
+        organizationId: values.organizationId,
+        participantUserIds: values.participantUserIds,
+        tx,
+      });
       const device = await tx.device.upsert({
         where: {
           organizationId_userId_fingerprintHash: {
@@ -193,6 +187,7 @@ const requestCaptureUploadAction = async (
       });
       const metadata = stableStringify({
         clientEvents: values.events,
+        participantUserIds,
         upload: {
           requestedBy: "requestCaptureUploadAction",
         },

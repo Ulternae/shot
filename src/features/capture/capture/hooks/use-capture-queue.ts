@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   listCaptureQueueRecords,
   markCaptureQueueRecordFailed,
@@ -41,36 +34,89 @@ const subscribeOnlineStatus = (onStoreChange: () => void) => {
 const getOnlineSnapshot = () => navigator.onLine;
 const getOnlineServerSnapshot = () => true;
 
-const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
-  const [records, setRecords] = useState<CaptureQueueRecord[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const isOnline = useSyncExternalStore(
-    subscribeOnlineStatus,
-    getOnlineSnapshot,
-    getOnlineServerSnapshot,
-  );
-  const [error, setError] = useState<null | string>(null);
-  const activeSyncIdsRef = useRef(new Set<string>());
+const getCaptureQueueErrorMessage = (cause: unknown) =>
+  cause instanceof Error ? cause.message : "Capture queue failed.";
 
-  const loadRecords = useCallback(async () => {
-    try {
-      setRecords(await listCaptureQueueRecords({ organizationId, userId }));
-      setError(null);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Capture queue failed.");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [organizationId, userId]);
+const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
+  const scopeKey = JSON.stringify([organizationId, userId]);
+
+  const [storedRecords, setStoredRecords] = useState<CaptureQueueRecord[]>([]);
+  const [storedError, setStoredError] = useState<null | string>(null);
+  const [loadedScopeKey, setLoadedScopeKey] = useState<null | string>(null);
+  const [refreshingScopeKey, setRefreshingScopeKey] = useState<null | string>(null);
+
+  const activeSyncIdsRef = useRef(new Set<string>());
+  const loadRequestIdRef = useRef(0);
+
+  const isOnline = useSyncExternalStore(subscribeOnlineStatus, getOnlineSnapshot, getOnlineServerSnapshot);
+
+  const hasLoadedCurrentScope = loadedScopeKey === scopeKey;
+  const records = useMemo(() => (hasLoadedCurrentScope ? storedRecords : []), [hasLoadedCurrentScope, storedRecords]);
+  const error = hasLoadedCurrentScope ? storedError : null;
+  const isLoading = !hasLoadedCurrentScope || refreshingScopeKey === scopeKey;
+
+  const readRecords = useCallback(() => listCaptureQueueRecords({ organizationId, userId }), [organizationId, userId]);
 
   useEffect(() => {
-    void loadRecords();
-  }, [loadRecords]);
+    let cancelled = false;
+    const requestId = ++loadRequestIdRef.current;
+
+    void readRecords().then(
+      (nextRecords) => {
+        if (cancelled || requestId !== loadRequestIdRef.current) {
+          return;
+        }
+
+        setStoredRecords(nextRecords);
+        setStoredError(null);
+        setLoadedScopeKey(scopeKey);
+        setRefreshingScopeKey(null);
+      },
+      (cause: unknown) => {
+        if (cancelled || requestId !== loadRequestIdRef.current) {
+          return;
+        }
+
+        setStoredRecords([]);
+        setStoredError(getCaptureQueueErrorMessage(cause));
+        setLoadedScopeKey(scopeKey);
+        setRefreshingScopeKey(null);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [readRecords, scopeKey]);
 
   const refresh = useCallback(async () => {
-    setIsLoading(true);
-    await loadRecords();
-  }, [loadRecords]);
+    const requestId = ++loadRequestIdRef.current;
+
+    setRefreshingScopeKey(scopeKey);
+
+    try {
+      const nextRecords = await readRecords();
+
+      if (requestId !== loadRequestIdRef.current) {
+        return;
+      }
+
+      setStoredRecords(nextRecords);
+      setStoredError(null);
+      setLoadedScopeKey(scopeKey);
+    } catch (cause: unknown) {
+      if (requestId !== loadRequestIdRef.current) {
+        return;
+      }
+
+      setStoredError(getCaptureQueueErrorMessage(cause));
+      setLoadedScopeKey(scopeKey);
+    } finally {
+      if (requestId === loadRequestIdRef.current) {
+        setRefreshingScopeKey(null);
+      }
+    }
+  }, [readRecords, scopeKey]);
 
   const syncPendingUploads = useCallback(async () => {
     if (!isOnline) {
@@ -89,17 +135,13 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
 
       try {
         if (currentRecord.status === "pending_upload") {
-          const uploadingRecord = await markCaptureQueueRecordUploading(
-            currentRecord.localCaptureId,
-          );
+          const uploadingRecord = await markCaptureQueueRecordUploading(currentRecord.localCaptureId);
 
           if (uploadingRecord) {
             currentRecord = uploadingRecord;
-            setRecords((currentRecords) =>
+            setStoredRecords((currentRecords) =>
               currentRecords.map((item) =>
-                item.localCaptureId === uploadingRecord.localCaptureId
-                  ? uploadingRecord
-                  : item,
+                item.localCaptureId === uploadingRecord.localCaptureId ? uploadingRecord : item,
               ),
             );
           }
@@ -117,6 +159,7 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
             longitude: currentRecord.longitude,
             mimeType: currentRecord.mimeType,
             organizationId: currentRecord.organizationId,
+            participantUserIds: currentRecord.participantUserIds,
             sha256Original: currentRecord.sha256Original,
           });
 
@@ -127,11 +170,9 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
             });
 
             if (failedRecord) {
-              setRecords((currentRecords) =>
+              setStoredRecords((currentRecords) =>
                 currentRecords.map((item) =>
-                  item.localCaptureId === failedRecord.localCaptureId
-                    ? failedRecord
-                    : item,
+                  item.localCaptureId === failedRecord.localCaptureId ? failedRecord : item,
                 ),
               );
             }
@@ -139,23 +180,20 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
             continue;
           }
 
-          const uploadRequestedRecord =
-            await markCaptureQueueRecordUploadRequested({
-              headers: state.data.headers,
-              localCaptureId: currentRecord.localCaptureId,
-              photoCaptureId: state.data.photoCaptureId,
-              publicId: state.data.publicId,
-              s3KeyOriginal: state.data.s3KeyOriginal,
-              uploadUrl: state.data.uploadUrl,
-            });
+          const uploadRequestedRecord = await markCaptureQueueRecordUploadRequested({
+            headers: state.data.headers,
+            localCaptureId: currentRecord.localCaptureId,
+            photoCaptureId: state.data.photoCaptureId,
+            publicId: state.data.publicId,
+            s3KeyOriginal: state.data.s3KeyOriginal,
+            uploadUrl: state.data.uploadUrl,
+          });
 
           if (uploadRequestedRecord) {
             currentRecord = uploadRequestedRecord;
-            setRecords((currentRecords) =>
+            setStoredRecords((currentRecords) =>
               currentRecords.map((item) =>
-                item.localCaptureId === uploadRequestedRecord.localCaptureId
-                  ? uploadRequestedRecord
-                  : item,
+                item.localCaptureId === uploadRequestedRecord.localCaptureId ? uploadRequestedRecord : item,
               ),
             );
           }
@@ -178,17 +216,13 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
             throw new Error(`S3_UPLOAD_FAILED_${uploadResponse.status}`);
           }
 
-          const uploadedRecord = await markCaptureQueueRecordUploaded(
-            currentRecord.localCaptureId,
-          );
+          const uploadedRecord = await markCaptureQueueRecordUploaded(currentRecord.localCaptureId);
 
           if (uploadedRecord) {
             currentRecord = uploadedRecord;
-            setRecords((currentRecords) =>
+            setStoredRecords((currentRecords) =>
               currentRecords.map((item) =>
-                item.localCaptureId === uploadedRecord.localCaptureId
-                  ? uploadedRecord
-                  : item,
+                item.localCaptureId === uploadedRecord.localCaptureId ? uploadedRecord : item,
               ),
             );
           }
@@ -203,6 +237,7 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
             events: currentRecord.events,
             localCaptureId: currentRecord.localCaptureId,
             organizationId: currentRecord.organizationId,
+            participantUserIds: currentRecord.participantUserIds,
             photoCaptureId: currentRecord.photoCaptureId,
           });
 
@@ -219,12 +254,8 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
           });
 
           if (syncedRecord) {
-            setRecords((currentRecords) =>
-              currentRecords.map((item) =>
-                item.localCaptureId === syncedRecord.localCaptureId
-                  ? syncedRecord
-                  : item,
-              ),
+            setStoredRecords((currentRecords) =>
+              currentRecords.map((item) => (item.localCaptureId === syncedRecord.localCaptureId ? syncedRecord : item)),
             );
           }
         }
@@ -235,12 +266,8 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
         });
 
         if (failedRecord) {
-          setRecords((currentRecords) =>
-            currentRecords.map((item) =>
-              item.localCaptureId === failedRecord.localCaptureId
-                ? failedRecord
-                : item,
-            ),
+          setStoredRecords((currentRecords) =>
+            currentRecords.map((item) => (item.localCaptureId === failedRecord.localCaptureId ? failedRecord : item)),
           );
         }
       } finally {
@@ -253,22 +280,17 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
     void syncPendingUploads();
   }, [syncPendingUploads]);
 
-  const enqueueCapture = useCallback(
-    async (draft: CaptureQueueDraft) => {
-      const record = await putCaptureQueueRecord(draft);
+  const enqueueCapture = useCallback(async (draft: CaptureQueueDraft) => {
+    const record = await putCaptureQueueRecord(draft);
 
-      setRecords((currentRecords) => [
-        record,
-        ...currentRecords.filter(
-          (item) => item.localCaptureId !== record.localCaptureId,
-        ),
-      ]);
-      setError(null);
+    setStoredRecords((currentRecords) => [
+      record,
+      ...currentRecords.filter((item) => item.localCaptureId !== record.localCaptureId),
+    ]);
+    setStoredError(null);
 
-      return record;
-    },
-    [],
-  );
+    return record;
+  }, []);
 
   const retryCapture = useCallback(async (localCaptureId: string) => {
     const record = await retryCaptureQueueRecord(localCaptureId);
@@ -277,28 +299,22 @@ const useCaptureQueue = ({ organizationId, userId }: CaptureQueueScope) => {
       return;
     }
 
-    setRecords((currentRecords) =>
-      currentRecords.map((item) =>
-        item.localCaptureId === localCaptureId ? record : item,
-      ),
+    setStoredRecords((currentRecords) =>
+      currentRecords.map((item) => (item.localCaptureId === localCaptureId ? record : item)),
     );
   }, []);
 
   const removeCapture = useCallback(async (localCaptureId: string) => {
     await removeCaptureQueueRecord(localCaptureId);
-    setRecords((currentRecords) =>
-      currentRecords.filter((item) => item.localCaptureId !== localCaptureId),
-    );
+    setStoredRecords((currentRecords) => currentRecords.filter((item) => item.localCaptureId !== localCaptureId));
   }, []);
 
   const summary = useMemo(
     () => ({
       failed: records.filter((record) => record.status === "failed").length,
-      pending: records.filter((record) => record.status === "pending_upload")
-        .length,
+      pending: records.filter((record) => record.status === "pending_upload").length,
       uploaded: records.filter((record) => record.status === "uploaded").length,
-      uploading: records.filter((record) => record.status === "uploading")
-        .length,
+      uploading: records.filter((record) => record.status === "uploading").length,
       synced: records.filter((record) => record.status === "synced").length,
     }),
     [records],

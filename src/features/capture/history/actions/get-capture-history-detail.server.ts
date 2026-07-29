@@ -26,7 +26,7 @@ const getCaptureHistoryDetail = async ({
       organizationId: access.organizationId,
       publicId,
       syncStatus: "synced",
-      ...(access.canReadAllCaptures ? {} : { userId: access.userId }),
+      ...(access.canReadAllCaptures ? {} : { participants: { some: { userId: access.userId } } }),
     },
     select: {
       capturedAt: true,
@@ -62,6 +62,19 @@ const getCaptureHistoryDetail = async ({
       latitude: true,
       longitude: true,
       mimeType: true,
+      participants: {
+        orderBy: { addedAt: "asc" },
+        select: {
+          user: {
+            select: {
+              email: true,
+              id: true,
+              image: true,
+              name: true,
+            },
+          },
+        },
+      },
       publicId: true,
       sealedAt: true,
       serverProofHash: true,
@@ -96,11 +109,12 @@ const getCaptureHistoryDetail = async ({
     };
   }
 
-  const { tagAssignments, ...detail } = capture;
+  const { participants, tagAssignments, ...detail } = capture;
 
   return {
     data: {
       ...detail,
+      participants: participants.map((participant) => participant.user),
       tags: tagAssignments.map((assignment) => assignment.tag),
     },
     error: null,

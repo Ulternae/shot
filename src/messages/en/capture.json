@@ -80,6 +80,11 @@
       "preview": "Result"
     },
     "description_placeholder": "Optional description",
+    "participants": "Participants",
+    "search_participants": "Search participants…",
+    "selected_participants_count": "{count, plural, one {# participant selected} other {# participants selected}}",
+    "author": "Author",
+    "no_participants_found": "No participants found.",
     "quick_events": "Common events",
     "select_events": "Select events",
     "selected_events_count": "{count, plural, one {# event selected} other {# events selected}}",
@@ -127,6 +132,7 @@
     "accuracy": "Accuracy",
     "description_label": "Description",
     "events_label": "Events",
+    "participants_label": "Participants",
     "empty_value": "No data"
   },
   "toasts": {
@@ -151,6 +157,7 @@
     "retry": "Retry",
     "remove": "Remove from queue",
     "events_count": "{count, plural, =0 {No events} one {# event} other {# events}}",
+    "participants_count": "{count, plural, one {# participant} other {# participants}}",
     "size_value": "{value} KB",
     "status": {
       "draft": "Draft",
@@ -192,6 +199,10 @@
     "audit_system_actor": "System process",
     "author": "Author",
     "author_email": "Author email",
+    "participants": "Participants",
+    "participant_filter": "Filter by participant",
+    "all_participants": "All participants",
+    "participant_count": "{count, plural, one {# participant} other {# participants}}",
     "detail_empty_title": "Select a capture",
     "detail_empty_description": "Open a capture from the history to review its image, hashes, and audit trail.",
     "preview_alt": "Capture preview",
@@ -216,6 +227,7 @@
       "description": "Description",
       "public_id": "Public ID",
       "user": "User",
+      "participants": "Participants",
       "captured_at": "Captured",
       "events": "Events",
       "actions": "Actions"
@@ -242,6 +254,7 @@
       "original_uploaded": "Original uploaded",
       "hash_verified": "Hash verified",
       "metadata_sealed": "Metadata sealed",
+      "participant_added": "Participant added",
       "tag_added": "Event added",
       "tag_removed": "Event removed",
       "description_added": "Description added",

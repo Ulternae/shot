@@ -23,12 +23,22 @@ const captureHistoryPageFixture: CaptureHistoryPageData = {
     capturedAt: new Date(CAPTURE_HISTORY_FIXTURE_DATE.getTime() - index * 60_000),
     description: null,
     eventCount: index === 3 ? 3 : 0,
+    participantCount: 1,
     publicId: CAPTURE_HISTORY_PUBLIC_IDS[index],
     user: {
       email: "ulternae@gmail.com",
       name: "Ulternae",
     },
   })),
+  memberId: null,
+  members: [
+    {
+      email: "ulternae@gmail.com",
+      id: "fixture-user-1",
+      image: null,
+      name: "Ulternae",
+    },
+  ],
   pagination: {
     page: 1,
     pageSize: 10,
@@ -65,6 +75,14 @@ const captureHistoryDetailFixture: CaptureHistoryDetail = {
   latitude: 5.022815,
   longitude: -73.995958,
   mimeType: "image/jpeg",
+  participants: [
+    {
+      email: "ulternae@gmail.com",
+      id: "fixture-user-1",
+      image: null,
+      name: "Ulternae",
+    },
+  ],
   publicId: "cap_92506cc7c14eaeb907de851c6fda75fc",
   sealedAt: CAPTURE_HISTORY_FIXTURE_DATE,
   serverProofHash: "74538a88cf4715035f27e96e238af399",

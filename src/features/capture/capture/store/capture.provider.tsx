@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import type { User } from "@/lib/auth/client";
+import type { CaptureMember } from "../types/capture-member.types";
 import {
   useCaptureQueue,
   type CaptureQueueController,
@@ -21,15 +22,18 @@ import type {
 
 const CaptureStoreContext = createContext<CaptureStoreApi | null>(null);
 const CaptureQueueContext = createContext<CaptureQueueController | null>(null);
+const CaptureMembersContext = createContext<CaptureMember[] | null>(null);
 
 interface CaptureProviderProps {
   children: ReactNode;
+  members: CaptureMember[];
   organizationId: string;
   user: User;
 }
 
 const CaptureProvider = ({
   children,
+  members,
   organizationId,
   user,
 }: CaptureProviderProps) => {
@@ -51,9 +55,11 @@ const CaptureProvider = ({
 
   return (
     <CaptureStoreContext.Provider value={store}>
-      <CaptureQueueContext.Provider value={queue}>
-        {children}
-      </CaptureQueueContext.Provider>
+      <CaptureMembersContext.Provider value={members}>
+        <CaptureQueueContext.Provider value={queue}>
+          {children}
+        </CaptureQueueContext.Provider>
+      </CaptureMembersContext.Provider>
     </CaptureStoreContext.Provider>
   );
 };
@@ -80,5 +86,20 @@ const useCaptureQueueContext = () => {
   return queue;
 };
 
-export { CaptureProvider, useCaptureQueueContext, useCaptureStore };
+const useCaptureMembers = () => {
+  const members = useContext(CaptureMembersContext);
+
+  if (!members) {
+    throw new Error("useCaptureMembers must be used within a CaptureProvider");
+  }
+
+  return members;
+};
+
+export {
+  CaptureProvider,
+  useCaptureMembers,
+  useCaptureQueueContext,
+  useCaptureStore,
+};
 export type { CaptureProviderProps };

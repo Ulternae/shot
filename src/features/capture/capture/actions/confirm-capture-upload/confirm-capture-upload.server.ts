@@ -14,15 +14,10 @@ import { prisma } from "@/lib/db/prisma";
 import { extractErrorCode } from "@/lib/errors/extract-error-code";
 import { createCaptureEventHash } from "@/features/capture/lib/capture-event-hash";
 import { createCaptureProofHash } from "@/features/capture/lib/capture-hash";
-import {
-  stableStringify,
-  type StableValue,
-} from "@/features/capture/lib/stable-stringify";
+import { stableStringify, type StableValue } from "@/features/capture/lib/stable-stringify";
 import { calculateS3ObjectSha256 } from "@/lib/server/storage/s3.server";
-import {
-  confirmCaptureUploadSchema,
-  type ConfirmCaptureUploadInput,
-} from "./confirm-capture-upload.schema";
+import { resolveCaptureParticipantUserIds } from "../../lib/resolve-capture-participants.server";
+import { confirmCaptureUploadSchema, type ConfirmCaptureUploadInput } from "./confirm-capture-upload.schema";
 
 type ConfirmCaptureUploadActionData = {
   sealedAt: string;
@@ -31,10 +26,7 @@ type ConfirmCaptureUploadActionData = {
   syncedAt: string;
 };
 
-type ConfirmCaptureUploadActionState = FormActionState<
-  ConfirmCaptureUploadInput,
-  ConfirmCaptureUploadActionData
->;
+type ConfirmCaptureUploadActionState = FormActionState<ConfirmCaptureUploadInput, ConfirmCaptureUploadActionData>;
 
 const createTagSlug = (value: string) =>
   value
@@ -162,12 +154,7 @@ const confirmCaptureUploadAction = async (
       return createFormErrorState(values, "CAPTURE_NOT_FOUND");
     }
 
-    if (
-      capture.sealedAt &&
-      capture.syncedAt &&
-      capture.serverProofHash &&
-      capture.serverSha256Original
-    ) {
+    if (capture.sealedAt && capture.syncedAt && capture.serverProofHash && capture.serverSha256Original) {
       return createSuccessFormState(values, {
         sealedAt: capture.sealedAt.toISOString(),
         serverProofHash: capture.serverProofHash,
@@ -241,6 +228,12 @@ const confirmCaptureUploadAction = async (
     const result = await prisma.$transaction(async (tx) => {
       const syncedAt = new Date();
       const sealedAt = syncedAt;
+      const participantUserIds = await resolveCaptureParticipantUserIds({
+        authorUserId: session.user.id,
+        organizationId: values.organizationId,
+        participantUserIds: values.participantUserIds,
+        tx,
+      });
       const updatedCapture = await tx.photoCapture.update({
         where: {
           id: capture.id,
@@ -290,6 +283,36 @@ const confirmCaptureUploadAction = async (
             description: capture.description,
           },
           eventType: CaptureEventType.description_added,
+          organizationId: values.organizationId,
+          photoCaptureId: capture.id,
+          tx,
+        });
+      }
+
+      for (const participantUserId of participantUserIds) {
+        await tx.photoCaptureParticipant.upsert({
+          where: {
+            photoCaptureId_userId: {
+              photoCaptureId: capture.id,
+              userId: participantUserId,
+            },
+          },
+          create: {
+            addedByUserId: session.user.id,
+            photoCaptureId: capture.id,
+            userId: participantUserId,
+          },
+          update: {
+            addedByUserId: session.user.id,
+          },
+        });
+
+        await createCaptureEvent({
+          actorUserId: session.user.id,
+          eventData: {
+            participantUserId,
+          },
+          eventType: CaptureEventType.participant_added,
           organizationId: values.organizationId,
           photoCaptureId: capture.id,
           tx,

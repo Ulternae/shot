@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { UserAvatar } from "@/components/common/user-avatar";
 import type { CaptureHistoryDetail } from "@/features/capture/history/types/capture-history.types";
 import {
   formatCaptureCoordinate,
@@ -10,11 +11,7 @@ import {
   shortenCaptureHash,
 } from "@/features/capture/history/lib/capture-history-formatters";
 
-const CaptureSummaryTab = ({
-  capture,
-}: {
-  capture: CaptureHistoryDetail;
-}) => {
+const CaptureSummaryTab = ({ capture }: { capture: CaptureHistoryDetail }) => {
   const locale = useLocale();
   const t = useTranslations("capture.history");
 
@@ -23,17 +20,10 @@ const CaptureSummaryTab = ({
       <section className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <DetailItem label={t("author")} value={capture.user.name} />
         <DetailItem label={t("author_email")} value={capture.user.email} />
-        <DetailItem
-          label={t("captured_at")}
-          value={formatCaptureDate(capture.capturedAt, locale)}
-        />
+        <DetailItem label={t("captured_at")} value={formatCaptureDate(capture.capturedAt, locale)} />
         <DetailItem
           label={t("synced_at")}
-          value={
-            capture.syncedAt
-              ? formatCaptureDate(capture.syncedAt, locale)
-              : "-"
-          }
+          value={capture.syncedAt ? formatCaptureDate(capture.syncedAt, locale) : "-"}
         />
         <DetailItem
           label={t("location")}
@@ -49,19 +39,25 @@ const CaptureSummaryTab = ({
               : "-"
           }
         />
-        <DetailItem
-          label={t("device")}
-          value={capture.device?.name ?? "-"}
-        />
-        <DetailItem
-          label={t("platform")}
-          value={capture.device?.platform ?? "-"}
-        />
+        <DetailItem label={t("device")} value={capture.device?.name ?? "-"} />
+        <DetailItem label={t("platform")} value={capture.device?.platform ?? "-"} />
         <DetailItem label={t("mime_type")} value={capture.mimeType ?? "-"} />
-        <DetailItem
-          label={t("file_size")}
-          value={formatCaptureFileSize(capture.fileSize)}
-        />
+        <DetailItem label={t("file_size")} value={formatCaptureFileSize(capture.fileSize)} />
+      </section>
+
+      <section className="border-t border-border pt-6">
+        <h3 className="text-xs font-semibold text-foreground">{t("participants")}</h3>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {capture.participants.map((participant) => (
+            <div key={participant.id} className="flex min-w-0 items-center gap-2 rounded-lg border border-border p-2">
+              <UserAvatar image={participant.image} name={participant.name} size="sm" />
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium text-foreground">{participant.name}</p>
+                <p className="truncate text-[0.625rem] text-muted-foreground">{participant.email}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
@@ -91,18 +87,12 @@ const CaptureSummaryTab = ({
         />
         <DetailItem
           label={t("sealed_at")}
-          value={
-            capture.sealedAt
-              ? formatCaptureDate(capture.sealedAt, locale)
-              : "-"
-          }
+          value={capture.sealedAt ? formatCaptureDate(capture.sealedAt, locale) : "-"}
         />
       </section>
 
       <section className="border-t border-border pt-6">
-        <h3 className="text-xs font-semibold text-foreground">
-          {t("events_label")}
-        </h3>
+        <h3 className="text-xs font-semibold text-foreground">{t("events_label")}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {capture.tags.length > 0 ? (
             capture.tags.map((tag) => (
@@ -131,9 +121,7 @@ const DetailItem = ({
   value: string;
 }) => (
   <div className="min-w-0">
-    <p className="w-fit max-w-full text-[0.625rem] font-medium text-muted-foreground">
-      {label}
-    </p>
+    <p className="w-fit max-w-full text-[0.625rem] font-medium text-muted-foreground">{label}</p>
     <p
       className={`mt-1 w-fit max-w-full truncate text-xs/relaxed font-medium text-foreground ${monospace ? "font-mono" : ""}`}
       title={title}

@@ -1,7 +1,4 @@
-import {
-  createBrowserCaptureProofHash,
-  sha256Blob,
-} from "./browser-capture-hash";
+import { createBrowserCaptureProofHash, sha256Blob } from "./browser-capture-hash";
 import type { CaptureQueueDraft } from "../types/capture-queue.types";
 import type { CapturePosition } from "../types/capture.types";
 
@@ -10,6 +7,7 @@ interface CreateCaptureDraftInput {
   events: string[];
   organizationId: string;
   originalBlob: Blob;
+  participantUserIds: string[];
   position: CapturePosition;
   userId: string;
 }
@@ -19,6 +17,7 @@ const createCaptureDraft = async ({
   events,
   organizationId,
   originalBlob,
+  participantUserIds,
   position,
   userId,
 }: CreateCaptureDraftInput): Promise<CaptureQueueDraft> => {
@@ -48,6 +47,7 @@ const createCaptureDraft = async ({
     mimeType: originalBlob.type || "image/jpeg",
     organizationId,
     originalBlob,
+    participantUserIds: [...new Set(participantUserIds)],
     sha256Original,
     size: originalBlob.size,
     userId,

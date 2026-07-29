@@ -9,6 +9,7 @@ import type {
 const createCaptureSlice = ( input: CreateCaptureStoreInput,runtime: CaptureRuntime): CaptureSliceStore =>
   (set, get) => ({
     ...initialCaptureState,
+    participantUserIds: [input.userId],
     ...captureActions({ get, input, runtime, set }),
   });
 
