@@ -80,7 +80,20 @@
       "preview": "Resultado"
     },
     "description_placeholder": "Descripción opcional",
-    "event_placeholder": "Evento opcional, ej. lluvia",
+    "quick_events": "Eventos frecuentes",
+    "select_events": "Seleccionar eventos",
+    "selected_events_count": "{count, plural, one {# evento seleccionado} other {# eventos seleccionados}}",
+    "custom_event_label": "Otro evento",
+    "event_placeholder": "Escribe otro evento",
+    "predefined_events": {
+      "rain": "Lluvia",
+      "power_outage": "Sin electricidad",
+      "missing_materials": "Falta de materiales",
+      "restricted_access": "Acceso restringido",
+      "equipment_failure": "Falla de equipo",
+      "connectivity_issue": "Falla de conectividad",
+      "unsafe_conditions": "Condiciones inseguras"
+    },
     "no_events": "Sin eventos agregados.",
     "remove_event": "Quitar evento {event}"
   },

@@ -17,11 +17,13 @@ const captureActions = ({
   runtime,
   set,
 }: CaptureActionContext): CaptureActions => ({
-  addEvent: () => {
-    const value = get().eventInput.trim();
+  addEvent: (eventValue) => {
+    const value = (eventValue ?? get().eventInput).trim();
 
     set((state) => {
-      state.eventInput = "";
+      if (eventValue === undefined) {
+        state.eventInput = "";
+      }
 
       if (value && !state.events.includes(value)) {
         state.events.push(value);

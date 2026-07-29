@@ -80,7 +80,20 @@
       "preview": "Result"
     },
     "description_placeholder": "Optional description",
-    "event_placeholder": "Optional event, e.g. rain",
+    "quick_events": "Common events",
+    "select_events": "Select events",
+    "selected_events_count": "{count, plural, one {# event selected} other {# events selected}}",
+    "custom_event_label": "Other event",
+    "event_placeholder": "Enter another event",
+    "predefined_events": {
+      "rain": "Rain",
+      "power_outage": "Power outage",
+      "missing_materials": "Missing materials",
+      "restricted_access": "Restricted access",
+      "equipment_failure": "Equipment failure",
+      "connectivity_issue": "Connectivity issue",
+      "unsafe_conditions": "Unsafe conditions"
+    },
     "no_events": "No events added.",
     "remove_event": "Remove event {event}"
   },

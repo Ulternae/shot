@@ -21,7 +21,7 @@ interface CaptureState {
 }
 
 interface CaptureActions {
-  addEvent: () => void;
+  addEvent: (value?: string) => void;
   bindVideoElement: (element: HTMLVideoElement | null) => void;
   dispose: () => void;
   prepareCapture: () => Promise<boolean>;
