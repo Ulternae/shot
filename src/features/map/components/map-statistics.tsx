@@ -104,53 +104,53 @@ const MapStatistics = ({ data, loading, onSelectCapture }: MapStatisticsProps) =
       aria-busy={loading}
     >
       <div className="flex min-w-0 flex-1 flex-col items-stretch gap-2 lg:flex-row lg:items-end">
-          <div className="order-2 flex h-24 w-full gap-2 overflow-x-auto rounded-lg bg-popover p-2 lg:order-1 lg:w-auto">
+        <div className="order-2 flex h-24 w-full gap-2 overflow-x-auto rounded-lg bg-popover p-2 lg:order-1 lg:w-auto">
+          {loading && !data ? (
+            Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-[4.25rem] w-fit flex-1" />)
+          ) : (
+            <>
+              <Metric icon={CoreCamera} label={t("captures")} value={metrics.captures} />
+              <Metric icon={CoreUsers} label={t("active_users")} value={metrics.activeUsers} />
+              <Metric icon={CoreCalendarCheck} label={t("with_events")} value={metrics.capturesWithEvents} />
+            </>
+          )}
+        </div>
+
+        <div className="order-1 min-w-0 w-full flex-[1.35] gap-0 px-0 lg:order-2 lg:px-2">
+          <div className="flex h-full items-end justify-between gap-3">
+            <div className="h-full rounded-t-lg bg-popover/50 px-2 py-1 backdrop-blur-sm">
+              <h2 className="h-full text-xs">{t("recent")}</h2>
+            </div>
+            <div className="flex items-center rounded-t-lg bg-popover/50 backdrop-blur-sm">
+              <Button asChild variant="link" size="sm" className="h-full rounded-t-lg px-2 py-1">
+                <Link href="/capture/history">{t("go_to_history")}</Link>
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => setExpanded(false)}
+                aria-label={t("collapse")}
+              >
+                <CoreAngleDown aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+          <div className="flex h-24 gap-1 overflow-x-auto rounded-b-lg bg-popover px-2 pt-2">
             {loading && !data ? (
-              Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-[4.25rem] w-fit flex-1" />)
+              Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-14 min-w-[13rem]" />)
+            ) : data?.recentCaptures.length ? (
+              data.recentCaptures.map((capture) => (
+                <RecentCapture key={capture.publicId} capture={capture} onSelect={() => onSelectCapture(capture)} />
+              ))
             ) : (
-              <>
-                <Metric icon={CoreCamera} label={t("captures")} value={metrics.captures} />
-                <Metric icon={CoreUsers} label={t("active_users")} value={metrics.activeUsers} />
-                <Metric icon={CoreCalendarCheck} label={t("with_events")} value={metrics.capturesWithEvents} />
-              </>
+              <div className="flex h-14 items-center gap-2 px-2 text-xs text-muted-foreground">
+                <CoreLocationDot aria-hidden="true" />
+                {t("captures")}: 0
+              </div>
             )}
           </div>
-
-          <div className="order-1 min-w-0 w-full flex-[1.35] gap-0 px-0 lg:order-2 lg:px-2">
-            <div className="flex h-full items-end justify-between gap-3">
-              <div className="h-full rounded-t-lg bg-popover/50 px-2 py-1 backdrop-blur-sm">
-                <h2 className="h-full text-xs">{t("recent")}</h2>
-              </div>
-              <div className="flex items-center rounded-t-lg bg-popover/50 backdrop-blur-sm">
-                <Button asChild variant="link" size="sm" className="h-full rounded-t-lg px-2 py-1">
-                  <Link href="/capture/history">{t("go_to_history")}</Link>
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={() => setExpanded(false)}
-                  aria-label={t("collapse")}
-                >
-                  <CoreAngleDown aria-hidden="true" />
-                </Button>
-              </div>
-            </div>
-            <div className="flex h-24 gap-1 overflow-x-auto rounded-b-lg bg-popover px-2 pt-2">
-              {loading && !data ? (
-                Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-14 min-w-[13rem]" />)
-              ) : data?.recentCaptures.length ? (
-                data.recentCaptures.map((capture) => (
-                  <RecentCapture key={capture.publicId} capture={capture} onSelect={() => onSelectCapture(capture)} />
-                ))
-              ) : (
-                <div className="flex h-14 items-center gap-2 px-2 text-xs text-muted-foreground">
-                  <CoreLocationDot aria-hidden="true" />
-                  {t("captures")}: 0
-                </div>
-              )}
-            </div>
-          </div>
+        </div>
       </div>
     </section>
   );
