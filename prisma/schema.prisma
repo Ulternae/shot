@@ -24,6 +24,7 @@ enum CaptureEventType {
   metadata_sealed
   tag_added
   tag_removed
+  participant_added
   description_added
   sync_failed
   sync_retried
@@ -52,16 +53,18 @@ model User {
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
-  accounts        Account[]
-  sessions        Session[]
-  twoFactors      TwoFactor[]
-  memberships     Member[]
-  sentInvitations Invitation[]         @relation("InvitationInviter")
-  devices         Device[]
-  photoCaptures   PhotoCapture[]
-  captureEvents   PhotoCaptureEvent[]  @relation("PhotoCaptureEventActor")
-  syncAttempts    CaptureSyncAttempt[] @relation("CaptureSyncAttemptActor")
-  notificationPreferences NotificationPreference[]
+  accounts                      Account[]
+  sessions                      Session[]
+  twoFactors                    TwoFactor[]
+  memberships                   Member[]
+  sentInvitations               Invitation[]              @relation("InvitationInviter")
+  devices                       Device[]
+  photoCaptures                 PhotoCapture[]
+  photoCaptureParticipations    PhotoCaptureParticipant[] @relation("PhotoCaptureParticipantUser")
+  addedPhotoCaptureParticipants PhotoCaptureParticipant[] @relation("PhotoCaptureParticipantAddedBy")
+  captureEvents                 PhotoCaptureEvent[]       @relation("PhotoCaptureEventActor")
+  syncAttempts                  CaptureSyncAttempt[]      @relation("CaptureSyncAttemptActor")
+  notificationPreferences       NotificationPreference[]
 
   @@map("user")
 }
@@ -278,6 +281,7 @@ model PhotoCapture {
   user           User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
   device         Device?                     @relation(fields: [deviceId], references: [id], onDelete: SetNull)
   events         PhotoCaptureEvent[]
+  participants   PhotoCaptureParticipant[]
   tagAssignments PhotoCaptureTagAssignment[]
   syncAttempts   CaptureSyncAttempt[]
 
@@ -288,6 +292,22 @@ model PhotoCapture {
   @@index([syncStatus])
   @@index([deviceId])
   @@map("photoCapture")
+}
+
+model PhotoCaptureParticipant {
+  id             String   @id @default(cuid())
+  photoCaptureId String
+  userId         String
+  addedByUserId  String?
+  addedAt        DateTime @default(now())
+
+  photoCapture PhotoCapture @relation(fields: [photoCaptureId], references: [id], onDelete: Cascade)
+  user         User         @relation("PhotoCaptureParticipantUser", fields: [userId], references: [id], onDelete: Cascade)
+  addedByUser  User?        @relation("PhotoCaptureParticipantAddedBy", fields: [addedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([photoCaptureId, userId])
+  @@index([userId])
+  @@map("photoCaptureParticipant")
 }
 
 model PhotoCaptureEvent {
