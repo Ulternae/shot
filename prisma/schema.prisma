@@ -249,12 +249,12 @@ model Device {
 }
 
 model PhotoCapture {
-  id                   String            @id @default(cuid())
+  id                   String                      @id @default(cuid())
   organizationId       String
   userId               String
   deviceId             String?
   localCaptureId       String
-  publicId             String            @unique
+  publicId             String                      @unique
   s3KeyOriginal        String?
   s3KeyAnnotated       String?
   clientSha256Original String?
@@ -265,25 +265,25 @@ model PhotoCapture {
   fileSize             Int?
   latitude             Float
   longitude            Float
+  formattedLocation    String?
   gpsAccuracyM         Float?
   capturedAt           DateTime
   createdOfflineAt     DateTime?
   serverReceivedAt     DateTime?
   syncedAt             DateTime?
-  syncStatus           CaptureSyncStatus @default(draft)
+  syncStatus           CaptureSyncStatus           @default(draft)
   description          String?
   metadata             String?
   sealedAt             DateTime?
-  createdAt            DateTime          @default(now())
-  updatedAt            DateTime          @updatedAt
-
-  organization   Organization                @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  user           User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  device         Device?                     @relation(fields: [deviceId], references: [id], onDelete: SetNull)
-  events         PhotoCaptureEvent[]
-  participants   PhotoCaptureParticipant[]
-  tagAssignments PhotoCaptureTagAssignment[]
-  syncAttempts   CaptureSyncAttempt[]
+  createdAt            DateTime                    @default(now())
+  updatedAt            DateTime                    @updatedAt
+  organization         Organization                @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user                 User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device               Device?                     @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  events               PhotoCaptureEvent[]
+  participants         PhotoCaptureParticipant[]
+  tagAssignments       PhotoCaptureTagAssignment[]
+  syncAttempts         CaptureSyncAttempt[]
 
   @@unique([organizationId, userId, localCaptureId])
   @@index([organizationId, capturedAt])
