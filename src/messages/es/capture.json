@@ -60,6 +60,8 @@
     }
   },
   "camera": {
+    "switch": "Cambiar cámara",
+    "switch_failed": "No se pudo abrir otra cámara.",
     "title": "Cámara",
     "description": "La imagen original se mantiene intacta. El sellado y la sincronización se harán en los siguientes pasos.",
     "empty_title": "Activa la cámara",

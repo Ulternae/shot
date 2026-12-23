@@ -1,10 +1,33 @@
 import type { CapturePreparationError } from "../types/capture.types";
 
-const CAPTURE_VIDEO_CONSTRAINTS: MediaStreamConstraints = {
-  audio: false,
-  video: {
-    facingMode: { ideal: "user" },
-  },
+const openCamera = (video: MediaTrackConstraints) =>
+  navigator.mediaDevices.getUserMedia({ audio: false, video });
+
+const openOtherCamera = async ({ facingMode, deviceId }: MediaTrackSettings) => {
+  const target = facingMode === "environment" ? "user" : "environment";
+  try {
+    const stream = await openCamera({ facingMode: { exact: target } });
+    const settings = stream.getVideoTracks()[0].getSettings();
+    if ((!deviceId || settings.deviceId !== deviceId) &&
+        (!settings.facingMode || settings.facingMode === target)) {
+      return stream;
+    }
+    stopMediaStream(stream);
+  } catch (error) {
+    if (facingMode || !deviceId) throw error;
+  }
+
+  // Some browsers expose camera IDs but omit or ignore facingMode.
+  if (deviceId) {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cameras = devices.filter((device) => device.kind === "videoinput" && device.deviceId);
+    const current = cameras.findIndex((camera) => camera.deviceId === deviceId);
+    if (current >= 0 && cameras.length > 1) {
+      const next = cameras[(current + 1) % cameras.length];
+      return openCamera({ deviceId: { exact: next.deviceId } });
+    }
+  }
+  throw new Error("No other camera available");
 };
 
 class CaptureMediaError extends Error {
@@ -57,7 +80,8 @@ const captureVideoFrame = async (video: HTMLVideoElement | null) => {
 };
 
 export {
-  CAPTURE_VIDEO_CONSTRAINTS,
+  openCamera,
+  openOtherCamera,
   CaptureMediaError,
   captureVideoFrame,
   stopMediaStream,

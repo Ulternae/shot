@@ -27,7 +27,7 @@ interface CaptureActions {
   dispose: () => void;
   prepareCapture: () => Promise<boolean>;
   removeEvent: (value: string) => void;
-  requestCamera: () => Promise<void>;
+  requestCamera: () => Promise<boolean>;
   requestLocation: () => void;
   setDescription: (value: string) => void;
   setEventInput: (value: string) => void;

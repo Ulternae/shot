@@ -1,5 +1,6 @@
 import {
-  CAPTURE_VIDEO_CONSTRAINTS,
+  openCamera,
+  openOtherCamera,
   CaptureMediaError,
   captureVideoFrame,
   stopMediaStream,
@@ -24,6 +25,7 @@ const captureActions = ({ get, input, runtime, set }: CaptureActionContext): Cap
   },
 
   bindVideoElement: (element) => {
+    if (element) runtime.isDisposed = false;
     runtime.videoElement = element;
 
     if (element && runtime.stream) {
@@ -128,59 +130,62 @@ const captureActions = ({ get, input, runtime, set }: CaptureActionContext): Cap
   },
 
   requestCamera: async () => {
-    if (runtime.isDisposed) {
-      return;
+    const { cameraStatus, isPreparing, isReviewingCapture } = get();
+    if (runtime.isDisposed || cameraStatus === "requesting" || isPreparing || isReviewingCapture) {
+      return false;
     }
 
+    const previous = runtime.stream?.getVideoTracks()[0]?.getSettings();
     set((state) => {
       state.cameraStatus = "requesting";
       state.preparationError = null;
     });
 
+    // Mobile browsers may require releasing the active lens before opening another.
+    stopMediaStream(runtime.stream);
+    runtime.stream = null;
+    if (runtime.videoElement) runtime.videoElement.srcObject = null;
+
+    const play = async (stream: MediaStream) => {
+      if (runtime.isDisposed || !runtime.videoElement) {
+        stopMediaStream(stream);
+        throw new Error("Camera preview unavailable");
+      }
+      runtime.stream = stream;
+      runtime.videoElement.srcObject = stream;
+      await runtime.videoElement.play();
+    };
+
+    let restored = false;
     try {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        set((state) => {
-          state.cameraStatus = "blocked";
-        });
-        return;
-      }
-
-      const nextStream = await navigator.mediaDevices.getUserMedia(CAPTURE_VIDEO_CONSTRAINTS);
-
-      if (runtime.isDisposed) {
-        stopMediaStream(nextStream);
-        return;
-      }
-
-      stopMediaStream(runtime.stream);
-      runtime.stream = nextStream;
-
-      if (!runtime.videoElement) {
+      try {
+        await play(previous
+          ? await openOtherCamera(previous)
+          : await openCamera({ facingMode: { ideal: "user" } }));
+      } catch (error) {
+        if (!previous || runtime.isDisposed) throw error;
         stopMediaStream(runtime.stream);
         runtime.stream = null;
-        set((state) => {
-          state.cameraStatus = "blocked";
-        });
-        return;
+        restored = true;
+        await play(await openCamera(previous.deviceId
+          ? { deviceId: { ideal: previous.deviceId } }
+          : { facingMode: { ideal: previous.facingMode ?? "user" } }));
       }
 
-      runtime.videoElement.srcObject = runtime.stream;
-      await runtime.videoElement.play();
-
-      if (!runtime.isDisposed) {
-        set((state) => {
-          state.cameraStatus = "ready";
-        });
-      }
+      if (runtime.isDisposed) return false;
+      set((state) => {
+        state.cameraStatus = "ready";
+      });
+      return !restored;
     } catch {
       stopMediaStream(runtime.stream);
       runtime.stream = null;
-
       if (!runtime.isDisposed) {
         set((state) => {
           state.cameraStatus = "blocked";
         });
       }
+      return false;
     }
   },
 

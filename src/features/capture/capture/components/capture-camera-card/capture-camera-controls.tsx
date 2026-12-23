@@ -1,6 +1,7 @@
 "use client";
 
 import { CoreCamera, CoreCameraSlash, CoreLocationDot } from "@zcorvus/core-react";
+import { SwitchCamera } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -55,16 +56,21 @@ const CaptureCameraControls = () => {
   }
 
   return (
-    <div className="absolute bottom-0 right-0 z-10 flex w-fit flex-wrap justify-end gap-2 rounded-tl-lg bg-card/40 p-2 backdrop-blur-lg">
+    <div className="absolute bottom-0 right-0 z-10 flex w-fit flex-wrap items-center justify-end gap-2 rounded-tl-lg bg-card/40 p-2 backdrop-blur-lg">
       <Button
         type="button"
         variant="secondary"
-        className={cn("gap-1", activeCamera && "text-success bg-success-foreground disabled:opacity-100")}
-        disabled={isCameraRequesting || activeCamera}
-        onClick={() => void requestCamera()}
+        className={activeCamera ? "size-11" : "gap-1"}
+        aria-label={activeCamera ? t("camera.switch") : undefined}
+        title={activeCamera ? t("camera.switch") : undefined}
+        disabled={isCameraRequesting || isPreparing}
+        onClick={async () => {
+          const opened = await requestCamera();
+          if (activeCamera && !opened) toast.error(t("camera.switch_failed"));
+        }}
       >
         {activeCamera ? (
-          <CoreCamera className="size-3.5" aria-hidden="true" />
+          <SwitchCamera className="size-5" aria-hidden="true" />
         ) : (
           <CoreCameraSlash className="size-3.5" aria-hidden="true" />
         )}

@@ -60,6 +60,8 @@
     }
   },
   "camera": {
+    "switch": "Switch camera",
+    "switch_failed": "Could not open another camera.",
     "title": "Camera",
     "description": "The original image stays untouched. Sealing and synchronization will be connected in the next steps.",
     "empty_title": "Enable the camera",
